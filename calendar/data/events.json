@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-28T20:45:46.855820+00:00",
-  "updated_at_ny": "Nov 28, 2026 · 3:45 PM ET",
+  "generated_at": "2026-11-28T21:14:37.875670+00:00",
+  "updated_at_ny": "Nov 28, 2026 · 4:14 PM ET",
   "window_label": "Nov 28 – Dec 12, 2026",
   "counts": {
-    "total": 25,
+    "total": 24,
     "timed": 11,
-    "on_view": 14
+    "on_view": 13
   },
   "events": [
     {
@@ -207,7 +207,7 @@
       "blurb": "Wade Guyton's sculpture works, shown at Matthew Marks's West 22nd Street space.",
       "start_date": "2026-11-05",
       "end_date": "2027-01-23",
-      "hours": "Tue–Sat; see gallery site for hours"
+      "hours": "Tue–Sat"
     },
     {
       "id": "tanya-bonakdar-gallery-sandra-cinto-the-path-to-stars-4257725c",
@@ -221,7 +221,7 @@
       "blurb": "Solo exhibition by Sandra Cinto at Tanya Bonakdar's Chelsea space.",
       "start_date": "2026-11-05",
       "end_date": "2026-12-18",
-      "hours": "Tue–Sat; see gallery site for hours"
+      "hours": "Tue–Sat"
     },
     {
       "id": "bitforms-gallery-lajun-mcmillian-to-see-for-oneself-873f39d8",
@@ -235,7 +235,7 @@
       "blurb": "Unreal Engine avatar of the artist's future self, driven by a local language model trained on community writing, shown alongside a living hydroponic sculpture.",
       "start_date": "2026-10-29",
       "end_date": "2027-01-09",
-      "hours": "See gallery site for hours"
+      "hours": "Wed–Sat 11 AM–6 PM"
     },
     {
       "id": "sculpturecenter-aziz-hazara-coming-home-9cd96e03",
@@ -291,7 +291,7 @@
       "blurb": "Misha Kahn's solo show of sculptural furniture at Friedman Benda.",
       "start_date": "2026-10-29",
       "end_date": "2026-12-12",
-      "hours": "See gallery site for hours"
+      "hours": "Tue–Sat 10 AM–6 PM"
     },
     {
       "id": "demisch-danant-sheila-hicks-favorite-odds-and-ends-47072277",
@@ -305,7 +305,7 @@
       "blurb": "Small-scale fiber works by Sheila Hicks.",
       "start_date": "2026-11-04",
       "end_date": "2026-12-19",
-      "hours": "See gallery site for hours"
+      "hours": "Mon–Sat 10 AM–6 PM"
     },
     {
       "id": "salon-94-design-truss-light-sculptures-01-4647165e",
@@ -319,7 +319,7 @@
       "blurb": "Alexandre de Betak's light sculptures built from truss structures.",
       "start_date": "2026-11-05",
       "end_date": "2026-12-19",
-      "hours": "See gallery site for hours"
+      "hours": "Tue–Sat 11 AM–6 PM"
     },
     {
       "id": "king-s-leap-normativity-caf63af5",
@@ -347,21 +347,7 @@
       "blurb": "Dani McKenzie's New York show at Long Story Short.",
       "start_date": "2026-11-05",
       "end_date": "2026-12-13",
-      "hours": "See gallery site for hours"
-    },
-    {
-      "id": "ellie-rines-gallery-46-walker-wretched-mirror-6a851f2c",
-      "title": "Wretched Mirror",
-      "venue": "Ellie Rines Gallery (46 Walker)",
-      "neighborhood": "Tribeca",
-      "address": "46 Walker St, New York, NY 10013",
-      "category": "henry_st",
-      "kind": "on_view",
-      "url": "https://56henry.nyc/",
-      "blurb": "Exhibition titled Wretched Mirror opening Dec 4 at the gallery's 46 Walker Street space; the gallery is closed Nov 26–Dec 3.",
-      "start_date": "2026-12-04",
-      "end_date": "2027-01-30",
-      "hours": "See gallery site for hours"
+      "hours": "Tue–Sun 12–6 PM"
     },
     {
       "id": "urbanglass-robert-lehman-gallery-emergence-a873b09d",
@@ -375,7 +361,7 @@
       "blurb": "Six artists in a visual dialogue about how people intertwine with each other and their surroundings, in glass.",
       "start_date": "2026-11-17",
       "end_date": "2027-01-10",
-      "hours": "See UrbanGlass site for hours"
+      "hours": "Check urbanglass.org for gallery hours"
     }
   ]
 }

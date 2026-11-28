@@ -25,7 +25,7 @@ END:VTIMEZONE
 BEGIN:VEVENT
 UID:index-chinatown-counterfictional-futures-speculations-on-biologi-0d8
  a24ab@mitchellcraft.net
-DTSTAMP:20261128T204546Z
+DTSTAMP:20261128T211437Z
 DTSTART;TZID=America/New_York:20261201T183000
 DTEND;TZID=America/New_York:20261201T203000
 SUMMARY:Counterfictional Futures: Speculations On Biological Intelligenc
@@ -40,7 +40,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:index-greenpoint-trimming-phase-book-launch-presentation-a7450024@mi
  tchellcraft.net
-DTSTAMP:20261128T204546Z
+DTSTAMP:20261128T211437Z
 DTSTART;TZID=America/New_York:20261205T133000
 DTEND;TZID=America/New_York:20261205T170000
 SUMMARY:Trimming Phase: Book Launch & Presentation — Index Greenpoint
@@ -53,7 +53,7 @@ URL:https://lu.ma/31uogh2v
 END:VEVENT
 BEGIN:VEVENT
 UID:index-greenpoint-breaking-walled-gardens-1c2459f6@mitchellcraft.net
-DTSTAMP:20261128T204546Z
+DTSTAMP:20261128T211437Z
 DTSTART;TZID=America/New_York:20261206T130000
 DTEND;TZID=America/New_York:20261206T160000
 SUMMARY:Breaking Walled Gardens — Index Greenpoint
@@ -67,7 +67,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:index-greenpoint-counterfictional-futures-speculations-on-machine-a0
  4255c0@mitchellcraft.net
-DTSTAMP:20261128T204546Z
+DTSTAMP:20261128T211437Z
 DTSTART;TZID=America/New_York:20261207T183000
 DTEND;TZID=America/New_York:20261207T203000
 SUMMARY:Counterfictional Futures: Speculations On Machine Intelligence 
@@ -82,7 +82,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:index-greenpoint-the-infinite-wager-risk-uncertainty-and-the-phil-21
  7048b1@mitchellcraft.net
-DTSTAMP:20261128T204546Z
+DTSTAMP:20261128T211437Z
 DTSTART;TZID=America/New_York:20261210T183000
 DTEND;TZID=America/New_York:20261210T203000
 SUMMARY:The Infinite Wager: Risk\, Uncertainty\, and the Philosophy of P
@@ -96,7 +96,7 @@ URL:https://lu.ma/8m0v9g0c
 END:VEVENT
 BEGIN:VEVENT
 UID:index-greenpoint-building-interactive-apps-576de74d@mitchellcraft.net
-DTSTAMP:20261128T204546Z
+DTSTAMP:20261128T211437Z
 DTSTART;TZID=America/New_York:20261213T133000
 DTEND;TZID=America/New_York:20261213T163000
 SUMMARY:Building Interactive Apps — Index Greenpoint
@@ -109,7 +109,7 @@ URL:https://lu.ma/35edfbfx
 END:VEVENT
 BEGIN:VEVENT
 UID:pioneer-works-press-play-2026-71193f75@mitchellcraft.net
-DTSTAMP:20261128T204546Z
+DTSTAMP:20261128T211437Z
 DTSTART;TZID=America/New_York:20261212T120000
 DTEND;TZID=America/New_York:20261212T190000
 SUMMARY:Press Play 2026 — Pioneer Works
@@ -122,7 +122,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:the-architectural-league-of-new-york-at-the-coop-current-work-forms-
  of-intelligence-labor-99a1f9e4@mitchellcraft.net
-DTSTAMP:20261128T204546Z
+DTSTAMP:20261128T211437Z
 DTSTART;VALUE=DATE:20261201
 DTEND;VALUE=DATE:20261201
 SUMMARY:Current Work | Forms of Intelligence: Labor — The Architectura
@@ -136,7 +136,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:vera-list-center-for-art-and-politics-the-new-sc-war-trash-symposium
  -ba381763@mitchellcraft.net
-DTSTAMP:20261128T204546Z
+DTSTAMP:20261128T211437Z
 DTSTART;TZID=America/New_York:20261212T150000
 DTEND;TZID=America/New_York:20261212T173000
 SUMMARY:War Trash (symposium) — Vera List Center for Art and Politics\
@@ -151,7 +151,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:urbanglass-hot-glass-hangout-studio-sale-with-shuhei-fujii-20cb001e@
  mitchellcraft.net
-DTSTAMP:20261128T204546Z
+DTSTAMP:20261128T211437Z
 DTSTART;TZID=America/New_York:20261204T180000
 DTEND;TZID=America/New_York:20261204T200000
 SUMMARY:Hot Glass Hangout & Studio Sale with Shuhei Fujii — UrbanGlass
@@ -164,7 +164,7 @@ URL:https://urbanglass.org/events/detail/hot-glass-hangout-studio-sale-d
 END:VEVENT
 BEGIN:VEVENT
 UID:urbanglass-open-studios-winter-in-the-city-7ec57cbe@mitchellcraft.net
-DTSTAMP:20261128T204546Z
+DTSTAMP:20261128T211437Z
 DTSTART;TZID=America/New_York:20261206T110000
 DTEND;TZID=America/New_York:20261206T150000
 SUMMARY:Open Studios: Winter in the City — UrbanGlass
