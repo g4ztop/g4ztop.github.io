@@ -98,6 +98,15 @@
             "value": "no-cache"
           }
         ]
+      },
+      {
+        "source": "/will/**",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          }
+        ]
       }
     ]
   }
