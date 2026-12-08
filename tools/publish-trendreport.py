@@ -1,4 +1,9 @@
-"""Publish the latest public TrendScout pulse through the site's main branch."""
+"""Publish the latest public TrendScout pulse through the site's main branch.
+
+DISABLED BY DEFAULT: TrendScout was removed from the public website and its
+auto-publisher LaunchAgent was disabled. Pass --allow-public-publish explicitly
+only if you intentionally want to re-publish /trendreport/ publicly.
+"""
 
 import argparse
 import os
@@ -86,7 +91,18 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--pulses", type=Path, required=True)
     parser.add_argument("--site", type=Path, default=Path(__file__).resolve().parents[1])
+    parser.add_argument(
+        "--allow-public-publish",
+        action="store_true",
+        help="Explicitly override the safety guard and publish TrendScout publicly.",
+    )
     args = parser.parse_args()
+    if not args.allow_public_publish:
+        parser.exit(
+            2,
+            "Refusing to publish TrendScout publicly: public TrendScout publishing is disabled. "
+            "Pass --allow-public-publish to override.\n",
+        )
     try:
         publish(args.site, args.pulses)
     except subprocess.CalledProcessError as error:
