@@ -23,37 +23,22 @@ RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
 END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
-UID:empire-stores-fad-market-holiday-pop-up-at-empire-stores-844b7fab@mi
- tchellcraft.net
-DTSTAMP:20261207T113659Z
+UID:empire-stores-fad-market-holiday-pop-up-dumbo-35ff30b6@mitchellcraft
+ .net
+DTSTAMP:20261210T142215Z
 DTSTART;TZID=America/New_York:20261207T110000
 DTEND;TZID=America/New_York:20261207T180000
-SUMMARY:FAD Market Holiday Pop-Up at Empire Stores — Empire Stores
+SUMMARY:FAD Market Holiday Pop-Up — Dumbo — Empire Stores
 LOCATION:Empire Stores\, 55 Water St\, Brooklyn\, NY 11201
-DESCRIPTION:Independent makers sell jewelry\, ceramics and home goods in
-  the Empire Stores lobby\, with smaller weekday markets and rotating we
- ekend lineups.\n\nhttps://fadmarket.co/empirestores-holiday-market
+DESCRIPTION:Rotating independent makers sell jewelry and home goods at E
+ mpire Stores\, with a larger lineup on Saturdays and Sundays.\n\nhttps:
+ //fadmarket.co/empirestores-holiday-market
 URL:https://fadmarket.co/empirestores-holiday-market
-END:VEVENT
-BEGIN:VEVENT
-UID:index-greenpoint-counterfictional-futures-speculations-on-machine-a0
- 4255c0@mitchellcraft.net
-DTSTAMP:20261207T113659Z
-DTSTART;TZID=America/New_York:20261207T183000
-DTEND;TZID=America/New_York:20261207T203000
-SUMMARY:Counterfictional Futures: Speculations On Machine Intelligence 
- — Index Greenpoint
-LOCATION:Index Greenpoint\, 698 Manhattan Ave\, Floors 2 & 3\, Brooklyn\
- , NY 11222
-DESCRIPTION:Office of Applied Strategy Dossier 3 book launch and seminar
-  with contributing authors examining speculative modeling and cultural 
- foresight around machine intelligence.\n\nhttps://luma.com/512vxpj8
-URL:https://luma.com/512vxpj8
 END:VEVENT
 BEGIN:VEVENT
 UID:e-flux-screening-room-visible-and-invisible-hands-0573b937@mitchellc
  raft.net
-DTSTAMP:20261207T113659Z
+DTSTAMP:20261210T142215Z
 DTSTART;TZID=America/New_York:20261208T190000
 DTEND;TZID=America/New_York:20261208T210000
 SUMMARY:Visible and Invisible Hands — e-flux Screening Room
@@ -65,9 +50,22 @@ DESCRIPTION:Screening of Romana Schmalisch and Robert Schlicht's film La
 URL:https://www.e-flux.com/events/6783407/visible-and-invisible-hands
 END:VEVENT
 BEGIN:VEVENT
+UID:welcome-to-chinatown-2026-holiday-market-at-the-hub-week-4-a483d047@
+ mitchellcraft.net
+DTSTAMP:20261210T142215Z
+DTSTART;TZID=America/New_York:20261210T120000
+DTEND;TZID=America/New_York:20261210T180000
+SUMMARY:2026 Holiday Market at The Hub — Week 4 — Welcome to Chinatown
+LOCATION:Welcome to Chinatown\, 115 Bowery\, New York\, NY 10002
+DESCRIPTION:Chinatown’s Small Business Innovation Hub stocks handmade 
+ jewelry\, ceramics\, prints and other goods from local AAPI makers.\n\n
+ https://luma.com/bg5hlooa
+URL:https://luma.com/bg5hlooa
+END:VEVENT
+BEGIN:VEVENT
 UID:galerie-emmanuelle-grelier-a-common-thread-opening-reception-4df5965
  b@mitchellcraft.net
-DTSTAMP:20261207T113659Z
+DTSTAMP:20261210T142215Z
 DTSTART;TZID=America/New_York:20261210T180000
 DTEND;TZID=America/New_York:20261210T200000
 SUMMARY:[OPENING] A Common Thread — Opening Reception — Galerie Emma
@@ -83,79 +81,77 @@ END:VEVENT
 BEGIN:VEVENT
 UID:the-cooper-union-jan-wilker-for-open-flat-file-daaa73dc@mitchellcraf
  t.net
-DTSTAMP:20261207T113659Z
+DTSTAMP:20261210T142215Z
 DTSTART;TZID=America/New_York:20261210T183000
 DTEND;TZID=America/New_York:20261210T213000
 SUMMARY:Jan Wilker for Open Flat File — The Cooper Union
 LOCATION:The Cooper Union\, 41 Cooper Square\, New York\, NY 10003
-DESCRIPTION:Herb Lubalin Study Center lecture by karlssonwilker co-found
- er Jan Wilker on Karl Gerstner's Think Program and morphological boxes\
- , with a free commemorative poster.\n\nhttps://cooper.edu/events-and-ex
- hibitions/events/jan-wilker-open-flat-file
+DESCRIPTION:Designer Jan Wilker discusses Karl Gerstner’s Think Progra
+ m and how its morphological boxes turn design choices into a system.\n\
+ nhttps://cooper.edu/events-and-exhibitions/events/jan-wilker-open-flat-
+ file
 URL:https://cooper.edu/events-and-exhibitions/events/jan-wilker-open-fla
  t-file
 END:VEVENT
 BEGIN:VEVENT
 UID:index-greenpoint-the-infinite-wager-risk-uncertainty-and-the-phil-21
  7048b1@mitchellcraft.net
-DTSTAMP:20261207T113659Z
+DTSTAMP:20261210T142215Z
 DTSTART;TZID=America/New_York:20261210T183000
 DTEND;TZID=America/New_York:20261210T203000
 SUMMARY:The Infinite Wager: Risk\, Uncertainty\, and the Philosophy of P
  redictive Tech — Index Greenpoint
 LOCATION:Index Greenpoint\, 698 Manhattan Ave\, Floors 2 & 3\, Brooklyn\
  , NY 11222
-DESCRIPTION:Interactive evening seminar led by Emma Stamm dissecting the
-  shared mathematical and philosophical frameworks driving prediction ma
- rkets and contemporary AI forecasting.\n\nhttps://luma.com/8m0v9g0c
+DESCRIPTION:Emma Stamm leads a seminar on the ideas about risk and uncer
+ tainty that underpin prediction markets and AI forecasting.\n\nhttps://
+ luma.com/8m0v9g0c
 URL:https://luma.com/8m0v9g0c
 END:VEVENT
 BEGIN:VEVENT
 UID:e-flux-event-scores-by-alison-knowles-77739a6a@mitchellcraft.net
-DTSTAMP:20261207T113659Z
+DTSTAMP:20261210T142215Z
 DTSTART;TZID=America/New_York:20261210T190000
 DTEND;TZID=America/New_York:20261210T210000
 SUMMARY:Event scores by Alison Knowles — e-flux
 LOCATION:e-flux\, 172 Classon Ave\, Brooklyn\, NY 11205
-DESCRIPTION:Live performance evening interpreting Fluxus artist Alison K
- nowles's event scores by Anh Vo\, Timmy Simonds\, Phoebus Osborne\, Asi
- f Mian\, and Morgan Griffin.\n\nhttps://www.e-flux.com/events/6783411/e
- vent-scores-by-alison-knowles
+DESCRIPTION:Five artists perform interpretations of Fluxus artist Alison
+  Knowles’s written event scores.\n\nhttps://www.e-flux.com/events/678
+ 3411/event-scores-by-alison-knowles
 URL:https://www.e-flux.com/events/6783411/event-scores-by-alison-knowles
 END:VEVENT
 BEGIN:VEVENT
-UID:the-ned-nomad-grains-de-verre-new-york-pop-up-a5880027@mitchellcraft
- .net
-DTSTAMP:20261207T113659Z
+UID:the-ned-nomad-grains-de-verre-pop-up-opening-ec130fd3@mitchellcraft.
+ net
+DTSTAMP:20261210T142215Z
 DTSTART;TZID=America/New_York:20261211T170000
 DTEND;TZID=America/New_York:20261211T210000
-SUMMARY:Grains de Verre — New York Pop-Up — The Ned NoMad
+SUMMARY:[OPENING] Grains de Verre — Pop-Up Opening — The Ned NoMad
 LOCATION:The Ned NoMad\, 1170 Broadway\, New York\, NY 10001
-DESCRIPTION:Three-day jewelry pop-up and Friday opening night with found
- er Rita Molchanova presenting Odesa-based studio Grains de Verre's scul
- ptural glass and metal adornments.\n\nhttps://luma.com/iw1voeq2
+DESCRIPTION:Odesa jewelry designer Rita Molchanova introduces Grains de 
+ Verre’s collection of sculptural jewelry at the opening in the Ned’
+ s Salon Suite.\n\nhttps://luma.com/iw1voeq2
 URL:https://luma.com/iw1voeq2
 END:VEVENT
 BEGIN:VEVENT
 UID:yeh-art-gallery-st-john-s-university-closing-reception-conversation-
  khoshooee-verstee-de4532c2@mitchellcraft.net
-DTSTAMP:20261207T113659Z
+DTSTAMP:20261210T142215Z
 DTSTART;VALUE=DATE:20261212
 DTEND;VALUE=DATE:20261212
 SUMMARY:[CLOSING] Closing Reception & Conversation: Khoshooee\, Versteeg
  \, and Majeed — Yeh Art Gallery\, St. John's University
 LOCATION:Yeh Art Gallery\, St. John's University\, 8000 Utopia Pkwy\, Ja
  maica\, NY 11439
-DESCRIPTION:Closing reception and discussion with Bahareh Khoshooee\, Si
- ebren Versteeg\, and Umber Majeed on live-feed networked video software
- \, simulation\, and digital worldbuilding.\n\nhttps://www.bitforms.art/
- news/
+DESCRIPTION:Bahareh Khoshooee\, Siebren Versteeg and Umber Majeed discus
+ s live video feeds\, archives and digital worldbuilding at the gallery
+ ’s closing reception.\n\nhttps://www.bitforms.art/news/
 URL:https://www.bitforms.art/news/
 END:VEVENT
 BEGIN:VEVENT
 UID:st-paul-cobble-hill-fad-market-holiday-pop-up-cobble-hill-2779b8c8@m
  itchellcraft.net
-DTSTAMP:20261207T113659Z
+DTSTAMP:20261210T142215Z
 DTSTART;TZID=America/New_York:20261212T110000
 DTEND;TZID=America/New_York:20261212T180000
 SUMMARY:FAD Market Holiday Pop-Up — Cobble Hill — St. Paul\, Cobble 
@@ -170,98 +166,122 @@ END:VEVENT
 BEGIN:VEVENT
 UID:swiss-institute-at-the-drawing-center-book-launch-nolan-oswald-denni
  s-ecliptics-06cec3ce@mitchellcraft.net
-DTSTAMP:20261207T113659Z
+DTSTAMP:20261210T142215Z
 DTSTART;TZID=America/New_York:20261212T120000
 DTEND;TZID=America/New_York:20261212T140000
 SUMMARY:Book Launch | Nolan Oswald Dennis: Ecliptics — Swiss Institute
   at The Drawing Center
 LOCATION:Swiss Institute at The Drawing Center\, 35 Wooster St\, New Yor
  k\, NY 10013
-DESCRIPTION:Monograph launch and conversation with artist Nolan Oswald D
- ennis\, writer Zoë Hopkins\, and SI curator KJ Abudu bridging computat
- ion\, astronomy\, and decolonial space.\n\nhttps://swissinstitute.net/p
- rograms/book-launch-nolan-oswald-dennis-ecliptics
+DESCRIPTION:Nolan Oswald Dennis launches a monograph on space and knowle
+ dge systems with a conversation and a collective reading and diagrammin
+ g exercise.\n\nhttps://swissinstitute.net/programs/book-launch-nolan-os
+ wald-dennis-ecliptics
 URL:https://swissinstitute.net/programs/book-launch-nolan-oswald-dennis-
  ecliptics
 END:VEVENT
 BEGIN:VEVENT
+UID:the-ned-nomad-grains-de-verre-weekend-pop-up-f02594df@mitchellcraft.
+ net
+DTSTAMP:20261210T142215Z
+DTSTART;TZID=America/New_York:20261212T120000
+DTEND;TZID=America/New_York:20261212T200000
+SUMMARY:Grains de Verre — Weekend Pop-Up — The Ned NoMad
+LOCATION:The Ned NoMad\, 1170 Broadway\, New York\, NY 10001
+DESCRIPTION:Try on pieces from the Odesa jewelry studio and meet founder
+  Rita Molchanova at Saturday’s 3 PM styling session.\n\nhttps://luma.
+ com/iw1voeq2
+URL:https://luma.com/iw1voeq2
+END:VEVENT
+BEGIN:VEVENT
 UID:vera-list-center-at-the-new-school-war-trash-symposium-f4c3cb33@mitc
  hellcraft.net
-DTSTAMP:20261207T113659Z
+DTSTAMP:20261210T142215Z
 DTSTART;TZID=America/New_York:20261212T150000
 DTEND;TZID=America/New_York:20261212T173000
 SUMMARY:War Trash Symposium — Vera List Center at The New School
 LOCATION:Vera List Center at The New School\, 63 Fifth Ave\, Lower Level
  \, New York\, NY 10003
-DESCRIPTION:Afternoon symposium presented with SculptureCenter and Bard 
- CHRA unpacking the material archaeology of U.S. military surplus behind
-  Aziz Hazara's exhibition Coming Home.\n\nhttps://www.sculpture-center.
- org/events/15062/off-site-program-war-trash
-URL:https://www.sculpture-center.org/events/15062/off-site-program-war-t
- rash
+DESCRIPTION:Aziz Hazara and fellow panelists discuss the objects abandon
+ ed at Bagram Airfield and what military waste reveals about the afterma
+ th of war.\n\nhttps://veralistcenter.org/events/war-trash
+URL:https://veralistcenter.org/events/war-trash
 END:VEVENT
 BEGIN:VEVENT
 UID:index-greenpoint-building-interactive-apps-576de74d@mitchellcraft.net
-DTSTAMP:20261207T113659Z
+DTSTAMP:20261210T142215Z
 DTSTART;TZID=America/New_York:20261213T133000
 DTEND;TZID=America/New_York:20261213T163000
 SUMMARY:Building Interactive Apps — Index Greenpoint
 LOCATION:Index Greenpoint\, 698 Manhattan Ave\, Floors 2 & 3\, Brooklyn\
  , NY 11222
-DESCRIPTION:Node-based creative coding workshop using Fuser's visual can
- vas to connect generative media\, code\, and AI into embeddable interac
- tive games and apps.\n\nhttps://luma.com/35edfbfx
+DESCRIPTION:Jillian Leedy teaches participants to connect code and gener
+ ative media in Fuser’s node-based canvas and publish an interactive a
+ pp or game.\n\nhttps://luma.com/35edfbfx
 URL:https://luma.com/35edfbfx
 END:VEVENT
 BEGIN:VEVENT
-UID:pioneer-works-at-anthology-film-archives-eyeworks-2026-experimental-
- animation-screening-a4c6ee73@mitchellcraft.net
-DTSTAMP:20261207T113659Z
+UID:anthology-film-archives-eyeworks-festival-of-experimental-animation-
+ d72e2dc5@mitchellcraft.net
+DTSTAMP:20261210T142215Z
 DTSTART;TZID=America/New_York:20261213T140000
 DTEND;TZID=America/New_York:20261213T160000
-SUMMARY:Eyeworks 2026 Experimental Animation Screening — Pioneer Works
-  at Anthology Film Archives
-LOCATION:Pioneer Works at Anthology Film Archives\, 32 Second Ave\, New 
- York\, NY 10003
-DESCRIPTION:Co-presented by Pioneer Works\, three experimental animation
-  programs spotlighting Chris Sullivan alongside new and archival frame-
- by-frame works by 24 filmmakers.\n\nhttps://pioneerworks.org/programs/e
- yeworks-2026
-URL:https://pioneerworks.org/programs/eyeworks-2026
+SUMMARY:Eyeworks Festival of Experimental Animation — Anthology Film A
+ rchives
+LOCATION:Anthology Film Archives\, 32 Second Ave\, New York\, NY 10003
+DESCRIPTION:Anthology screens The Orbit of Minor Satellites at 2 PM\, fo
+ llowed by two programs of experimental animated shorts.\n\nhttps://www.
+ anthologyfilmarchives.org/film_screenings/calendar
+URL:https://www.anthologyfilmarchives.org/film_screenings/calendar
 END:VEVENT
 BEGIN:VEVENT
 UID:e-flux-screening-room-invocation-for-the-undefended-heart-109834df@m
  itchellcraft.net
-DTSTAMP:20261207T113659Z
+DTSTAMP:20261210T142215Z
 DTSTART;TZID=America/New_York:20261215T190000
 DTEND;TZID=America/New_York:20261215T210000
 SUMMARY:Invocation for the Undefended Heart — e-flux Screening Room
 LOCATION:e-flux Screening Room\, 172 Classon Ave\, Brooklyn\, NY 11205
-DESCRIPTION:Screening of Han Mengyun's 2026 film Dhikr followed by a con
- versation between Han and Suyi Xu on materiality\, modernist painting\,
-  and industrial cadence.\n\nhttps://www.e-flux.com/events/6783410/invoc
- ation-for-the-undefended-heart
+DESCRIPTION:Han Mengyun screens her 2026 film Dhikr and discusses its ma
+ terial processes with artist Suyi Xu.\n\nhttps://www.e-flux.com/events/
+ 6783410/invocation-for-the-undefended-heart
 URL:https://www.e-flux.com/events/6783410/invocation-for-the-undefended-
  heart
 END:VEVENT
 BEGIN:VEVENT
+UID:e-flux-fault-lines-films-from-the-9th-edition-of-the-lu-57da672c@mit
+ chellcraft.net
+DTSTAMP:20261210T142215Z
+DTSTART;TZID=America/New_York:20261217T180000
+DTEND;TZID=America/New_York:20261217T200000
+SUMMARY:Fault Lines: Films from the 9th Edition of the Lubumbashi Bienna
+ le — e-flux
+LOCATION:e-flux\, 172 Classon Ave\, Brooklyn\, NY 11205
+DESCRIPTION:The African Film Institute screens works from its Lubumbashi
+  Biennale program that consider economic\, racial and regional historie
+ s through moving images.\n\nhttps://www.e-flux.com/events/6783409/fault
+ -lines-films-from-the-9th-edition-of-the-lubumbashi-biennale
+URL:https://www.e-flux.com/events/6783409/fault-lines-films-from-the-9th
+ -edition-of-the-lubumbashi-biennale
+END:VEVENT
+BEGIN:VEVENT
 UID:school-of-visual-arts-sva-sva-graduate-design-open-studios-f1963d9c@
  mitchellcraft.net
-DTSTAMP:20261207T113659Z
+DTSTAMP:20261210T142215Z
 DTSTART;TZID=America/New_York:20261218T160000
 DTEND;TZID=America/New_York:20261218T200000
 SUMMARY:SVA Graduate Design Open Studios — School of Visual Arts (SVA)
 LOCATION:School of Visual Arts (SVA)\, 136 West 21st St\, 3rd\, 5th & 7t
  h Fl\, New York\, NY 10011
-DESCRIPTION:Four SVA graduate design programs open three floors of studi
- os for visitors to try prototypes and discuss works in progress with st
- udents and faculty.\n\nhttps://luma.com/y2cg3hsh
+DESCRIPTION:Five SVA graduate programs open three floors of studios for 
+ visitors to try prototypes and discuss works in progress with students 
+ and faculty.\n\nhttps://luma.com/y2cg3hsh
 URL:https://luma.com/y2cg3hsh
 END:VEVENT
 BEGIN:VEVENT
 UID:st-paul-cobble-hill-fad-market-holiday-pop-up-cobble-hill-fa9f51ae@m
  itchellcraft.net
-DTSTAMP:20261207T113659Z
+DTSTAMP:20261210T142215Z
 DTSTART;TZID=America/New_York:20261219T110000
 DTEND;TZID=America/New_York:20261219T180000
 SUMMARY:FAD Market Holiday Pop-Up — Cobble Hill — St. Paul\, Cobble 

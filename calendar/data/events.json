@@ -1,45 +1,29 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-07T11:36:59.271445+00:00",
-  "updated_at_ny": "Dec 7, 2026 · 6:36 AM ET",
-  "window_label": "Dec 7 – Dec 21, 2026",
+  "generated_at": "2026-12-10T14:22:15.149860+00:00",
+  "updated_at_ny": "Dec 10, 2026 · 9:22 AM ET",
+  "window_label": "Dec 10 – Dec 24, 2026",
   "counts": {
-    "total": 34,
-    "timed": 17,
-    "on_view": 17
+    "total": 37,
+    "timed": 19,
+    "on_view": 18
   },
   "events": [
     {
-      "id": "empire-stores-fad-market-holiday-pop-up-at-empire-stores-844b7fab",
-      "title": "FAD Market Holiday Pop-Up at Empire Stores",
+      "id": "empire-stores-fad-market-holiday-pop-up-dumbo-35ff30b6",
+      "title": "FAD Market Holiday Pop-Up — Dumbo",
       "venue": "Empire Stores",
       "neighborhood": "Dumbo",
       "address": "55 Water St, Brooklyn, NY 11201",
       "category": "jewelry",
       "kind": "pop_up",
       "url": "https://fadmarket.co/empirestores-holiday-market",
-      "blurb": "Independent makers sell jewelry, ceramics and home goods in the Empire Stores lobby, with smaller weekday markets and rotating weekend lineups.",
+      "blurb": "Rotating independent makers sell jewelry and home goods at Empire Stores, with a larger lineup on Saturdays and Sundays.",
       "date": "2026-12-07",
       "start_time": "11:00",
       "end_time": "18:00",
       "time_label": "Daily 11 AM–6 PM",
       "admission": "Free"
-    },
-    {
-      "id": "index-greenpoint-counterfictional-futures-speculations-on-machine-a04255c0",
-      "title": "Counterfictional Futures: Speculations On Machine Intelligence",
-      "venue": "Index Greenpoint",
-      "neighborhood": "Greenpoint",
-      "address": "698 Manhattan Ave, Floors 2 & 3, Brooklyn, NY 11222",
-      "category": "index",
-      "kind": "timed",
-      "url": "https://luma.com/512vxpj8",
-      "blurb": "Office of Applied Strategy Dossier 3 book launch and seminar with contributing authors examining speculative modeling and cultural foresight around machine intelligence.",
-      "date": "2026-12-07",
-      "start_time": "18:30",
-      "end_time": "20:30",
-      "time_label": "6:30–8:30 PM",
-      "admission": "Sold out"
     },
     {
       "id": "e-flux-screening-room-visible-and-invisible-hands-0573b937",
@@ -55,6 +39,22 @@
       "start_time": "19:00",
       "time_label": "7 PM",
       "admission": "$12 ($10 student)"
+    },
+    {
+      "id": "welcome-to-chinatown-2026-holiday-market-at-the-hub-week-4-a483d047",
+      "title": "2026 Holiday Market at The Hub — Week 4",
+      "venue": "Welcome to Chinatown",
+      "neighborhood": "Chinatown",
+      "address": "115 Bowery, New York, NY 10002",
+      "category": "jewelry",
+      "kind": "pop_up",
+      "url": "https://luma.com/bg5hlooa",
+      "blurb": "Chinatown’s Small Business Innovation Hub stocks handmade jewelry, ceramics, prints and other goods from local AAPI makers.",
+      "date": "2026-12-10",
+      "start_time": "12:00",
+      "end_time": "18:00",
+      "time_label": "12–6 PM",
+      "admission": "Free"
     },
     {
       "id": "galerie-emmanuelle-grelier-a-common-thread-opening-reception-4df5965b",
@@ -81,7 +81,7 @@
       "category": "lecture",
       "kind": "timed",
       "url": "https://cooper.edu/events-and-exhibitions/events/jan-wilker-open-flat-file",
-      "blurb": "Herb Lubalin Study Center lecture by karlssonwilker co-founder Jan Wilker on Karl Gerstner's Think Program and morphological boxes, with a free commemorative poster.",
+      "blurb": "Designer Jan Wilker discusses Karl Gerstner’s Think Program and how its morphological boxes turn design choices into a system.",
       "date": "2026-12-10",
       "start_time": "18:30",
       "end_time": "21:30",
@@ -97,7 +97,7 @@
       "category": "index",
       "kind": "timed",
       "url": "https://luma.com/8m0v9g0c",
-      "blurb": "Interactive evening seminar led by Emma Stamm dissecting the shared mathematical and philosophical frameworks driving prediction markets and contemporary AI forecasting.",
+      "blurb": "Emma Stamm leads a seminar on the ideas about risk and uncertainty that underpin prediction markets and AI forecasting.",
       "date": "2026-12-10",
       "start_time": "18:30",
       "end_time": "20:30",
@@ -113,27 +113,27 @@
       "category": "lecture",
       "kind": "timed",
       "url": "https://www.e-flux.com/events/6783411/event-scores-by-alison-knowles",
-      "blurb": "Live performance evening interpreting Fluxus artist Alison Knowles's event scores by Anh Vo, Timmy Simonds, Phoebus Osborne, Asif Mian, and Morgan Griffin.",
+      "blurb": "Five artists perform interpretations of Fluxus artist Alison Knowles’s written event scores.",
       "date": "2026-12-10",
       "start_time": "19:00",
-      "time_label": "7 PM",
+      "time_label": "7 PM doors, 7:30 PM performance",
       "admission": "$18"
     },
     {
-      "id": "the-ned-nomad-grains-de-verre-new-york-pop-up-a5880027",
-      "title": "Grains de Verre — New York Pop-Up",
+      "id": "the-ned-nomad-grains-de-verre-pop-up-opening-ec130fd3",
+      "title": "Grains de Verre — Pop-Up Opening",
       "venue": "The Ned NoMad",
       "neighborhood": "NoMad",
       "address": "1170 Broadway, New York, NY 10001",
       "category": "jewelry",
-      "kind": "pop_up",
+      "kind": "opening",
       "url": "https://luma.com/iw1voeq2",
-      "blurb": "Three-day jewelry pop-up and Friday opening night with founder Rita Molchanova presenting Odesa-based studio Grains de Verre's sculptural glass and metal adornments.",
+      "blurb": "Odesa jewelry designer Rita Molchanova introduces Grains de Verre’s collection of sculptural jewelry at the opening in the Ned’s Salon Suite.",
       "date": "2026-12-11",
       "start_time": "17:00",
       "end_time": "21:00",
       "time_label": "Fri 5–9 PM, Sat–Sun noon–8 PM",
-      "admission": "Free / RSVP"
+      "admission": "RSVP"
     },
     {
       "id": "yeh-art-gallery-st-john-s-university-closing-reception-conversation-khoshooee-verstee-de4532c2",
@@ -144,7 +144,7 @@
       "category": "chelsea",
       "kind": "closing",
       "url": "https://www.bitforms.art/news/",
-      "blurb": "Closing reception and discussion with Bahareh Khoshooee, Siebren Versteeg, and Umber Majeed on live-feed networked video software, simulation, and digital worldbuilding.",
+      "blurb": "Bahareh Khoshooee, Siebren Versteeg and Umber Majeed discuss live video feeds, archives and digital worldbuilding at the gallery’s closing reception.",
       "date": "2026-12-12"
     },
     {
@@ -172,12 +172,28 @@
       "category": "index",
       "kind": "timed",
       "url": "https://swissinstitute.net/programs/book-launch-nolan-oswald-dennis-ecliptics",
-      "blurb": "Monograph launch and conversation with artist Nolan Oswald Dennis, writer Zoë Hopkins, and SI curator KJ Abudu bridging computation, astronomy, and decolonial space.",
+      "blurb": "Nolan Oswald Dennis launches a monograph on space and knowledge systems with a conversation and a collective reading and diagramming exercise.",
       "date": "2026-12-12",
       "start_time": "12:00",
       "end_time": "14:00",
       "time_label": "12–2 PM",
-      "admission": "Free"
+      "admission": "Free / RSVP"
+    },
+    {
+      "id": "the-ned-nomad-grains-de-verre-weekend-pop-up-f02594df",
+      "title": "Grains de Verre — Weekend Pop-Up",
+      "venue": "The Ned NoMad",
+      "neighborhood": "NoMad",
+      "address": "1170 Broadway, New York, NY 10001",
+      "category": "jewelry",
+      "kind": "pop_up",
+      "url": "https://luma.com/iw1voeq2",
+      "blurb": "Try on pieces from the Odesa jewelry studio and meet founder Rita Molchanova at Saturday’s 3 PM styling session.",
+      "date": "2026-12-12",
+      "start_time": "12:00",
+      "end_time": "20:00",
+      "time_label": "12–8 PM daily",
+      "admission": "RSVP"
     },
     {
       "id": "vera-list-center-at-the-new-school-war-trash-symposium-f4c3cb33",
@@ -187,13 +203,13 @@
       "address": "63 Fifth Ave, Lower Level, New York, NY 10003",
       "category": "lecture",
       "kind": "timed",
-      "url": "https://www.sculpture-center.org/events/15062/off-site-program-war-trash",
-      "blurb": "Afternoon symposium presented with SculptureCenter and Bard CHRA unpacking the material archaeology of U.S. military surplus behind Aziz Hazara's exhibition Coming Home.",
+      "url": "https://veralistcenter.org/events/war-trash",
+      "blurb": "Aziz Hazara and fellow panelists discuss the objects abandoned at Bagram Airfield and what military waste reveals about the aftermath of war.",
       "date": "2026-12-12",
       "start_time": "15:00",
       "end_time": "17:30",
       "time_label": "3–5:30 PM",
-      "admission": "RSVP"
+      "admission": "Free / RSVP"
     },
     {
       "id": "index-greenpoint-building-interactive-apps-576de74d",
@@ -204,7 +220,7 @@
       "category": "index",
       "kind": "timed",
       "url": "https://luma.com/35edfbfx",
-      "blurb": "Node-based creative coding workshop using Fuser's visual canvas to connect generative media, code, and AI into embeddable interactive games and apps.",
+      "blurb": "Jillian Leedy teaches participants to connect code and generative media in Fuser’s node-based canvas and publish an interactive app or game.",
       "date": "2026-12-13",
       "start_time": "13:30",
       "end_time": "16:30",
@@ -212,18 +228,18 @@
       "admission": "$30"
     },
     {
-      "id": "pioneer-works-at-anthology-film-archives-eyeworks-2026-experimental-animation-screening-a4c6ee73",
-      "title": "Eyeworks 2026 Experimental Animation Screening",
-      "venue": "Pioneer Works at Anthology Film Archives",
+      "id": "anthology-film-archives-eyeworks-festival-of-experimental-animation-d72e2dc5",
+      "title": "Eyeworks Festival of Experimental Animation",
+      "venue": "Anthology Film Archives",
       "neighborhood": "East Village",
       "address": "32 Second Ave, New York, NY 10003",
       "category": "index",
       "kind": "timed",
-      "url": "https://pioneerworks.org/programs/eyeworks-2026",
-      "blurb": "Co-presented by Pioneer Works, three experimental animation programs spotlighting Chris Sullivan alongside new and archival frame-by-frame works by 24 filmmakers.",
+      "url": "https://www.anthologyfilmarchives.org/film_screenings/calendar",
+      "blurb": "Anthology screens The Orbit of Minor Satellites at 2 PM, followed by two programs of experimental animated shorts.",
       "date": "2026-12-13",
       "start_time": "14:00",
-      "time_label": "2 PM, 5:30 PM & 8 PM"
+      "time_label": "2 PM, 5:30 PM and 8 PM"
     },
     {
       "id": "e-flux-screening-room-invocation-for-the-undefended-heart-109834df",
@@ -234,10 +250,25 @@
       "category": "lecture",
       "kind": "timed",
       "url": "https://www.e-flux.com/events/6783410/invocation-for-the-undefended-heart",
-      "blurb": "Screening of Han Mengyun's 2026 film Dhikr followed by a conversation between Han and Suyi Xu on materiality, modernist painting, and industrial cadence.",
+      "blurb": "Han Mengyun screens her 2026 film Dhikr and discusses its material processes with artist Suyi Xu.",
       "date": "2026-12-15",
       "start_time": "19:00",
       "time_label": "7 PM",
+      "admission": "$12 ($10 student)"
+    },
+    {
+      "id": "e-flux-fault-lines-films-from-the-9th-edition-of-the-lu-57da672c",
+      "title": "Fault Lines: Films from the 9th Edition of the Lubumbashi Biennale",
+      "venue": "e-flux",
+      "neighborhood": "Clinton Hill",
+      "address": "172 Classon Ave, Brooklyn, NY 11205",
+      "category": "lecture",
+      "kind": "timed",
+      "url": "https://www.e-flux.com/events/6783409/fault-lines-films-from-the-9th-edition-of-the-lubumbashi-biennale",
+      "blurb": "The African Film Institute screens works from its Lubumbashi Biennale program that consider economic, racial and regional histories through moving images.",
+      "date": "2026-12-17",
+      "start_time": "18:00",
+      "time_label": "6 PM",
       "admission": "$12 ($10 student)"
     },
     {
@@ -249,12 +280,12 @@
       "category": "design",
       "kind": "timed",
       "url": "https://luma.com/y2cg3hsh",
-      "blurb": "Four SVA graduate design programs open three floors of studios for visitors to try prototypes and discuss works in progress with students and faculty.",
+      "blurb": "Five SVA graduate programs open three floors of studios for visitors to try prototypes and discuss works in progress with students and faculty.",
       "date": "2026-12-18",
       "start_time": "16:00",
       "end_time": "20:00",
       "time_label": "4–8 PM",
-      "admission": "Free / RSVP"
+      "admission": "RSVP"
     },
     {
       "id": "st-paul-cobble-hill-fad-market-holiday-pop-up-cobble-hill-fa9f51ae",
@@ -301,20 +332,6 @@
       "hours": "Tue–Sat 11 AM–5 PM"
     },
     {
-      "id": "long-story-short-dani-mckenzie-a-puff-of-smoke-b437ded4",
-      "title": "Dani McKenzie: A Puff of Smoke",
-      "venue": "Long Story Short",
-      "neighborhood": "Chinatown / Henry St",
-      "address": "52 Henry St, New York, NY 10002",
-      "category": "henry_st",
-      "kind": "on_view",
-      "url": "https://www.lss.gallery/shows/a-puff-of-smoke",
-      "blurb": "Thirteen oil paintings on linen and board framing nocturnal New York apartments, fire escapes, and street-level shop windows in warm interior light, closing December 13.",
-      "start_date": "2026-11-05",
-      "end_date": "2026-12-13",
-      "hours": "Wed–Sun 12–6 PM"
-    },
-    {
       "id": "salon-94-design-alexandre-de-betak-truss-light-sculptures-01-45e578c4",
       "title": "Alexandre de Betak: TRUSS LIGHT SCULPTURES 01",
       "venue": "Salon 94 Design",
@@ -343,6 +360,20 @@
       "hours": "Tue–Sat 12–6 PM"
     },
     {
+      "id": "luhring-augustine-jason-moran-stacks-84543beb",
+      "title": "Jason Moran: STACKS",
+      "venue": "Luhring Augustine",
+      "neighborhood": "Chelsea",
+      "address": "531 West 24th St, New York, NY 10011",
+      "category": "chelsea",
+      "kind": "on_view",
+      "url": "https://www.luhringaugustine.com/exhibitions/jason-moran3",
+      "blurb": "Two upright parlor pianos stacked into a sculpture anchor an exhibition of Jason Moran’s video and piano-keyboard drawings.",
+      "start_date": "2026-11-06",
+      "end_date": "2026-12-19",
+      "hours": "Tue–Sat 10 AM–6 PM"
+    },
+    {
       "id": "superhouse-pattern-recognition-superhouse-at-five-9ff3e04c",
       "title": "Pattern Recognition: Superhouse at Five",
       "venue": "Superhouse",
@@ -351,7 +382,7 @@
       "category": "design",
       "kind": "on_view",
       "url": "https://www.superhouse.us/exhibitions/pattern-recognition",
-      "blurb": "Fifth-anniversary survey uniting 21 art-furniture and radical-craft artists including Aspen Golann and Alex Locadia with archival and studio objects, closing December 19.",
+      "blurb": "A fifth-anniversary survey of art furniture and studio craft includes Aspen Golann’s embroidered cabinet and work by Michele Oka Doner.",
       "start_date": "2026-11-06",
       "end_date": "2026-12-19",
       "hours": "Tue–Sat 12–6 PM"
@@ -365,7 +396,7 @@
       "category": "henry_st",
       "kind": "on_view",
       "url": "https://companygallery.us/exhibitions/the-sword-the-horse-and-the-silence",
-      "blurb": "Beaded sculptures, stained-glass windows, acrylic-bead plexiglass panels, and paintings reworking the Saint George and the Dragon motif, closing December 19.",
+      "blurb": "Raúl de Nieves reworks the Saint George and the Dragon story through beaded sculpture, stained glass, and acrylic-bead panels.",
       "start_date": "2026-11-05",
       "end_date": "2026-12-19",
       "hours": "Tue–Sat 12–6 PM"
@@ -421,7 +452,7 @@
       "category": "jewelry",
       "kind": "on_view",
       "url": "https://urbanglass.org/events/detail/urbansparkle-2026",
-      "blurb": "Annual art-jewelry exhibition highlighting four contemporary metalsmiths and glass artists—Meghan Schmiedel, Danielle Embry, Myriam Saavedra, and Tanya Crane—working in vitreous enamel.",
+      "blurb": "Four artists show enamel jewelry, including Tanya Crane’s black-and-white marks fired onto copper and Myriam Saavedra’s pieces informed by queer nightlife.",
       "start_date": "2026-11-17",
       "end_date": "2027-01-10",
       "hours": "Tue–Sat 11 AM–7 PM, Sun 11 AM–5 PM"
@@ -441,20 +472,6 @@
       "hours": "Tue–Sat 10 AM–6 PM"
     },
     {
-      "id": "hauser-wirth-cristina-iglesias-possible-matter-51c93052",
-      "title": "Cristina Iglesias: Possible Matter",
-      "venue": "Hauser & Wirth",
-      "neighborhood": "Chelsea",
-      "address": "542 West 22nd St, New York, NY 10011",
-      "category": "chelsea",
-      "kind": "on_view",
-      "url": "https://www.galleriesnow.net/shows/cristina-iglesias-possible-matter/",
-      "blurb": "Immersive architectural dome sculpture and four cast wall-based reliefs investigating organic erosion, relief cavities, and constructed shelter.",
-      "start_date": "2026-11-05",
-      "end_date": "2027-01-16",
-      "hours": "Tue–Sat 10 AM–6 PM"
-    },
-    {
       "id": "pace-gallery-elmgreen-dragset-transition-691350ab",
       "title": "Elmgreen & Dragset: TRANSITION",
       "venue": "Pace Gallery",
@@ -467,6 +484,20 @@
       "start_date": "2026-11-06",
       "end_date": "2027-01-16",
       "hours": "Tue–Sat 10 AM–6 PM"
+    },
+    {
+      "id": "demisch-danant-jos-devriendt-terra-sigillata-d6c28dfc",
+      "title": "Jos Devriendt: Terra Sigillata",
+      "venue": "Demisch Danant",
+      "neighborhood": "Greenwich Village",
+      "address": "30 West 12th St, New York, NY 10011",
+      "category": "design",
+      "kind": "on_view",
+      "url": "https://www.demischdanant.com/exhibitions/jos-devriendt-terra-sigillata",
+      "blurb": "Jos Devriendt presents ceramic table lamps in the Night & Day series, using terra sigillata to finish their surfaces.",
+      "start_date": "2026-12-03",
+      "end_date": "2027-01-16",
+      "hours": "Mon–Fri 10 AM–6 PM, Sat 12–5 PM"
     },
     {
       "id": "gladstone-gallery-sarah-lucas-and-cerith-wyn-evans-je-pense-7b0bb234",
@@ -497,9 +528,9 @@
       "hours": "Mon–Fri 11 AM–6 PM, Sat 12–6 PM"
     },
     {
-      "id": "ellie-rines-gallery-46-walker-wretched-mirror-6a851f2c",
+      "id": "ellie-rines-gallery-wretched-mirror-d4ce56b8",
       "title": "Wretched Mirror",
-      "venue": "Ellie Rines Gallery (46 Walker)",
+      "venue": "Ellie Rines Gallery",
       "neighborhood": "Chinatown / Tribeca",
       "address": "46 Walker St, New York, NY 10013",
       "category": "henry_st",
@@ -509,6 +540,20 @@
       "start_date": "2026-12-04",
       "end_date": "2027-01-30",
       "hours": "Wed–Sun 12–6 PM"
+    },
+    {
+      "id": "the-noguchi-museum-no-ordinary-light-akari-at-75-96175e12",
+      "title": "No Ordinary Light: Akari at 75",
+      "venue": "The Noguchi Museum",
+      "neighborhood": "Long Island City",
+      "address": "9-01 33rd Rd, Long Island City, NY 11106",
+      "category": "design",
+      "kind": "on_view",
+      "url": "https://www.noguchi.org/museum/exhibitions/view/no-ordinary-light-akari-at-75/",
+      "blurb": "Early and recent examples of Isamu Noguchi’s paper-and-bamboo Akari light sculptures trace the forms he developed with makers in Gifu, Japan.",
+      "start_date": "2026-11-04",
+      "end_date": "2027-09-05",
+      "hours": "Wed–Sun 10 AM–5 PM, closed Dec 25"
     }
   ]
 }
