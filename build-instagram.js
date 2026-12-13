@@ -206,7 +206,7 @@ function renderItem(item) {
   if (item.isVideo && !item.video) {
     return `
         <div class="ig-item">
-          <a href="${url}" target="_blank" rel="noopener">${media}</a>${badge}
+          <a href="${url}" target="_blank" rel="noopener noreferrer">${media}</a>${badge}
         </div>`;
   }
 
@@ -220,6 +220,8 @@ function buildPage(rows, items) {
   const years = items.map(i => i.date.slice(0, 4));
   const span = `${Math.min(...years)}–${Math.max(...years)}`;
   const videos = items.filter(i => i.isVideo).length;
+  const description = `Visual archive of ${items.length} posts and ${videos} videos (${span}) from Mitchell Craft (@murchellcruft) — 3D, VFX, procedural experiments and generative work.`;
+  const ogImage = (items[0] && items[0].poster) || 'https://mitchellcraft.net/media/moncler-x-salehe-bembury/images/bg-01-Moncler_SaleheBembury_FW23_0660_VFX_Retouched.webp';
 
   const grid = rows.map(row => {
     // A trailing row with fewer than three items stretches to fill the width
@@ -236,6 +238,16 @@ function buildPage(rows, items) {
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Instagram Archive — Mitchell Craft</title>
+  <meta name="description" content="${description}">
+  <link rel="canonical" href="https://mitchellcraft.net/instagram.html">
+  <meta property="og:title" content="Instagram Archive — Mitchell Craft">
+  <meta property="og:description" content="${description}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://mitchellcraft.net/instagram.html">
+  <meta property="og:image" content="${ogImage}">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="stylesheet" href="style.css?v=${assetVersion}">
 </head>
 <body>
@@ -274,7 +286,7 @@ function buildPage(rows, items) {
       <div class="header-name">
         <h1>Instagram Archive</h1>
         <p class="tagline">${items.length} posts · ${videos} videos · ${span}</p>
-        <p class="tagline-sub">Everything posted to <a href="https://instagram.com/murchellcruft" target="_blank">@murchellcruft</a></p>
+        <p class="tagline-sub">Everything posted to <a href="https://instagram.com/murchellcruft" target="_blank" rel="noopener noreferrer">@murchellcruft</a></p>
       </div>
     </header>
 
@@ -287,13 +299,10 @@ function buildPage(rows, items) {
   <footer class="site-footer">
     <a href="mailto:mitchell.a.craft@gmail.com">mitchell.a.craft@gmail.com</a>
     <span class="footer-sep">·</span>
-    <a href="https://instagram.com/murchellcruft" target="_blank">@murchellcruft</a>
+    <a href="https://instagram.com/murchellcruft" target="_blank" rel="noopener noreferrer">@murchellcruft</a>
   </footer>
 
   <script src="script.js?v=${assetVersion}"></script>
-  <!-- Temporary curation tool: add ?curate=1 to the URL. Delete this line and
-       curate.js when the archive has been culled. -->
-  <script src="curate.js?v=${assetVersion}"></script>
 </body>
 </html>
 `;

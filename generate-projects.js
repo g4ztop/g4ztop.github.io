@@ -183,16 +183,114 @@ const caseNotes = {
   voidclimber: ['Procedural level generation in Blender and Python.', 'Modular assets and four historical epochs', 'Rule-based assembly and environment variation', 'Distinct level layouts within the game’s art direction']
 };
 
+const DEFAULT_OG_IMAGE = 'https://mitchellcraft.net/media/moncler-x-salehe-bembury/images/bg-01-Moncler_SaleheBembury_FW23_0660_VFX_Retouched.webp';
+
+function toSiteUrl(relPath) {
+  if (!relPath) return DEFAULT_OG_IMAGE;
+  if (/^https?:\/\//i.test(relPath)) return relPath;
+  return 'https://mitchellcraft.net/' + relPath.replace(/^\.\.\//, '').replace(/^\//, '');
+}
+
+function resolveOgImage(project, media) {
+  if (media && media.hero) {
+    if (media.hero.type === 'image' && media.hero.file) {
+      return toSiteUrl(imgPath(project, media.hero.file));
+    }
+    if (media.hero.type === 'video' && media.hero.poster) {
+      return toSiteUrl(imgPath(project, media.hero.poster));
+    }
+  }
+  const firstGalleryImg = media && Array.isArray(media.gallery)
+    ? media.gallery.find(item => item.type === 'image' && item.file)
+    : null;
+  if (firstGalleryImg) {
+    return toSiteUrl(imgPath(project, firstGalleryImg.file));
+  }
+  const fallbackSlugImg = `images/${project.slug}.jpg`;
+  if (fs.existsSync(path.join(__dirname, fallbackSlugImg))) {
+    return toSiteUrl(fallbackSlugImg);
+  }
+  return DEFAULT_OG_IMAGE;
+}
+
+const dimCache = new Map();
+
+function readImageDimensions(filePath) {
+  if (dimCache.has(filePath)) return dimCache.get(filePath);
+  let dims = null;
+  try {
+    const buf = fs.readFileSync(filePath);
+    if (buf.length >= 24 && buf.toString('ascii', 0, 8) === '\x89PNG\r\n\x1a\n') {
+      dims = { width: buf.readUInt32BE(16), height: buf.readUInt32BE(20) };
+    } else if (buf.length >= 10 && (buf.toString('ascii', 0, 6) === 'GIF87a' || buf.toString('ascii', 0, 6) === 'GIF89a')) {
+      dims = { width: buf.readUInt16LE(6), height: buf.readUInt16LE(8) };
+    } else if (buf.length >= 30 && buf.toString('ascii', 0, 4) === 'RIFF' && buf.toString('ascii', 8, 12) === 'WEBP') {
+      const chunk = buf.toString('ascii', 12, 16);
+      if (chunk === 'VP8X' && buf.length >= 30) {
+        const w = 1 + (buf[24] | (buf[25] << 8) | (buf[26] << 16));
+        const h = 1 + (buf[27] | (buf[28] << 8) | (buf[29] << 16));
+        dims = { width: w, height: h };
+      } else if (chunk === 'VP8L' && buf.length >= 25 && buf[20] === 0x2f) {
+        const b0 = buf[21], b1 = buf[22], b2 = buf[23], b3 = buf[24];
+        const w = 1 + (((b1 & 0x3f) << 8) | b0);
+        const h = 1 + (((b3 & 0x0f) << 10) | (b2 << 2) | ((b1 & 0xc0) >> 6));
+        dims = { width: w, height: h };
+      } else if (chunk === 'VP8 ' && buf.length >= 30 && buf[23] === 0x9d && buf[24] === 0x01 && buf[25] === 0x2a) {
+        const w = buf.readUInt16LE(26) & 0x3fff;
+        const h = buf.readUInt16LE(28) & 0x3fff;
+        dims = { width: w, height: h };
+      }
+    } else if (buf.length >= 4 && buf[0] === 0xff && buf[1] === 0xd8) {
+      let offset = 2;
+      while (offset + 4 < buf.length) {
+        if (buf[offset] !== 0xff) { offset++; continue; }
+        while (offset < buf.length && buf[offset] === 0xff) offset++;
+        if (offset >= buf.length) break;
+        const marker = buf[offset++];
+        if (marker === 0xd9 || marker === 0xda) break;
+        if (marker === 0x01 || (marker >= 0xd0 && marker <= 0xd8)) continue;
+        if (offset + 2 > buf.length) break;
+        const len = buf.readUInt16BE(offset);
+        const isSof = (marker >= 0xc0 && marker <= 0xc3) ||
+                      (marker >= 0xc5 && marker <= 0xc7) ||
+                      (marker >= 0xc9 && marker <= 0xcb) ||
+                      (marker >= 0xcd && marker <= 0xcf);
+        if (isSof && offset + 7 < buf.length) {
+          const h = buf.readUInt16BE(offset + 3);
+          const w = buf.readUInt16BE(offset + 5);
+          dims = { width: w, height: h };
+          break;
+        }
+        offset += len;
+      }
+    }
+  } catch (_) {
+    dims = null;
+  }
+  dimCache.set(filePath, dims);
+  return dims;
+}
+
+function imgDimAttrs(relSrc) {
+  if (!relSrc || /^https?:\/\//i.test(relSrc)) return '';
+  const clean = relSrc.replace(/^\.\.\//, '').replace(/^\//, '');
+  const dims = readImageDimensions(path.join(__dirname, clean));
+  return dims && dims.width > 0 && dims.height > 0
+    ? ` width="${dims.width}" height="${dims.height}"`
+    : '';
+}
+
 function escapeHtml(value) { return String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
-function metadata(title, description, route) {
+function metadata(title, description, route, ogImage = DEFAULT_OG_IMAGE) {
   const url = 'https://mitchellcraft.net/' + route;
+  const image = toSiteUrl(ogImage);
   return `<meta name="description" content="${escapeHtml(description)}">
   <link rel="canonical" href="${url}">
   <meta property="og:title" content="${escapeHtml(title)}">
   <meta property="og:description" content="${escapeHtml(description)}">
   <meta property="og:type" content="website">
   <meta property="og:url" content="${url}">
-  <meta property="og:image" content="https://mitchellcraft.net/media/moncler-x-salehe-bembury/images/bg-01-Moncler_SaleheBembury_FW23_0660_VFX_Retouched.webp">
+  <meta property="og:image" content="${escapeHtml(image)}">
   <meta name="twitter:card" content="summary_large_image">`;
 }
 function renderOverview(project) {
@@ -348,7 +446,7 @@ function renderDescription(text) {
 function renderLinks(links) {
   if (!links || !links.length) return '';
   const items = links.map(l =>
-    `<a href="${l.url}" target="_blank" rel="noopener">${l.label} ↗</a>`
+    `<a href="${l.url}" target="_blank" rel="noopener noreferrer">${l.label} ↗</a>`
   ).join('\n      ');
   return `
     <div class="proj-links">
@@ -363,7 +461,8 @@ function renderHero(project, hero) {
     const poster = hero.poster ? ` poster="${imgPath(project, hero.poster)}"` : '';
     return `<video src="${vidPath(project, hero.file)}" data-loop-preview muted loop playsinline controls preload="metadata"${poster}></video>`;
   }
-  return `<img src="${imgPath(project, hero.file)}" alt="${project.title}" loading="lazy">`;
+  const src = imgPath(project, hero.file);
+  return `<img src="${src}" alt="${project.title}"${imgDimAttrs(src)} loading="lazy">`;
 }
 
 function renderEmbeds(project) {
@@ -390,9 +489,10 @@ function renderStills(project, gallery) {
           <video data-src="${vidPath(project, item.file)}" data-loop-preview muted loop playsinline controls preload="none"></video>
         </div>`;
     }
+    const src = imgPath(project, item.file);
     return `
         <div class="${cls}">
-          <img src="${imgPath(project, item.file)}" alt="${project.title} still" loading="lazy">
+          <img src="${src}" alt="${project.title} still"${imgDimAttrs(src)} loading="lazy">
         </div>`;
   }).join('');
 }
@@ -442,7 +542,9 @@ function buildPage(project, index, media) {
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>${escapeHtml(project.title)} — Mitchell Craft</title>
-  ${metadata(project.title + " — Mitchell Craft", caseNotes[project.slug]?.[0] || project.cardSub || project.title, `projects/${project.slug}.html`)}
+  ${metadata(project.title + " — Mitchell Craft", caseNotes[project.slug]?.[0] || project.cardSub || project.title, `projects/${project.slug}.html`, resolveOgImage(project, media))}
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="stylesheet" href="../style.css?v=${assetVersion}">
 </head>
 <body class="project-page">
@@ -511,7 +613,7 @@ function buildPage(project, index, media) {
   <footer class="site-footer">
     <a href="mailto:mitchell.a.craft@gmail.com">mitchell.a.craft@gmail.com</a>
     <span class="footer-sep">·</span>
-    <a href="https://instagram.com/murchellcruft" target="_blank">@murchellcruft</a>
+    <a href="https://instagram.com/murchellcruft" target="_blank" rel="noopener noreferrer">@murchellcruft</a>
   </footer>
 
   <script src="../script.js?v=${assetVersion}"></script>
@@ -571,6 +673,9 @@ function buildMiscPage() {
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>MISC. PROJECTS — Mitchell Craft</title>
+  ${metadata("MISC. PROJECTS — Mitchell Craft", "Selected smaller projects by Mitchell Craft: 1000 Deaths, PITSTOP album promos, and Ultraman Connection virtual production.", "projects/misc.html", "images/ultraman.jpg")}
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="stylesheet" href="../style.css?v=${assetVersion}">
 </head>
 <body class="project-page">
@@ -617,7 +722,7 @@ function buildMiscPage() {
   <footer class="site-footer">
     <a href="mailto:mitchell.a.craft@gmail.com">mitchell.a.craft@gmail.com</a>
     <span class="footer-sep">·</span>
-    <a href="https://instagram.com/murchellcruft" target="_blank">@murchellcruft</a>
+    <a href="https://instagram.com/murchellcruft" target="_blank" rel="noopener noreferrer">@murchellcruft</a>
   </footer>
 
   <script src="../script.js?v=${assetVersion}"></script>
@@ -634,7 +739,7 @@ function buildCard(project) {
         <article class="card ${projects.indexOf(project) < 2 ? 'span-6 featured-card' : 'span-3'}" data-review-id="card-${project.slug}">
           <a href="projects/${project.slug}.html">
             <div class="card-img" style="background-color:#0d0d0d;">
-              <img src="${project.card}" alt="${project.title}" ${projects.indexOf(project) === 0 ? 'fetchpriority="high" loading="eager"' : 'loading="lazy"'}${zoom}>
+              <img src="${project.card}" alt="${project.title}"${imgDimAttrs(project.card)} ${projects.indexOf(project) === 0 ? 'fetchpriority="high" loading="eager"' : 'loading="lazy"'}${zoom}>
             </div>
             <div class="card-info">
               <h2>${project.title}</h2>${sub}
@@ -651,7 +756,7 @@ function buildWorkPage() {
         <article class="card span-3">
           <a href="projects/misc.html">
             <div class="card-img" style="background-color:#0d0d0d;">
-              <img src="images/ultraman.jpg" alt="Misc. Projects" loading="lazy">
+              <img src="images/ultraman.jpg" alt="Misc. Projects"${imgDimAttrs('images/ultraman.jpg')} loading="lazy">
             </div>
             <div class="card-info">
               <h2>MISC. PROJECTS</h2>
@@ -675,6 +780,8 @@ function buildWorkPage() {
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Mitchell Craft — AI + 3D Production Pipelines</title>
   ${metadata("Mitchell Craft — AI + 3D Production Pipelines", "Creative technologist at Google on YouTube’s Effects team. AI-assisted production workflows, Blender, real-time graphics and commercial VFX. Based in NYC.", "")}
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="stylesheet" href="style.css?v=${assetVersion}">
 </head>
 <body>
@@ -718,7 +825,7 @@ function buildWorkPage() {
       </div>
       <div class="header-contact">
         <a href="mailto:mitchell.a.craft@gmail.com">mitchell.a.craft@gmail.com</a>
-        <a href="https://instagram.com/murchellcruft" target="_blank">@murchellcruft</a>
+        <a href="https://instagram.com/murchellcruft" target="_blank" rel="noopener noreferrer">@murchellcruft</a>
       </div>
     </header>
 
@@ -750,7 +857,7 @@ ${cards}
   <footer class="site-footer">
     <a href="mailto:mitchell.a.craft@gmail.com">mitchell.a.craft@gmail.com</a>
     <span class="footer-sep">·</span>
-    <a href="https://instagram.com/murchellcruft" target="_blank">@murchellcruft</a>
+    <a href="https://instagram.com/murchellcruft" target="_blank" rel="noopener noreferrer">@murchellcruft</a>
   </footer>
 
   <script src="script.js?v=${assetVersion}"></script>
@@ -793,14 +900,14 @@ if (fs.existsSync(comingSoonPath)) {
   console.log('✓  index.html');
 }
 
-// about.html and coming-soon.html are hand-maintained; keep their asset URLs
-// on the same version stamp as the generated pages.
-['about.html', 'coming-soon.html'].forEach(file => {
+// about.html, coming-soon.html, instagram.html, and 404.html are hand-maintained / separately
+// generated; keep their asset URLs on the same version stamp as the generated pages.
+['about.html', 'coming-soon.html', 'instagram.html', '404.html'].forEach(file => {
   const full = path.join(__dirname, file);
   if (!fs.existsSync(full)) return;
   const before = fs.readFileSync(full, 'utf8');
   const after = before.replace(
-    /(href|src)="(style\.css|script\.js)(\?v=[^"]*)?"/g,
+    /(href|src)="(\/?(?:style\.css|script\.js))(\?v=[^"]*)?"/g,
     (_, attr, asset) => `${attr}="${asset}?v=${assetVersion}"`
   );
   if (after !== before) {

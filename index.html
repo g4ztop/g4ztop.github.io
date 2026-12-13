@@ -11,7 +11,10 @@
   <meta property="og:description" content="Creative Technologist on YouTube’s Effects team at Google. AI + 3D production pipelines, real-time graphics, and commercial VFX in NYC.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://mitchellcraft.net/">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://mitchellcraft.net/media/flower-field/poster.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -66,7 +69,7 @@
   <link rel="preload" href="media/flower-field/fonts/DMSerifDisplay.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="media/flower-field/field.css">
 </head>
-<body data-intro="loading" data-field-ui="off" data-quality-lock="high">
+<body data-intro="loading" data-field-ui="off">
   <div id="arrival" aria-label="Welcome">
     <div class="arrival-loader" role="status">
       <svg class="arrival-spinner" viewBox="-32 -32 64 64" aria-hidden="true">
@@ -76,7 +79,7 @@
       <span>One moment</span>
     </div>
     <p class="arrival-line" aria-live="polite" aria-atomic="true"></p>
-    <button class="arrival-skip" type="button" hidden>Skip intro <span aria-hidden="true">↗</span></button>
+    <button class="arrival-skip" type="button">Skip intro <span aria-hidden="true">↗</span></button>
   </div>
   <div class="field" aria-hidden="true"><canvas id="flower-field"></canvas></div>
   <div class="page">
@@ -84,7 +87,11 @@
       <h1>Mitchell Craft</h1>
       <p class="identity-role">Creative Technologist at Google (YouTube Effects) · NYC</p>
       <p class="identity-bio">I build controllable AI + 3D production pipelines, interactive AR tools, and real-time graphics systems — combining Blender, shaders, and agentic workflows. Co-founder of INCworks Studio (Miu Miu, Moncler, Megan Thee Stallion, Bring Me The Horizon); MFA in Digital Art, Tulane University.</p>
-      <nav aria-label="Find me elsewhere">
+      <nav aria-label="Primary and external links">
+        <a href="/about.html">About</a>
+        <span aria-hidden="true">-</span>
+        <a href="/instagram.html">Archive</a>
+        <span aria-hidden="true">-</span>
         <a href="https://www.linkedin.com/in/mitchell-c-1a5757141/">LinkedIn</a>
         <span aria-hidden="true">-</span>
         <a href="https://github.com/g4ztop">GitHub</a>
@@ -98,6 +105,7 @@
       <p class="site-status">Full portfolio archive in progress</p>
     </main>
   </div>
+  <button id="motion" class="motion-toggle" type="button" hidden></button>
   <script type="module" src="media/flower-field/field.js"></script>
 <noscript><style>#arrival{display:none}body[data-intro] .field,body[data-intro] .page{opacity:1;visibility:visible}</style></noscript>
 </body>

@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Security Contract &amp; Architecture — Archivolt</title>
+<meta name="description" content="An honest breakdown of Archivolt's encryption: AES-256-GCM chunked streaming, HKDF per-file keys, Keychain protection, P-256 share inbox, portable backups — and its known limits.">
+<meta name="theme-color" content="#111111">
+<link rel="canonical" href="https://mitchellcraft.net/archivolt/security/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mitchellcraft.net/archivolt/security/">
+<meta property="og:title" content="Security Contract &amp; Architecture — Archivolt">
+<meta property="og:description" content="An honest breakdown of Archivolt's encryption: AES-256-GCM chunked streaming, HKDF per-file keys, Keychain protection, P-256 share inbox, portable backups — and its known limits.">
+<meta property="og:image" content="https://mitchellcraft.net/archivolt/og-icon.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Security Contract &amp; Architecture — Archivolt">
+<meta name="twitter:description" content="An honest breakdown of Archivolt's encryption: AES-256-GCM chunked streaming, HKDF per-file keys, Keychain protection, P-256 share inbox, portable backups — and its known limits.">
+<meta name="twitter:image" content="https://mitchellcraft.net/archivolt/og-icon.png">
+<link rel="icon" href="/archivolt/icon-64.png" type="image/png">
+<link rel="apple-touch-icon" href="/archivolt/og-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/archivolt/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="/archivolt/"><img src="/archivolt/icon-64.png" alt="" width="28" height="28">Archivolt</a>
+    <nav aria-label="Primary">
+      <ul>
+        <li class="hide-sm"><a href="/archivolt/security/" aria-current="page">Security</a></li>
+        <li class="hide-sm"><a href="/archivolt/privacy/">Privacy</a></li>
+        <li><a href="/archivolt/support/">Support</a></li>
+        <li><a class="btn primary small" href="/archivolt/#download">Download</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <div class="doc-hero">
+      <span class="label brass">Security Contract &amp; Architecture</span>
+      <h1>What we promise, how it works, and where it stops.</h1>
+      <p class="lede">Security claims are only useful if they include their limits. This page describes Archivolt's cryptographic design and threat model in plain terms.</p>
+    </div>
+
+    <div class="doc">
+      <aside class="toc" aria-label="On this page">
+        <span class="label">On this page</span>
+        <ol>
+          <li><a href="#contract">The contract</a></li>
+          <li><a href="#threat-model">Threat model</a></li>
+          <li><a href="#encryption">File encryption</a></li>
+          <li><a href="#keys">Key hierarchy</a></li>
+          <li><a href="#keychain">Keychain domains</a></li>
+          <li><a href="#share">Share inbox</a></li>
+          <li><a href="#backup">Backups &amp; recovery</a></li>
+          <li><a href="#network">Network boundary</a></li>
+          <li><a href="#limits">Known limits</a></li>
+          <li><a href="#report">Reporting issues</a></li>
+        </ol>
+      </aside>
+
+      <article class="prose">
+        <section id="contract">
+          <h2>The contract</h2>
+          <ol>
+            <li>No accounts, no telemetry, no advertising or analytics SDKs, and no developer cloud.</li>
+            <li>Every original, thumbnail and metadata record is encrypted before it is written to storage.</li>
+            <li>Modified, truncated, reordered or substituted ciphertext is detected and rejected <em>before</em> plaintext is used.</li>
+            <li>Export and backup are never gated behind payment.</li>
+            <li>Only standard, platform-provided primitives (Apple CryptoKit and Security framework). No custom cryptographic algorithms and no private APIs.</li>
+            <li>Unknown file or backup format versions fail closed.</li>
+          </ol>
+          <div class="callout">
+            <span class="label">Honesty note</span>
+            <p>Archivolt has not been independently audited. We publish the design so that it can be reviewed, and we describe limitations rather than hide them.</p>
+          </div>
+        </section>
+
+        <section id="threat-model">
+          <h2>Threat model</h2>
+          <p><strong>Protected against:</strong> someone who obtains copies of the app's stored files — originals, thumbnails, metadata — while the vault key is unavailable (for example, a locked device, a file-system extraction or an unauthenticated backup of app storage). Tampering with that stored data is detected.</p>
+          <p><strong>Part of the trust boundary:</strong> the iOS sandbox, your device passcode, the Keychain and Data Protection. Archivolt builds on these rather than replacing them.</p>
+        </section>
+
+        <section id="encryption">
+          <h2>AES-256-GCM, 1&nbsp;MiB chunked streaming</h2>
+          <p>Files are encrypted with AES-256-GCM in 1&nbsp;MiB chunks. Each chunk carries its own authentication tag and is bound to its position and to the file it belongs to, so chunks cannot be silently reordered, dropped or moved between files.</p>
+          <p>Streaming is why Archivolt can handle videos up to 16&nbsp;GiB: encryption and decryption proceed chunk by chunk, so memory use stays small and playback can seek without decrypting the whole file. Images are limited to 64&nbsp;MiB.</p>
+        </section>
+
+        <section id="keys">
+          <h2>HKDF per-file keys</h2>
+          <p>A random 256-bit base key never encrypts media directly. Instead, a unique key for each file and role (original, thumbnail, metadata) is derived with HKDF-SHA256 using a per-file random identifier as context. Compromise of one derived file key does not reveal the base key or any other file.</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Element</th><th>Mechanism</th></tr></thead>
+              <tbody>
+                <tr><td>Cipher</td><td>AES-256-GCM (CryptoKit)</td></tr>
+                <tr><td>Chunk size</td><td>1&nbsp;MiB, individually authenticated</td></tr>
+                <tr><td>Per-file keys</td><td>HKDF-SHA256 from the domain key, bound to file identity and role</td></tr>
+                <tr><td>Integrity</td><td>GCM tags plus SHA-256 verification on import and backup</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="keychain">
+          <h2>Two-domain Keychain protection</h2>
+          <p>Keys live in the iOS Keychain as device-only, non-synchronizing items (<code>WhenUnlockedThisDeviceOnly</code>) — they are not part of iCloud Keychain and do not leave the device.</p>
+          <ul>
+            <li><strong>Library domain.</strong> A base key encrypts ordinary library content. App-wide authentication is optional; when enabled, the key is guarded by Keychain user-presence access control (Face ID, Touch ID or device passcode).</li>
+            <li><strong>Protected-folder domain.</strong> A separate random 256-bit key encrypts content inside protected folders. It always requires user presence and is never copied to an unprotected location. Turning app lock off cannot make protected content decryptable with the library key.</li>
+          </ul>
+          <p>Protection is inherited by subfolders, and an item belonging to any protected folder is protected everywhere it appears. Removing protection is a separate, authenticated action.</p>
+          <div class="callout">
+            <span class="label">What "scoped" means</span>
+            <p>All protected folders share one protected domain. A single successful authentication unlocks every protected folder for that session; they are not authenticated independently folder by folder.</p>
+          </div>
+        </section>
+
+        <section id="share">
+          <h2>P-256 ephemeral Share inbox</h2>
+          <p>The Share extension that receives media from other apps never holds a vault key and cannot decrypt anything. On first launch the app creates a P-256 key-agreement key pair in its own Keychain namespace and publishes only the public key.</p>
+          <p>For each shared attachment, the extension generates a fresh ephemeral P-256 key, performs key agreement with the app's public key and derives an encryption key with HKDF-SHA256 (versioned salt, both public keys and the entry identifier as context). The item is encrypted with the same chunked AES-GCM scheme and placed in an inbox. When you next open and authenticate to the app, it decrypts the entry, re-encrypts it into your library and removes the inbox copy. Shared items are never written to the shared container as plaintext.</p>
+        </section>
+
+        <section id="backup">
+          <h2>Portable backups with <code>.stillroombackup</code> recovery</h2>
+          <p>Backups are single-file archives containing only ciphertext. An authenticated, credential-encrypted manifest holds the keys, folder structure, tags and per-file descriptors with SHA-256 hashes. Your recovery key unlocks the manifest, so a backup can be restored on a new device without any account.</p>
+          <ul>
+            <li>Archives are verified during creation and reopened and checked again before being offered for saving.</li>
+            <li>Restore authenticates the manifest before trusting anything in it, validates exact sizes and rejects trailing data. Archive contents never choose a file path.</li>
+            <li>Original file names, metadata and keys stay inside encrypted data. Archive size and approximate item counts are visible.</li>
+          </ul>
+          <p><strong>We cannot recover your backup or recovery key.</strong> If both are lost, the data is gone by design.</p>
+        </section>
+
+        <section id="network">
+          <h2>Network boundary</h2>
+          <p>Browsing, search, playback, annotation and backup use no network APIs. The single exception is an explicit <strong>Download and save</strong> action for a direct HTTPS link you shared in: it uses an ephemeral request with no shared cookies, credentials or persistent cache, and the file is encrypted as it arrives.</p>
+        </section>
+
+        <section id="limits">
+          <h2>Known limits</h2>
+          <p>We would rather you know these now than discover them later.</p>
+          <ul>
+            <li><strong>Device-passcode fallback.</strong> Authentication allows biometrics with device-passcode fallback. Anyone who knows your device passcode can unlock Archivolt. We do not offer a biometrics-only mode.</li>
+            <li><strong>Compromised devices.</strong> A jailbroken or otherwise compromised OS, malicious code inside the unlocked app, malicious keyboards or accessibility tools are outside the model.</li>
+            <li><strong>While unlocked.</strong> Screenshots, screen recordings, cameras pointed at the display and RAM inspection are not prevented. Memory is not guaranteed to be zeroized.</li>
+            <li><strong>Coercion.</strong> Archivolt does not provide plausible deniability or protection against forced unlocking.</li>
+            <li><strong>Originals elsewhere.</strong> The original files you imported may remain in Photos or Files until you delete them, and anything you export leaves our protection.</li>
+            <li><strong>Metadata visible.</strong> Folder names, hierarchy, lock flags, object counts, approximate sizes and file timestamps are not hidden from someone with access to app storage.</li>
+            <li><strong>No rollback protection.</strong> Replacing the entire library with an older valid copy is not detected.</li>
+            <li><strong>No secure erase.</strong> Flash storage does not allow applications to guarantee that deleted data is physically overwritten; deleting a key makes data unreadable, not physically gone.</li>
+            <li><strong>Third-party providers.</strong> Cloud or file providers you pick for import or export have their own security properties.</li>
+          </ul>
+        </section>
+
+        <section id="report">
+          <h2>Reporting a security issue</h2>
+          <p>If you find a vulnerability, email <a href="mailto:mitchellcraft1@gmail.com?subject=Archivolt%20security%20report">mitchellcraft1@gmail.com</a> with details. Please give us a reasonable chance to fix it before public disclosure, and do not include real library contents.</p>
+        </section>
+      </article>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="brand" href="/archivolt/"><img src="/archivolt/icon-64.png" alt="" width="28" height="28">Archivolt</a>
+        <p>Private by architecture. An offline-first encrypted library for iPhone and iPad.</p>
+      </div>
+      <div>
+        <span class="label">Product</span>
+        <ul>
+          <li><a href="/archivolt/security/">Security</a></li>
+          <li><a href="/archivolt/privacy/">Privacy</a></li>
+          <li><a href="/archivolt/support/">Support</a></li>
+        </ul>
+      </div>
+      <div>
+        <span class="label">Contact</span>
+        <ul>
+          <li><a href="mailto:mitchellcraft1@gmail.com">mitchellcraft1@gmail.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal label">
+      <span>© 2026 Archivolt · No cookies · No trackers</span>
+      <span>Apple, App Store, Face ID and Touch ID are trademarks of Apple Inc.</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

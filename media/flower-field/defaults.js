@@ -36,7 +36,7 @@ export const DEFAULT_SETTINGS = Object.freeze({
   "interaction.interactionEnabled": true,
   "interaction.interactionRadius": 8.5,
   "interaction.interactionStrength": 0.27,
-  "playback.quality": "high",
+  "playback.quality": "auto",
   "playback.timeScale": 1,
   "playback.toneMappingExposure": 0.65,
   "playback.environmentIntensity": 0.29,

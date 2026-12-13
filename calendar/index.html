@@ -45,12 +45,13 @@
     <nav class="mobile-day-strip" id="mobile-day-strip" aria-label="Jump to day"></nav>
 
     <main id="calendar-main">
+      <div id="calendar-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
       <section class="schedule-section" aria-labelledby="timed-heading">
         <div class="section-bar">
           <h2 id="timed-heading" class="section-title">Timed Events, Lectures &amp; Receptions</h2>
           <span id="timed-count" class="section-count">0 blocks</span>
         </div>
-        <div id="week-grid" class="week-grid" role="region" aria-live="polite"></div>
+        <div id="week-grid" class="week-grid" role="region" aria-label="Weekly events"></div>
       </section>
 
       <section class="onview-section" id="onview-section" aria-labelledby="onview-heading">

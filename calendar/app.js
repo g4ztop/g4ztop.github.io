@@ -28,8 +28,13 @@
   };
 
   const DOW_SHORT = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+  const DOW_FULL = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
   const DOW_LETTER = ["M", "T", "W", "T", "F", "S", "S"];
   const MONTHS_SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const MONTHS_FULL = [
+    "January", "February", "March", "April", "May", "June",
+    "July", "August", "September", "October", "November", "December",
+  ];
 
   const state = {
     payload: null,
@@ -38,6 +43,7 @@
     category: "all",
     onViewOpen: true,
     activeEvent: null,
+    lastFocusedEl: null,
   };
 
   function nyTodayISO() {
@@ -150,44 +156,78 @@
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function safeHttpUrl(url) {
+    if (!url || typeof url !== "string") return null;
+    try {
+      const parsed = new URL(url.trim());
+      if (parsed.protocol === "http:" || parsed.protocol === "https:") {
+        return parsed.href;
+      }
+      return null;
+    } catch {
+      return null;
+    }
+  }
+
+  function formatCompactDate(dt) {
+    const y = dt.getUTCFullYear();
+    const m = String(dt.getUTCMonth() + 1).padStart(2, "0");
+    const d = String(dt.getUTCDate()).padStart(2, "0");
+    return `${y}${m}${d}`;
+  }
+
+  function computeEventEnd(baseISO, startTime, endTime) {
+    const [y, m, d] = baseISO.split("-").map(Number);
+    const [sh, sm] = startTime.split(":").map(Number);
+    const hasExplicitEnd = Boolean(endTime && /^\d{2}:\d{2}$/.test(endTime) && endTime !== startTime);
+    if (hasExplicitEnd) {
+      const [eh, em] = endTime.split(":").map(Number);
+      const rollsOver = eh < sh || (eh === sh && em < sm);
+      const endDt = new Date(Date.UTC(y, m - 1, d + (rollsOver ? 1 : 0), eh, em, 0));
+      return {
+        endDayStr: formatCompactDate(endDt),
+        endTimeStr: `${String(endDt.getUTCHours()).padStart(2, "0")}${String(endDt.getUTCMinutes()).padStart(2, "0")}00`,
+      };
+    }
+    const endDt = new Date(Date.UTC(y, m - 1, d, sh + 2, sm, 0));
+    return {
+      endDayStr: formatCompactDate(endDt),
+      endTimeStr: `${String(endDt.getUTCHours()).padStart(2, "0")}${String(endDt.getUTCMinutes()).padStart(2, "0")}00`,
+    };
   }
 
   function buildGCalLink(ev) {
     const title = encodeURIComponent(`${ev.title} — ${ev.venue}`);
-    const details = encodeURIComponent(`${ev.blurb || ""}\n\nSource: ${ev.url || ""}`.trim());
+    const safeUrl = safeHttpUrl(ev.url);
+    const details = encodeURIComponent(`${ev.blurb || ""}${safeUrl ? `\n\nSource: ${safeUrl}` : ""}`.trim());
     const location = encodeURIComponent(ev.address ? `${ev.venue}, ${ev.address}` : ev.venue || "New York, NY");
-    const dayStr = (ev.date || ev.start_date || nyTodayISO()).replace(/-/g, "");
+    const baseISO = ev.date || ev.start_date || nyTodayISO();
+    const dayStr = baseISO.replace(/-/g, "");
     let dates = `${dayStr}/${dayStr}`;
     if (ev.start_time && /^\d{2}:\d{2}$/.test(ev.start_time)) {
       const st = ev.start_time.replace(":", "") + "00";
-      const etRaw = ev.end_time && /^\d{2}:\d{2}$/.test(ev.end_time) ? ev.end_time : ev.start_time;
-      let et = etRaw.replace(":", "") + "00";
-      if (et === st) {
-        const h = String(Math.min(23, Number(ev.start_time.slice(0, 2)) + 2)).padStart(2, "0");
-        et = `${h}${ev.start_time.slice(3, 5)}00`;
-      }
-      dates = `${dayStr}T${st}/${dayStr}T${et}`;
+      const { endDayStr, endTimeStr } = computeEventEnd(baseISO, ev.start_time, ev.end_time);
+      dates = `${dayStr}T${st}/${endDayStr}T${endTimeStr}`;
     }
     return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${dates}&ctz=America/New_York&details=${details}&location=${location}`;
   }
 
   function downloadSingleICS(ev) {
     const uid = `${ev.id || "event"}@mitchellcraft.net`;
-    const dayStr = (ev.date || ev.start_date || nyTodayISO()).replace(/-/g, "");
+    const safeUrl = safeHttpUrl(ev.url);
+    const baseISO = ev.date || ev.start_date || nyTodayISO();
+    const dayStr = baseISO.replace(/-/g, "");
     let dtStartLine = `DTSTART;VALUE=DATE:${dayStr}`;
     let dtEndLine = `DTEND;VALUE=DATE:${dayStr}`;
     if (ev.start_time && /^\d{2}:\d{2}$/.test(ev.start_time)) {
       const st = ev.start_time.replace(":", "") + "00";
-      let et = st;
-      if (ev.end_time && /^\d{2}:\d{2}$/.test(ev.end_time)) {
-        et = ev.end_time.replace(":", "") + "00";
-      } else {
-        const h = String(Math.min(23, Number(ev.start_time.slice(0, 2)) + 2)).padStart(2, "0");
-        et = `${h}${ev.start_time.slice(3, 5)}00`;
-      }
+      const { endDayStr, endTimeStr } = computeEventEnd(baseISO, ev.start_time, ev.end_time);
       dtStartLine = `DTSTART;TZID=America/New_York:${dayStr}T${st}`;
-      dtEndLine = `DTEND;TZID=America/New_York:${dayStr}T${et}`;
+      dtEndLine = `DTEND;TZID=America/New_York:${endDayStr}T${endTimeStr}`;
     }
     const clean = (s) => String(s || "").replace(/\r?\n/g, "\\n").replace(/,/g, "\\,").replace(/;/g, "\\;");
     const ics = [
@@ -202,8 +242,8 @@
       dtEndLine,
       `SUMMARY:${clean(`${ev.title} (${ev.venue})`)}`,
       `LOCATION:${clean(ev.address ? `${ev.venue}, ${ev.address}` : ev.venue)}`,
-      `DESCRIPTION:${clean(`${ev.blurb || ""}\n${ev.url || ""}`)}`,
-      ev.url ? `URL:${ev.url}` : "",
+      `DESCRIPTION:${clean(`${ev.blurb || ""}${safeUrl ? `\n${safeUrl}` : ""}`)}`,
+      safeUrl ? `URL:${safeUrl}` : "",
       "END:VEVENT",
       "END:VCALENDAR",
     ]
@@ -222,6 +262,7 @@
   }
 
   function openModal(ev) {
+    state.lastFocusedEl = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     state.activeEvent = ev;
     const backdrop = document.getElementById("detail-backdrop");
     const kicker = document.getElementById("modal-kicker");
@@ -263,9 +304,10 @@
     }
 
     actions.innerHTML = "";
-    if (ev.url) {
+    const safeUrl = safeHttpUrl(ev.url);
+    if (safeUrl) {
       const srcLink = document.createElement("a");
-      srcLink.href = ev.url;
+      srcLink.href = safeUrl;
       srcLink.target = "_blank";
       srcLink.rel = "noopener noreferrer";
       srcLink.className = "action-btn action-btn-primary";
@@ -295,6 +337,11 @@
   function closeModal() {
     state.activeEvent = null;
     document.getElementById("detail-backdrop").hidden = true;
+    const returnEl = state.lastFocusedEl;
+    state.lastFocusedEl = null;
+    if (returnEl && returnEl.isConnected && typeof returnEl.focus === "function") {
+      returnEl.focus();
+    }
   }
 
   function render() {
@@ -315,9 +362,11 @@
       const count = cat.key === "all"
         ? allWeekCombined.length
         : allWeekCombined.filter((e) => e.category === cat.key).length;
+      const isActive = state.category === cat.key;
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.className = `filter-chip${state.category === cat.key ? " is-active" : ""}`;
+      btn.className = `filter-chip${isActive ? " is-active" : ""}`;
+      btn.setAttribute("aria-pressed", String(isActive));
       btn.innerHTML = `<span>${escapeHTML(cat.label)}</span><span class="filter-chip-count">${count}</span>`;
       btn.addEventListener("click", () => {
         state.category = cat.key;
@@ -359,6 +408,7 @@
       const pill = document.createElement("button");
       pill.type = "button";
       pill.className = `day-pill${isToday ? " is-today" : ""}${dayEvents.length > 0 ? " has-events" : ""}`;
+      pill.setAttribute("aria-label", `${DOW_FULL[i]}, ${MONTHS_FULL[dt.getUTCMonth()]} ${dayNum}`);
       pill.innerHTML = `<span>${DOW_LETTER[i]}</span><span>${dayNum}</span>`;
       pill.addEventListener("click", () => {
         const target = document.getElementById(`day-${dayISO}`);
@@ -448,6 +498,14 @@
         onViewGrid.appendChild(card);
       }
     }
+
+    const statusEl = document.getElementById("calendar-status");
+    if (statusEl) {
+      const activeCat = CATEGORIES.find((c) => c.key === state.category);
+      const catLabel = activeCat && activeCat.key !== "all" ? ` in ${activeCat.label}` : "";
+      const totalShown = timedFiltered.length + onViewFiltered.length;
+      statusEl.textContent = `Showing ${totalShown} ${totalShown === 1 ? "event" : "events"}${catLabel} for ${formatRangeLabel(monISO)}`;
+    }
   }
 
   async function init() {
@@ -482,11 +540,39 @@
       if (e.target.id === "detail-backdrop") closeModal();
     });
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && state.activeEvent) closeModal();
+      if (!state.activeEvent) return;
+      if (e.key === "Escape") {
+        closeModal();
+        return;
+      }
+      if (e.key === "Tab") {
+        const modalCard = document.querySelector("#detail-backdrop .modal-card");
+        if (!modalCard) return;
+        const focusables = Array.from(
+          modalCard.querySelectorAll(
+            'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])'
+          )
+        ).filter((el) => !el.hidden && el.offsetParent !== null);
+        if (focusables.length === 0) {
+          e.preventDefault();
+          return;
+        }
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey) {
+          if (document.activeElement === first || !modalCard.contains(document.activeElement)) {
+            e.preventDefault();
+            last.focus();
+          }
+        } else if (document.activeElement === last || !modalCard.contains(document.activeElement)) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
     });
 
     try {
-      const res = await fetch(`./data/events.json?t=${Date.now()}`, { cache: "no-store" });
+      const res = await fetch("./data/events.json", { cache: "no-cache" });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const payload = await res.json();
       state.payload = payload;

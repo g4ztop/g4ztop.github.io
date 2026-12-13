@@ -9,7 +9,7 @@
   --border-active: #e8e8e8;
   --fg: #efefef;
   --fg-secondary: #a1a1a1;
-  --fg-muted: #6b6b6b;
+  --fg-muted: #8c8c8c;
   --invert-bg: #efefef;
   --invert-fg: #0a0a0a;
   --sans: Arial, "Helvetica Neue", Helvetica, -apple-system, BlinkMacSystemFont, sans-serif;
@@ -47,6 +47,18 @@ button {
   border: none;
   cursor: pointer;
   padding: 0;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 .shell {
@@ -318,7 +330,7 @@ button {
   padding: 14px 4px;
   font-family: var(--mono);
   font-size: 11px;
-  color: #3d3d3d;
+  color: #787878;
 }
 
 /* Are.na Block Event Card */
@@ -338,7 +350,11 @@ button {
 .event-block:focus-visible {
   border-color: var(--border-active);
   background: var(--surface-hover);
-  outline: none;
+}
+
+.event-block:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 2px;
 }
 
 .block-meta {
@@ -433,7 +449,11 @@ button {
 .onview-card:focus-visible {
   border-color: var(--border-active);
   background: var(--surface-hover);
-  outline: none;
+}
+
+.onview-card:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 2px;
 }
 
 .onview-top {

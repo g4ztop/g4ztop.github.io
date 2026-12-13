@@ -2,28 +2,111 @@ import * as THREE from './vendor/three.module.js';
 import {createFlowerInteraction} from './interaction.js';
 import {DEFAULT_SETTINGS} from './defaults.js';
 import {TIERS,QualityController,drawingSize,validMode} from './quality.js';
-import {FrameProfiler} from './profiler.js';
 import {AssetStore} from './assets.js';
 import {placements,loopState,MotionAtlas} from './motion.js';
 import {flowerMaterials,depthMaterial} from './materials.js';
 import {buildBatches,attachBatches,disposeBatches,setBatchFade,cullBatches} from './batches.js';
 import {LensPipeline,floatingPointSupport} from './post.js';
 import {addLights,runtimeEnvironment,ringParticles} from './studio.js';
-import {createHud} from './hud.js';
-import {createSceneControls} from './controls.js';
-import {createTuning,controlGroups,pointLightIntensity} from './scene-settings.js';
+
+const NOOP_HUD={update(){},paused(){},mode(){},busy(){},dispose(){}};
+
+function createTuning(){return {
+ interactionEnabled:true,interactionRadius:8,interactionStrength:.55,
+ timeScale:1,waveAmplitude:1,waveScale:1,mainHeight:2.8,fineHeight:.6,broadHeight:2,orbitRadius:1.54,ridgeStrength:1,slopeStrength:.34,
+ focusEnabled:true,focusNear:11.5,focusFar:20,nearBlur:14,farBlur:11,maxBlur:6,focusDrift:1,stutterStrength:1,focusOffset:0,lensSamples:16,vignette:.16,
+ variant0:.20,variant1:.16,variant2:.08,variant3:.16,variant4:.16,variant5:.06,variant6:.08,variant7:.10,spacing:.54,minZ:-28,maxZ:11,fieldWidth:90,jitter:.85,seed:62423,minScale:.82,maxScale:1.14,tilt:.18,lodScale:1,lodOverride:-1,
+ flowerColor:'#ffffff',roughnessMin:.26,roughnessMax:.55,clearcoat:.65,coatRoughness:.2,
+ shadows:true,shadowExtent:0,linkArea:true,particleCount:180,particleSize:1,particleOpacity:1,
+};}
+
+function pointLightIntensity(base,strength,cycles,phase,timePhase){
+ if(!cycles||!strength)return base;
+ const angle=timePhase*cycles+phase;
+ return base*(1+strength*(.65*Math.sin(angle)+.35*Math.sin(angle*2+.7)));
+}
+
+function createLiteProfiler(){
+ const intervals=[],rafIntervals=[],cpu=[];let last=0,lastRaf=0,renderCount=0;
+ const push=(arr,v)=>{if(v>0&&v<1000){arr.push(v);if(arr.length>180)arr.shift();}};
+ const pct=(arr,p)=>{if(!arr.length)return 0;const s=[...arr].sort((a,b)=>a-b);return s[Math.min(s.length-1,Math.floor((s.length-1)*p))];};
+ return {
+  ext:null,pending:[],active:null,stage:{},latest:null,sampleEvery:8,
+  begin(){},end(){},
+  raf(now){if(lastRaf)push(rafIntervals,now-lastRaf);lastRaf=now;},
+  frame(now,cpuMs,counts){
+   if(last)push(intervals,now-last);last=now;push(cpu,cpuMs);renderCount++;
+   const mean=intervals.length?intervals.reduce((a,b)=>a+b,0)/intervals.length:0;
+   this.latest={...counts,frames:intervals.length,fps:mean?1000/mean:0,mean,p95:pct(intervals,.95),rafP95:pct(rafIntervals,.95),cpuMs:cpu.reduce((a,b)=>a+b,0)/Math.max(1,cpu.length),gpuMs:null,gpuStages:{},gpuTimerAvailable:false,totalFrames:renderCount};
+   return this.latest;
+  },
+  reset(){last=lastRaf=0;intervals.length=0;rafIntervals.length=0;cpu.length=0;},
+  dispose(){},
+ };
+}
+
+function applyDefaultSettings({settings,tuning,tiers,scene,camera,renderer,key,particles}){
+ const aim={x:0,y:-1.6,z:-12},lights=[];
+ scene.traverse(node=>{if(node.isLight)lights.push(node);});
+ for(const [id,value] of Object.entries(settings)){
+  const dot=id.indexOf('.');if(dot<0)continue;
+  const group=id.slice(0,dot),keyName=id.slice(dot+1);
+  if(group==='intro'||id==='playback.quality')continue;
+  if(group==='playback'){
+   if(keyName==='timeScale')tuning.timeScale=value;
+   else if(keyName==='toneMappingExposure')renderer.toneMappingExposure=value;
+   else if(keyName==='environmentIntensity')scene.environmentIntensity=value;
+   else if(keyName==='density')scene.fog.density=value;
+   else if(keyName==='background')scene.background.set(value);
+  }else if(group.startsWith('tier-')){
+   const tier=tiers[group.slice(5)];if(tier&&keyName in tier)tier[keyName]=value;
+  }else if(group==='camera'){
+   if(keyName==='fov'||keyName==='near'||keyName==='far')camera[keyName]=value;
+   else if(keyName.startsWith('position.'))camera.position[keyName.slice(9)]=value;
+   else if(keyName.startsWith('target.'))aim[keyName.slice(7)]=value;
+  }else if(group==='shadows'){
+   if(keyName==='shadows'||keyName==='shadowExtent')tuning[keyName]=value;
+   else if(keyName==='bias'||keyName==='normalBias'||keyName==='radius')key.shadow[keyName]=value;
+   else if(keyName==='filter'&&renderer.shadowMap)renderer.shadowMap.type=Number(value);
+   else if(keyName==='near'||keyName==='far')key.shadow.camera[keyName]=value;
+  }else if(group.startsWith('light-')){
+   const light=lights[Number(group.slice(6))];if(!light)continue;
+   if(keyName==='visible')light.visible=value;
+   else if(keyName==='color')light.color.set(value);
+   else if(keyName==='groundColor'&&light.groundColor)light.groundColor.set(value);
+   else if(keyName==='intensity'){if(light.isPointLight)light.userData.baseIntensity=value;else light.intensity=value;}
+   else if(keyName==='flickerStrength'||keyName==='flickerCycles'||keyName==='flickerPhase')light.userData[keyName]=value;
+   else if(keyName.startsWith('position.'))light.position[keyName.slice(9)]=value;
+   else if(keyName.startsWith('target.')&&light.target)light.target.position[keyName.slice(7)]=value;
+   else if(keyName==='linkArea')tuning.linkArea=value;
+   else if(keyName.startsWith('rotation.'))light.rotation[keyName.slice(9)]=value*Math.PI/180;
+   else if(keyName in light)light[keyName]=value;
+  }else if(group==='particles'){
+   if(keyName==='visible')particles.visible=value;
+   else if(keyName in tuning)tuning[keyName]=value;
+  }else if(keyName==='lensSamples'){
+   tuning.lensSamples=Math.round(value/4)*4;
+  }else if(keyName in tuning){
+   tuning[keyName]=value;
+  }
+ }
+ return aim;
+}
 
 export async function startField({canvas,button,context,onFatal,playOnStart=true}){
  const boot=performance.now(),params=new URLSearchParams(location.search),studyTime=document.querySelector('#study-time');
  const local=['127.0.0.1','localhost','[::1]'].includes(location.hostname),diagnostics=local||params.has('bench');
- const cleanUi=document.body.dataset.fieldUi==='off',lockedHigh=document.body.dataset.qualityLock==='high';
+ const cleanUi=document.body.dataset.fieldUi==='off'&&params.get('ui')!=='1',lockedHigh=document.body.dataset.qualityLock==='high';
+ const needProfiler=!cleanUi||params.has('bench');
  const abort=new AbortController(),signal=abort.signal;
- const tuning=createTuning(),tiers=Object.fromEntries(Object.entries(TIERS).map(([name,tier])=>[name,{...tier}]));let controls=null,controlGroupsList=null,controlTimer=0,editingWorld=false,pendingWorldRebuild=false;const pendingControlEffects=new Set();
+ const tuning=createTuning(),tiers=Object.fromEntries(Object.entries(TIERS).map(([name,tier])=>[name,{...tier}]));
+ let controls=null,controlGroupsList=null,controlTimer=0,qualityTimer=0,editingWorld=false,pendingWorldRebuild=false;const pendingControlEffects=new Set();
  const renderer=new THREE.WebGLRenderer({canvas,context,alpha:false,antialias:false,powerPreference:'high-performance'});
  renderer.setPixelRatio(1);renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1;renderer.info.autoReset=false;
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=false;
  const gl=renderer.getContext(),floatColor=floatingPointSupport(renderer),ldr=params.get('ldr')==='1'||!floatColor;
- const profiler=new FrameProfiler(renderer);profiler.sampleEvery=params.has('bench')?1:8;
+ const profiler=needProfiler?new (await import('./profiler.js')).FrameProfiler(renderer):createLiteProfiler();
+ profiler.sampleEvery=params.has('bench')?1:8;
  const shaderErrors=[];renderer.debug.onShaderError=(gl,program,vertex,fragment)=>{const message=[gl.getProgramInfoLog(program),gl.getShaderInfoLog(vertex),gl.getShaderInfoLog(fragment)].filter(Boolean).join('\n');shaderErrors.push(message);console.error('Flower shader:',message);};
  const scene=new THREE.Scene();scene.background=new THREE.Color(0);scene.fog=new THREE.FogExp2(0,.009);
  const shadowScene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(43,1,.1,85);camera.position.set(0,3.5,12);camera.lookAt(0,-1.6,-12);
@@ -34,8 +117,12 @@ export async function startField({canvas,button,context,onFatal,playOnStart=true
  const mode=lockedHigh?'high':validMode(params.get('quality')||savedMode),saveData=!!navigator.connection?.saveData;
  let current=null,outgoing=null,pipeline=null,shadowTarget=null,atlas=null,particles=null,environmentFallback=null;
  let disposed=false,lost=false,paused=!!studyTime||!playOnStart,ready=false,pending=false,job=0,frameId=0,lastTick=0,lastDraw=0,elapsed=0,transitionStart=0,resizeTimer=0,restoreTimer=0,losses=0,readyMs=0,lastCounts=null,lastAuto=0;
+ let hud=NOOP_HUD;
  const transition={value:1},quality=new QualityController({mode,saveData,tiers,onChange:change=>{hud.mode(change.mode);controls?.sync?.();if(ready)void applyQuality(change);}});
- const hud=createHud({hidden:cleanUi,mode,onMode:value=>{try{sessionStorage.setItem('flower-quality',value);}catch{}quality.setMode(value,performance.now());},signal});
+ if(!cleanUi){
+  const {createHud}=await import('./hud.js');
+  hud=createHud({hidden:false,mode,onMode:value=>{try{sessionStorage.setItem('flower-quality',value);}catch{}quality.setMode(value,performance.now());},signal});
+ }
  const assets=new AssetStore(renderer);
  const capabilities={webgl:2,floatColor,ldr,maxTextureSize:renderer.capabilities.maxTextureSize,maxSamples:renderer.capabilities.maxSamples,gpuTimer:!!profiler.ext};
  const reference=params.get('reference')==='1';
@@ -81,7 +168,7 @@ export async function startField({canvas,button,context,onFatal,playOnStart=true
   return set;
  }
  async function applyQuality(change,{layout=false}={}){
-  if(disposed||lost||!ready)return;if(editingWorld){clearTimeout(controlTimer);controlTimer=setTimeout(()=>void applyQuality(change,{layout}),200);return;}const targetTier=tiers[change.tier];
+  if(disposed||lost||!ready)return;if(editingWorld){clearTimeout(qualityTimer);qualityTimer=setTimeout(()=>void applyQuality(change,{layout}),200);return;}const targetTier=tiers[change.tier];
   if(!layout&&current?.tier===targetTier){resizeBuffers();profiler.reset();quality.reset(performance.now());return;}
   const version=++job;pending=true;hud.busy(true);canvas.dataset.layout='loading';
   try{
@@ -160,37 +247,39 @@ export async function startField({canvas,button,context,onFatal,playOnStart=true
   frameId=requestAnimationFrame(tick);
  }
  function schedule(){cancelAnimationFrame(frameId);frameId=0;lastTick=lastDraw=0;profiler.reset();quality.reset(performance.now());if(ready&&!disposed&&!lost&&!paused&&!document.hidden)frameId=requestAnimationFrame(tick);}
- function updateButton(){button.hidden=cleanUi;button.textContent=paused?'Play motion':'Pause motion';button.setAttribute('aria-pressed',String(paused));hud.paused(paused);}
+ function updateButton(){button.hidden=cleanUi&&!paused;button.textContent=paused?'Play motion':'Pause motion';button.setAttribute('aria-pressed',String(paused));hud.paused(paused);}
  let viewportKey="";
  function onResize(){
   if(!ready||disposed)return;const nextKey=`${canvas.clientWidth}:${canvas.clientHeight}:${devicePixelRatio}`;if(nextKey===viewportKey)return;viewportKey=nextKey;resizeBuffers();clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{void applyQuality(quality.snapshot('viewport resize'),{layout:true});},150);
   if(paused)renderFrame(performance.now(),false);
  }
  function dispose(){
-  if(disposed)return;disposed=true;++job;abort.abort();controls?.dispose();clearTimeout(controlTimer);clearTimeout(resizeTimer);clearTimeout(restoreTimer);cancelAnimationFrame(frameId);observer?.disconnect();hud.dispose();profiler.dispose();disposeBatches(outgoing,scene,shadowScene);disposeBatches(current,scene,shadowScene);particles?.geometry.dispose();particles?.material.dispose();atlas?.dispose();pipeline?.dispose();shadowTarget?.dispose();environmentFallback?.dispose();assets.dispose();renderer.dispose();canvas.classList.remove('ready');
+  if(disposed)return;disposed=true;++job;abort.abort();controls?.dispose();clearTimeout(controlTimer);clearTimeout(qualityTimer);clearTimeout(resizeTimer);clearTimeout(restoreTimer);cancelAnimationFrame(frameId);observer?.disconnect();hud.dispose();profiler.dispose();disposeBatches(outgoing,scene,shadowScene);disposeBatches(current,scene,shadowScene);particles?.geometry.dispose();particles?.material.dispose();atlas?.dispose();pipeline?.dispose();shadowTarget?.dispose();environmentFallback?.dispose();assets.dispose();renderer.dispose();canvas.classList.remove('ready');
  }
  let observer=null,world;
  try{
   canvas.dataset.loadingStage='manifest';await assets.initialize();if(disposed)return;
   const particleDefaults={visible:true};scene.environmentIntensity=.48;
-  controlGroupsList=controlGroups({tuning,tiers,quality,scene,camera,renderer,key,particles:particleDefaults,onMode:()=>{}});
-  for(const group of controlGroupsList)for(const binding of group.rows){const id=group.id+'.'+binding.id;if(id in DEFAULT_SETTINGS&&id!=='playback.quality')binding.set(DEFAULT_SETTINGS[id]);}
-  const initialAim=controlGroupsList.find(g=>g.id==='camera').target;camera.lookAt(initialAim.x,initialAim.y,initialAim.z);camera.updateProjectionMatrix();camera.updateMatrixWorld();
+  const initialAim=applyDefaultSettings({settings:DEFAULT_SETTINGS,tuning,tiers,scene,camera,renderer,key,particles:particleDefaults});
+  camera.lookAt(initialAim.x,initialAim.y,initialAim.z);camera.updateProjectionMatrix();camera.updateMatrixWorld();
   world=placements(Math.max(3,canvas.clientWidth/Math.max(1,canvas.clientHeight)),tuning.spacing,tuning);
   atlas=new MotionAtlas(renderer,world.points,{encoded:!floatColor||params.get('encodedMotion')==='1'});
   canvas.dataset.loadingStage='environment';const environment=await assets.loadEnvironment();if(disposed)return;
   if(environment)scene.environment=environment;else{environmentFallback=runtimeEnvironment(renderer);scene.environment=environmentFallback.texture;}
   particles=ringParticles(world,1);particles.visible=particleDefaults.visible;scene.add(particles);
-  controlGroupsList.find(g=>g.id==='particles').rows.find(b=>b.id==='visible').get=()=>particles.visible;
-  controlGroupsList.find(g=>g.id==='particles').rows.find(b=>b.id==='visible').set=v=>{particles.visible=v;};
   pipeline=new LensPipeline(renderer,camera,{ldr,tier:tiers[quality.tier],referenceLens:params.get('lens')==='reference'});configureShadow(tiers[quality.tier]);resizeBuffers();
   canvas.dataset.loadingStage='meshes-and-shaders';current=await makeSet(tiers[quality.tier]);if(disposed||!current)return;attachBatches(current,scene,shadowScene);
   canvas.dataset.loadingStage='lens';await pipeline.warmup(renderer);if(shaderErrors.length)throw Error('Postprocessing shaders failed to compile.');
   if(disposed)return;
   readyMs=performance.now()-boot;ready=true;canvas.dataset.layout='ready';updateButton();renderFrame(performance.now(),false);canvas.classList.add('ready');canvas.dataset.state='ready';delete canvas.dataset.loadingStage;
   document.querySelector('#qa-status')?.replaceChildren(document.createTextNode('Ready'));
-  controlGroupsList.find(g=>g.id==='playback').rows.find(b=>b.id==='quality').set=value=>quality.setMode(value,performance.now());
-  if(!cleanUi)controls=createSceneControls({groups:controlGroupsList,onChange:changeControls,signal});
+  if(!cleanUi){
+   const [{controlGroups},{createSceneControls}]=await Promise.all([import('./scene-settings.js'),import('./controls.js')]);
+   if(disposed)return;
+   controlGroupsList=controlGroups({tuning,tiers,quality,scene,camera,renderer,key,particles,onMode:value=>quality.setMode(value,performance.now())});
+   const camGroup=controlGroupsList.find(g=>g.id==='camera');if(camGroup)Object.assign(camGroup.target,initialAim);
+   controls=createSceneControls({groups:controlGroupsList,onChange:changeControls,signal});
+  }
   button.addEventListener('click',()=>{paused=!paused;updateButton();schedule();},{signal});
   studyTime?.addEventListener('input',()=>{elapsed=Number(studyTime.value)||0;renderFrame(performance.now(),false);},{signal});
   const preference=matchMedia('(prefers-reduced-motion: reduce)');preference.addEventListener('change',()=>{paused=preference.matches;updateButton();schedule();},{signal});
@@ -204,7 +293,7 @@ export async function startField({canvas,button,context,onFatal,playOnStart=true
    restoreTimer=setTimeout(()=>{if(lost){dispose();onFatal(Error('GPU context could not recover.'));}},8000);
   },{signal});
   canvas.addEventListener('webglcontextrestored',async()=>{
-   if(disposed)return;clearTimeout(restoreTimer);lost=false;profiler.ext=gl.getExtension('EXT_disjoint_timer_query_webgl2');profiler.stage={};
+   if(disposed)return;clearTimeout(restoreTimer);lost=false;profiler.ext=needProfiler?gl.getExtension('EXT_disjoint_timer_query_webgl2'):null;profiler.stage={};
    if(losses>1&&!lockedHigh){quality.mode='auto';quality.tier='low';quality.scale=.8;hud.mode('auto');}
    resizeBuffers();await applyQuality(quality.snapshot('context restored'),{layout:true});renderFrame(performance.now(),false);canvas.classList.add('ready');document.querySelector('#qa-status')?.replaceChildren(document.createTextNode('Ready · context restored'));schedule();
   },{signal});

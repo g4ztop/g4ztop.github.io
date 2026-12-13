@@ -15,9 +15,43 @@
       ".review/**",
       "REVIEW.md",
       "package.json",
-      "package-lock.json"
+      "package-lock.json",
+      "CNAME",
+      "coming-soon.html",
+      "webgl-landing.html",
+      "ripple-sandbox.html",
+      "media/flower-field/README.md",
+      "media/flower-field/uv-study.html",
+      "media/flower-field/uv-study.js",
+      "media/flower-field/uv-before.json",
+      "media/flower-field/assets/lod-rebake/**",
+      "media/flower-field/assets/flowers.bin",
+      "media/hometopia/youtube-embeds.html",
+      "media/site-assets/Comp-1-web.mp4",
+      "calendar/data/archive/**"
     ],
     "headers": [
+      {
+        "source": "**",
+        "headers": [
+          {
+            "key": "X-Content-Type-Options",
+            "value": "nosniff"
+          },
+          {
+            "key": "X-Frame-Options",
+            "value": "SAMEORIGIN"
+          },
+          {
+            "key": "Referrer-Policy",
+            "value": "strict-origin-when-cross-origin"
+          },
+          {
+            "key": "Permissions-Policy",
+            "value": "camera=(), microphone=(), geolocation=()"
+          }
+        ]
+      },
       {
         "source": "/media/flower-field/assets/optimized/data/**",
         "headers": [
