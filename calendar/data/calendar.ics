@@ -23,270 +23,206 @@ RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
 END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
-UID:parsons-school-of-design-j3-studios-parsons-textiles-mfa-fall-2026-o
- pen-studios-c57d3380@mitchellcraft.net
-DTSTAMP:20261214T113024Z
-DTSTART;TZID=America/New_York:20261214T160000
-DTEND;TZID=America/New_York:20261214T183000
-SUMMARY:Parsons Textiles MFA Fall 2026 Open Studios — Parsons School o
- f Design (J3 Studios)
-LOCATION:Parsons School of Design (J3 Studios)\, 39 West 13th St\, 3rd F
- l\, New York\, NY 10011
-DESCRIPTION:One-day open studio displaying fall semester woven\, experim
- ental\, and technology-integrated textile works by Parsons MFA Textiles
-  students.\n\nhttps://event.newschool.edu/parsonstextilesmfafall2026ope
- n
-URL:https://event.newschool.edu/parsonstextilesmfafall2026open
-END:VEVENT
-BEGIN:VEVENT
-UID:datadog-new-york-times-bldg-47th-fl-creative-builders-x-design-engin
- eering-assembly-93f59d62@mitchellcraft.net
-DTSTAMP:20261214T113024Z
-DTSTART;TZID=America/New_York:20261214T180000
-DTEND;TZID=America/New_York:20261214T210000
-SUMMARY:Creative Builders x Design Engineering Assembly — Datadog (New
-  York Times Bldg\, 47th Fl)
-LOCATION:Datadog (New York Times Bldg\, 47th Fl)\, 620 8th Ave\, New Yor
- k\, NY 10018
-DESCRIPTION:Panel discussion and mixer for design engineers\, experience
-  builders\, and creative technologists sharing real prototyping workflo
- ws and tooling.\n\nhttps://luma.com/0noy6xf1
-URL:https://luma.com/0noy6xf1
-END:VEVENT
-BEGIN:VEVENT
-UID:makephilia-beginner-soldering-workshop-electronics-101-91b1db2a@mitc
- hellcraft.net
-DTSTAMP:20261214T113024Z
-DTSTART;TZID=America/New_York:20261214T180000
-DTEND;TZID=America/New_York:20261214T210000
-SUMMARY:Beginner Soldering Workshop: Electronics 101 — Makephilia
-LOCATION:Makephilia\, 660 Washington Ave\, Apt 4R\, Brooklyn\, NY 11238
-DESCRIPTION:Hands-on through-hole PCB soldering class led by Olivia Barr
-  assembling a 38-component Conway's Game of Life LED tile with an optio
- nal 3D-printed diffuser case.\n\nhttps://lu.ma/ps70tllh
-URL:https://lu.ma/ps70tllh
-END:VEVENT
-BEGIN:VEVENT
-UID:e-flux-screening-room-invocation-for-the-undefended-heart-109834df@m
- itchellcraft.net
-DTSTAMP:20261214T113024Z
-DTSTART;TZID=America/New_York:20261215T190000
-DTEND;TZID=America/New_York:20261215T210000
-SUMMARY:Invocation for the Undefended Heart — e-flux Screening Room
-LOCATION:e-flux Screening Room\, 172 Classon Ave\, Brooklyn\, NY 11205
-DESCRIPTION:Screening of Han Mengyun's 21-minute film Dhikr—scoring Uz
- bek textile-loom acoustics alongside Antonioni's Red Desert—followed 
- by a conversation with Suyi Xu.\n\nhttps://www.e-flux.com/events/678341
- 0/invocation-for-the-undefended-heart
-URL:https://www.e-flux.com/events/6783410/invocation-for-the-undefended-
- heart
-END:VEVENT
-BEGIN:VEVENT
-UID:le-studio-anthost-le-studio-anthost-sample-sale-014fd958@mitchellcra
- ft.net
-DTSTAMP:20261214T113024Z
-DTSTART;TZID=America/New_York:20261216T100000
-DTEND;TZID=America/New_York:20261216T200000
-SUMMARY:Le Studio Anthost Sample Sale — Le Studio Anthost
-LOCATION:Le Studio Anthost\, 273 Calyer St\, Brooklyn\, NY 11222
-DESCRIPTION:One-day open atelier and sample sale at Parisian-trained tex
- tile artist Astrid de Saint Anthost's Greenpoint studio featuring handc
- rafted interior pillows and fabrics.\n\nhttps://luma.com/7aisku3e
-URL:https://luma.com/7aisku3e
-END:VEVENT
-BEGIN:VEVENT
-UID:cooper-hewitt-smithsonian-design-museum-at-the-hearth-make-holiday-o
- rnaments-with-urbang-11a4cd8b@mitchellcraft.net
-DTSTAMP:20261214T113024Z
-DTSTART;TZID=America/New_York:20261216T170000
-DTEND;TZID=America/New_York:20261216T180000
-SUMMARY:At the Hearth: Make Holiday Ornaments with UrbanGlass — Cooper
-  Hewitt\, Smithsonian Design Museum
-LOCATION:Cooper Hewitt\, Smithsonian Design Museum\, 2 East 91st St\, Ne
- w York\, NY 10128
-DESCRIPTION:Drop-in ornament workshop led by UrbanGlass teaching artists
-  translating patterns and colors from Cooper Hewitt's glass collection 
- into handmade designs.\n\nhttps://www.cooperhewitt.org/event/at-the-hea
- rth-make-holiday-ornaments-with-urbanglass-12-16-2026/
-URL:https://www.cooperhewitt.org/event/at-the-hearth-make-holiday-orname
- nts-with-urbanglass-12-16-2026/
-END:VEVENT
-BEGIN:VEVENT
-UID:e-flux-screening-room-fault-lines-films-from-the-9th-edition-of-the-
- lu-8813dc86@mitchellcraft.net
-DTSTAMP:20261214T113024Z
-DTSTART;TZID=America/New_York:20261217T180000
-DTEND;TZID=America/New_York:20261217T200000
-SUMMARY:Fault Lines: Films from the 9th Edition of the Lubumbashi Bienna
- le — e-flux Screening Room
-LOCATION:e-flux Screening Room\, 172 Classon Ave\, Brooklyn\, NY 11205
-DESCRIPTION:Screening of four films by Karrabing Film Collective\, Simon
- e Leigh and Madeleine Hunt-Ehrlich\, Julie Dash\, and Malkia Mutiri\, f
- ollowed by Sorana Munsya and Elizabeth A. Povinelli in conversation.\n\
- nhttps://www.e-flux.com/events/6783409/fault-lines-films-from-the-9th-e
- dition-of-the-lubumbashi-biennale
-URL:https://www.e-flux.com/events/6783409/fault-lines-films-from-the-9th
- -edition-of-the-lubumbashi-biennale
-END:VEVENT
-BEGIN:VEVENT
 UID:cooper-hewitt-smithsonian-design-museum-director-s-talks-maria-nican
- or-in-conversation-w-5186c892@mitchellcraft.net
-DTSTAMP:20261214T113024Z
+ or-in-conversation-w-21db6c10@mitchellcraft.net
+DTSTAMP:20261217T112824Z
 DTSTART;TZID=America/New_York:20261217T180000
 DTEND;TZID=America/New_York:20261217T193000
-SUMMARY:Director's Talks: Maria Nicanor in Conversation with Laura Kurga
- n — Cooper Hewitt\, Smithsonian Design Museum
+SUMMARY:Director’s Talks: Maria Nicanor in Conversation with Laura Kur
+ gan — Cooper Hewitt\, Smithsonian Design Museum
 LOCATION:Cooper Hewitt\, Smithsonian Design Museum\, 2 East 91st St\, Ne
  w York\, NY 10128
-DESCRIPTION:Cooper Hewitt Director Maria Nicanor speaks with 2026 Digita
- l Design National Design Award winner Laura Kurgan on spatial computati
- on\, data visualization\, and digital cartography.\n\nhttps://www.coope
- rhewitt.org/event/directors-talks-maria-nicanor-in-conversation-with-la
- ura-kurgan-2026-national-design-award-winner-digital-design-12-17-2026/
+DESCRIPTION:Digital Design National Design Award winner Laura Kurgan dis
+ cusses spatial computation\, GPS mapping\, and declassified satellite i
+ magery with Cooper Hewitt Director Maria Nicanor.\n\nhttps://www.cooper
+ hewitt.org/event/directors-talks-maria-nicanor-in-conversation-with-lau
+ ra-kurgan-2026-national-design-award-winner-digital-design-12-17-2026/
 URL:https://www.cooperhewitt.org/event/directors-talks-maria-nicanor-in-
  conversation-with-laura-kurgan-2026-national-design-award-winner-digita
  l-design-12-17-2026/
 END:VEVENT
 BEGIN:VEVENT
-UID:greenpoint-library-environmental-education-cente-design-work-in-the-
- city-a-listening-session-with-191b54ea@mitchellcraft.net
-DTSTAMP:20261214T113024Z
+UID:greenpoint-library-and-environmental-education-c-design-work-in-the-
+ city-a-listening-session-with-166e33a1@mitchellcraft.net
+DTSTAMP:20261217T112824Z
 DTSTART;TZID=America/New_York:20261217T180000
 DTEND;TZID=America/New_York:20261217T200000
 SUMMARY:Design Work in the City: A Listening Session with the Department
-  of Cultural Affairs — Greenpoint Library & Environmental Education C
- enter
-LOCATION:Greenpoint Library & Environmental Education Center\, 107 Norma
- n Ave\, Brooklyn\, NY 11222
-DESCRIPTION:Architectural League and Public Design Alliance listening se
- ssion with DCLA Commissioner Diya Vij examining social infrastructure a
- nd support for built-environment designers.\n\nhttps://archleague.org/e
- vent/design-work-in-the-city/
+  of Cultural Affairs — Greenpoint Library and Environmental Education
+  Center (The Architectural League of New York)
+LOCATION:Greenpoint Library and Environmental Education Center (The Arch
+ itectural League of New York)\, 107 Norman Ave\, Brooklyn\, NY 11222
+DESCRIPTION:Public listening session with DCLA Commissioner Diya Vij and
+  the Public Design Alliance examining how architects and designers buil
+ d neighborhood civic infrastructure.\n\nhttps://archleague.org/event/de
+ sign-work-in-the-city/
 URL:https://archleague.org/event/design-work-in-the-city/
 END:VEVENT
 BEGIN:VEVENT
-UID:goca-by-garde-unfixed-opening-reception-abac773e@mitchellcraft.net
-DTSTAMP:20261214T113024Z
-DTSTART;TZID=America/New_York:20261217T180000
-DTEND;TZID=America/New_York:20261217T200000
-SUMMARY:[OPENING] UNFIXED — Opening Reception — GOCA by Garde
-LOCATION:GOCA by Garde\, 515 West 23rd St\, New York\, NY 10011
-DESCRIPTION:Opening reception for sculptures and paintings by NEUNOA\, M
- asaya Nakayama\, and Alex Kukai Shinohara reassembling discarded urban 
- materials and obscured figures.\n\nhttps://www.galleriesnow.net/shows/u
- nfixed/
-URL:https://www.galleriesnow.net/shows/unfixed/
+UID:raid-raid-11-talks-on-research-ai-and-design-e9f48323@mitchellcraft.
+ net
+DTSTAMP:20261217T112824Z
+DTSTART;TZID=America/New_York:20261217T183000
+DTEND;TZID=America/New_York:20261217T210000
+SUMMARY:raid 11: talks on research\, ai\, and design — raid
+LOCATION:raid\, Flatiron District\, New York\, NY (address upon RSVP)
+DESCRIPTION:Evening meetup featuring talks by Bill Dybas\, Issac Ting on
+  co-creating procedural generative tools with AI\, and Arjun Mahesh\, p
+ lus live music by Athr.\n\nhttps://luma.com/0dl9vahk
+URL:https://luma.com/0dl9vahk
 END:VEVENT
 BEGIN:VEVENT
-UID:56-bogart-st-suite-119-how-do-we-come-to-know-the-world-wunderkammer
- -sa-f7fdfb32@mitchellcraft.net
-DTSTAMP:20261214T113024Z
-DTSTART;TZID=America/New_York:20261217T180000
+UID:fractal-tech-data-salon-agents-and-stakeholders-0751ac6e@mitchellcra
+ ft.net
+DTSTAMP:20261217T112824Z
+DTSTART;TZID=America/New_York:20261217T183000
 DTEND;TZID=America/New_York:20261217T210000
-SUMMARY:How Do We Come to Know the World? (Wunderkammer Salon) — 56 Bo
- gart St\, Suite 119
-LOCATION:56 Bogart St\, Suite 119\, 56 Bogart St\, Suite 119\, Brooklyn\
- , NY 11206
-DESCRIPTION:Interdisciplinary salon modeled on a cabinet of curiosities 
- where artists\, scientists\, and researchers gather around specimens\, 
- instruments\, and open questions.\n\nhttps://luma.com/wl4k939z
-URL:https://luma.com/wl4k939z
+SUMMARY:Data Salon: Agents and Stakeholders — Fractal Tech
+LOCATION:Fractal Tech\, 111 Conselyea St\, Fl 2\, Brooklyn\, NY 11211
+DESCRIPTION:Talk by Danielle Leong on collaboration workflows between AI
+  agents and stakeholders\, hosted by Newtown Analytics and Fractal Tech
+ .\n\nhttps://luma.com/w1r41e2v
+URL:https://luma.com/w1r41e2v
 END:VEVENT
 BEGIN:VEVENT
 UID:newlab-ny-hardware-meetup-holiday-party-00fa5782@mitchellcraft.net
-DTSTAMP:20261214T113024Z
+DTSTAMP:20261217T112824Z
 DTSTART;TZID=America/New_York:20261217T190000
 DTEND;TZID=America/New_York:20261217T220000
 SUMMARY:NY Hardware Meetup Holiday Party — Newlab
 LOCATION:Newlab\, 19 Morris Ave\, Brooklyn\, NY 11205
-DESCRIPTION:Year-end gathering inside Newlab for NYC physical product de
- signers\, hardware engineers\, and studio fabricators featuring live ja
- zz and prototypes.\n\nhttps://luma.com/6fwvkuej
+DESCRIPTION:Annual gathering for NYC physical-product designers\, roboti
+ cists\, and hardware engineers inside Newlab with live jazz\, food\, an
+ d drinks.\n\nhttps://luma.com/6fwvkuej
 URL:https://luma.com/6fwvkuej
 END:VEVENT
 BEGIN:VEVENT
-UID:school-of-visual-arts-graduate-design-sva-graduate-design-open-studi
- os-a920c800@mitchellcraft.net
-DTSTAMP:20261214T113024Z
-DTSTART;TZID=America/New_York:20261218T160000
-DTEND;TZID=America/New_York:20261218T200000
-SUMMARY:SVA Graduate Design Open Studios — School of Visual Arts (Grad
- uate Design)
-LOCATION:School of Visual Arts (Graduate Design)\, 136 West 21st St\, Ne
- w York\, NY 10011
-DESCRIPTION:End-of-semester open studios across the 3rd\, 5th\, and 7th 
- floors of SVA's Interaction Design\, Products of Design\, and Design fo
- r Social Innovation labs.\n\nhttps://luma.com/y2cg3hsh
-URL:https://luma.com/y2cg3hsh
-END:VEVENT
-BEGIN:VEVENT
-UID:fabrik-dumbo-community-makers-holiday-market-25059671@mitchellcraft.
- net
-DTSTAMP:20261214T113024Z
-DTSTART;TZID=America/New_York:20261218T160000
-DTEND;TZID=America/New_York:20261218T200000
-SUMMARY:Community Makers Holiday Market — Fabrik DUMBO
-LOCATION:Fabrik DUMBO\, 20 Jay St\, Suite 218\, Brooklyn\, NY 11201
-DESCRIPTION:Evening makers market at Fabrik DUMBO featuring small-batch 
- studio objects\, independent publications\, and handmade goods from loc
- al community members.\n\nhttps://lu.ma/erzetrtc
-URL:https://lu.ma/erzetrtc
-END:VEVENT
-BEGIN:VEVENT
 UID:pioneer-works-3etv-d0d288e8@mitchellcraft.net
-DTSTAMP:20261214T113024Z
+DTSTAMP:20261217T112824Z
 DTSTART;VALUE=DATE:20261218
 DTEND;VALUE=DATE:20261218
 SUMMARY:3ETV — Pioneer Works
 LOCATION:Pioneer Works\, 159 Pioneer St\, Brooklyn\, NY 11231
-DESCRIPTION:Nine-channel networked broadcast presented by Pioneer Works\
- , HEK\, M+\, Onassis ONX\, and Somerset House featuring works by Charle
- s Atlas\, Tega Brain\, Sam Lavigne\, ESP TV\, and Jenson Leonard.\n\nht
- tps://pioneerworks.org/programs/3etv
+DESCRIPTION:Nine-channel networked broadcast presented by Pioneer Works 
+ with HEK\, M+\, and Onassis ONX featuring video works by Charles Atlas\
+ , Tega Brain and Sam Lavigne\, ESP TV\, and Jenson Leonard.\n\nhttps://
+ pioneerworks.org/programs/3etv
 URL:https://pioneerworks.org/programs/3etv
 END:VEVENT
 BEGIN:VEVENT
-UID:empire-stores-fad-market-holiday-pop-up-dumbo-d255ce1a@mitchellcraft
- .net
-DTSTAMP:20261214T113024Z
-DTSTART;TZID=America/New_York:20261219T110000
-DTEND;TZID=America/New_York:20261219T180000
-SUMMARY:FAD Market Holiday Pop-Up: Dumbo — Empire Stores
-LOCATION:Empire Stores\, 55 Water St\, Brooklyn\, NY 11201
-DESCRIPTION:Final weekend of FAD Market's Dumbo residency presenting 35+
-  rotating independent jewelers\, ceramicists\, and object makers alongs
- ide a 14-maker weekday market.\n\nhttps://fadmarket.co/empirestores-hol
- iday-market
-URL:https://fadmarket.co/empirestores-holiday-market
-END:VEVENT
-BEGIN:VEVENT
-UID:st-paul-s-church-fad-market-holiday-pop-up-cobble-hill-d91a3293@mitc
- hellcraft.net
-DTSTAMP:20261214T113024Z
-DTSTART;TZID=America/New_York:20261219T110000
-DTEND;TZID=America/New_York:20261219T180000
-SUMMARY:FAD Market Holiday Pop-Up: Cobble Hill — St. Paul's Church
-LOCATION:St. Paul's Church\, 190 Court St\, Brooklyn\, NY 11201
-DESCRIPTION:Final holiday weekend inside St. Paul's historic hall bringi
- ng together 70+ independent jewelry designers\, ceramic studios\, and t
- extile makers.\n\nhttps://fadmarket.co/cobble-hill-holiday-market
-URL:https://fadmarket.co/cobble-hill-holiday-market
+UID:koid-hub-arc-robot-fight-night-bc596e87@mitchellcraft.net
+DTSTAMP:20261217T112824Z
+DTSTART;TZID=America/New_York:20261218T180000
+DTEND;TZID=America/New_York:20261218T213000
+SUMMARY:ARC Robot Fight Night — KOID Hub
+LOCATION:KOID Hub\, 73 Spring St\, New York\, NY 10012
+DESCRIPTION:Two live combat sessions between teleoperated humanoid robot
+ s paired with hands-on robot piloting stations and a DJ set.\n\nhttps:/
+ /luma.com/ARCRobotFightNightNYC
+URL:https://luma.com/ARCRobotFightNightNYC
 END:VEVENT
 BEGIN:VEVENT
 UID:cooper-hewitt-smithsonian-design-museum-at-the-hearth-make-holiday-t
  in-ornaments-with-ji-c2d07127@mitchellcraft.net
-DTSTAMP:20261214T113024Z
+DTSTAMP:20261217T112824Z
 DTSTART;TZID=America/New_York:20261223T170000
 DTEND;TZID=America/New_York:20261223T180000
 SUMMARY:At the Hearth: Make Holiday Tin Ornaments with Jing Jing — Coo
  per Hewitt\, Smithsonian Design Museum
 LOCATION:Cooper Hewitt\, Smithsonian Design Museum\, 2 East 91st St\, Ne
  w York\, NY 10128
-DESCRIPTION:Drop-in holiday tin ornament-making session with artists Wen
- die Lee and Shawna X in Cooper Hewitt's Carnegie Library during Pay Wha
- t You Wish hours.\n\nhttps://www.cooperhewitt.org/event/at-the-hearth-m
- ake-holiday-tin-ornaments-with-jing-jing-12-23-2026/
+DESCRIPTION:Drop-in hand-embossed tin and mixed-media ornament workshop 
+ in Cooper Hewitt’s Carnegie Library led by Shawna X and Wendie Lee of
+  Jing Jing.\n\nhttps://www.cooperhewitt.org/event/at-the-hearth-make-ho
+ liday-tin-ornaments-with-jing-jing-12-23-2026/
 URL:https://www.cooperhewitt.org/event/at-the-hearth-make-holiday-tin-or
  naments-with-jing-jing-12-23-2026/
+END:VEVENT
+BEGIN:VEVENT
+UID:goca-by-garde-unfixed-neunoa-masaya-nakayama-alex-kukai-shinoh-441c3
+ 746@mitchellcraft.net
+DTSTAMP:20261217T112824Z
+DTSTART;TZID=America/New_York:20261217T180000
+DTEND;TZID=America/New_York:20261217T200000
+SUMMARY:[OPENING] UNFIXED: NEUNOA\, Masaya Nakayama\, Alex Kukai Shinoha
+ ra — Opening Reception — GOCA by Garde
+LOCATION:GOCA by Garde\, 515 West 23rd St\, New York\, NY 10011
+DESCRIPTION:Opening reception for obscured portraiture by NEUNOA\, linea
+ r color-field paintings by Masaya Nakayama\, and sculptures assembled f
+ rom discarded urban street materials by Alex Kukai Shinohara.\n\nhttps:
+ //www.goca.gallery/exhibitions/unfixed
+URL:https://www.goca.gallery/exhibitions/unfixed
+END:VEVENT
+BEGIN:VEVENT
+UID:reccreate-collective-intro-to-soft-solder-mini-frames-gems-shells-12
+ d1bb52@mitchellcraft.net
+DTSTAMP:20261217T112824Z
+DTSTART;TZID=America/New_York:20261217T183000
+DTEND;TZID=America/New_York:20261217T213000
+SUMMARY:Intro to Soft Solder: Mini Frames\, Gems & Shells — RecCreate 
+ Collective
+LOCATION:RecCreate Collective\, 20 Grand Ave\, Brooklyn\, NY 11205
+DESCRIPTION:Introductory metalwork workshop teaching lead-free soft-sold
+ er spikes\, dots\, and bezel textures around shells\, gems\, ceramics\,
+  and colored glass.\n\nhttps://luma.com/9ws9hhlv
+URL:https://luma.com/9ws9hhlv
+END:VEVENT
+BEGIN:VEVENT
+UID:welcome-to-chinatown-small-business-innovation-h-2026-holiday-market
+ -at-the-hub-week-5-fc62d77e@mitchellcraft.net
+DTSTAMP:20261217T112824Z
+DTSTART;TZID=America/New_York:20261217T120000
+DTEND;TZID=America/New_York:20261217T180000
+SUMMARY:2026 Holiday Market at The Hub: Week 5 — Welcome to Chinatown 
+ Small Business Innovation Hub
+LOCATION:Welcome to Chinatown Small Business Innovation Hub\, 115 Bowery
+ \, New York\, NY 10002
+DESCRIPTION:Final week of Welcome to Chinatown’s five-week makers depa
+ rtment store stocking independent jewelry\, ceramics\, and handmade pri
+ nts alongside a weekend Kem x Ba Thao’s Kitchen pop-up.\n\nhttps://lu
+ ma.com/q7lihqo5
+URL:https://luma.com/q7lihqo5
+END:VEVENT
+BEGIN:VEVENT
+UID:fabrik-dumbo-community-makers-holiday-market-25059671@mitchellcraft.
+ net
+DTSTAMP:20261217T112824Z
+DTSTART;TZID=America/New_York:20261218T160000
+DTEND;TZID=America/New_York:20261218T200000
+SUMMARY:Community Makers Holiday Market — Fabrik DUMBO
+LOCATION:Fabrik DUMBO\, 20 Jay St\, Suite 218\, Brooklyn\, NY 11201
+DESCRIPTION:Evening holiday market inside Fabrik DUMBO featuring small-b
+ atch objects\, books\, ceramics\, and maker goods from independent loca
+ l studios.\n\nhttps://luma.com/erzetrtc
+URL:https://luma.com/erzetrtc
+END:VEVENT
+BEGIN:VEVENT
+UID:urbanglass-create-with-fire-intro-to-borosilicate-glass-pen-593f9ba7
+ @mitchellcraft.net
+DTSTAMP:20261217T112824Z
+DTSTART;TZID=America/New_York:20261219T110000
+DTEND;TZID=America/New_York:20261219T170000
+SUMMARY:Create with Fire: Intro to Borosilicate Glass Pendant Weekend 
+ — UrbanGlass
+LOCATION:UrbanGlass\, 647 Fulton St\, Brooklyn\, NY 11217
+DESCRIPTION:Two-day torch flameworking workshop taught by Alex Utts cove
+ ring heat control\, gathering\, and surface color to make finished boro
+ silicate glass pendants.\n\nhttps://urbanglass.org/classes/detail/creat
+ e-with-fire-intro-to-borosilicate-glass-pendant-weekend
+URL:https://urbanglass.org/classes/detail/create-with-fire-intro-to-boro
+ silicate-glass-pendant-weekend
+END:VEVENT
+BEGIN:VEVENT
+UID:st-paul-fad-market-holiday-pop-up-cobble-hill-c1f5dfeb@mitchellcraft
+ .net
+DTSTAMP:20261217T112824Z
+DTSTART;TZID=America/New_York:20261219T110000
+DTEND;TZID=America/New_York:20261219T180000
+SUMMARY:FAD Market Holiday Pop-Up: Cobble Hill — St. Paul
+LOCATION:St. Paul\, 190 Court St\, Brooklyn\, NY 11201
+DESCRIPTION:Final weekend of FAD Market’s Cobble Hill holiday pop-up f
+ eaturing 70+ independent jewelry makers\, ceramicists\, and small-batch
+  designers.\n\nhttps://fadmarket.co/cobble-hill-holiday-market
+URL:https://fadmarket.co/cobble-hill-holiday-market
 END:VEVENT
 END:VCALENDAR
