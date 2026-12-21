@@ -23,206 +23,163 @@ RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
 END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
-UID:cooper-hewitt-smithsonian-design-museum-director-s-talks-maria-nican
- or-in-conversation-w-21db6c10@mitchellcraft.net
-DTSTAMP:20261217T112824Z
-DTSTART;TZID=America/New_York:20261217T180000
-DTEND;TZID=America/New_York:20261217T193000
-SUMMARY:Director’s Talks: Maria Nicanor in Conversation with Laura Kur
- gan — Cooper Hewitt\, Smithsonian Design Museum
-LOCATION:Cooper Hewitt\, Smithsonian Design Museum\, 2 East 91st St\, Ne
- w York\, NY 10128
-DESCRIPTION:Digital Design National Design Award winner Laura Kurgan dis
- cusses spatial computation\, GPS mapping\, and declassified satellite i
- magery with Cooper Hewitt Director Maria Nicanor.\n\nhttps://www.cooper
- hewitt.org/event/directors-talks-maria-nicanor-in-conversation-with-lau
- ra-kurgan-2026-national-design-award-winner-digital-design-12-17-2026/
-URL:https://www.cooperhewitt.org/event/directors-talks-maria-nicanor-in-
- conversation-with-laura-kurgan-2026-national-design-award-winner-digita
- l-design-12-17-2026/
+UID:anthology-film-archives-essential-cinema-jonas-mekas-walden-diaries-
+ note-cab10038@mitchellcraft.net
+DTSTAMP:20261221T113144Z
+DTSTART;TZID=America/New_York:20261221T190000
+DTEND;TZID=America/New_York:20261221T220000
+SUMMARY:Essential Cinema: Jonas Mekas — Walden (Diaries\, Notes\, and 
+ Sketches) — Anthology Film Archives
+LOCATION:Anthology Film Archives\, 32 Second Ave\, New York\, NY 10003
+DESCRIPTION:Three-hour 16mm screening of Jonas Mekas's 1968–69 Bolex f
+ ilm diary documenting New York seasons\, streets\, and downtown artists
+ .\n\nhttps://www.anthologyfilmarchives.org/film_screenings/calendar?vie
+ w=list&month=12&year=2026
+URL:https://www.anthologyfilmarchives.org/film_screenings/calendar?view=
+ list&month=12&year=2026
 END:VEVENT
 BEGIN:VEVENT
-UID:greenpoint-library-and-environmental-education-c-design-work-in-the-
- city-a-listening-session-with-166e33a1@mitchellcraft.net
-DTSTAMP:20261217T112824Z
-DTSTART;TZID=America/New_York:20261217T180000
-DTEND;TZID=America/New_York:20261217T200000
-SUMMARY:Design Work in the City: A Listening Session with the Department
-  of Cultural Affairs — Greenpoint Library and Environmental Education
-  Center (The Architectural League of New York)
-LOCATION:Greenpoint Library and Environmental Education Center (The Arch
- itectural League of New York)\, 107 Norman Ave\, Brooklyn\, NY 11222
-DESCRIPTION:Public listening session with DCLA Commissioner Diya Vij and
-  the Public Design Alliance examining how architects and designers buil
- d neighborhood civic infrastructure.\n\nhttps://archleague.org/event/de
- sign-work-in-the-city/
-URL:https://archleague.org/event/design-work-in-the-city/
-END:VEVENT
-BEGIN:VEVENT
-UID:raid-raid-11-talks-on-research-ai-and-design-e9f48323@mitchellcraft.
- net
-DTSTAMP:20261217T112824Z
-DTSTART;TZID=America/New_York:20261217T183000
-DTEND;TZID=America/New_York:20261217T210000
-SUMMARY:raid 11: talks on research\, ai\, and design — raid
-LOCATION:raid\, Flatiron District\, New York\, NY (address upon RSVP)
-DESCRIPTION:Evening meetup featuring talks by Bill Dybas\, Issac Ting on
-  co-creating procedural generative tools with AI\, and Arjun Mahesh\, p
- lus live music by Athr.\n\nhttps://luma.com/0dl9vahk
-URL:https://luma.com/0dl9vahk
-END:VEVENT
-BEGIN:VEVENT
-UID:fractal-tech-data-salon-agents-and-stakeholders-0751ac6e@mitchellcra
- ft.net
-DTSTAMP:20261217T112824Z
-DTSTART;TZID=America/New_York:20261217T183000
-DTEND;TZID=America/New_York:20261217T210000
-SUMMARY:Data Salon: Agents and Stakeholders — Fractal Tech
-LOCATION:Fractal Tech\, 111 Conselyea St\, Fl 2\, Brooklyn\, NY 11211
-DESCRIPTION:Talk by Danielle Leong on collaboration workflows between AI
-  agents and stakeholders\, hosted by Newtown Analytics and Fractal Tech
- .\n\nhttps://luma.com/w1r41e2v
-URL:https://luma.com/w1r41e2v
-END:VEVENT
-BEGIN:VEVENT
-UID:newlab-ny-hardware-meetup-holiday-party-00fa5782@mitchellcraft.net
-DTSTAMP:20261217T112824Z
-DTSTART;TZID=America/New_York:20261217T190000
-DTEND;TZID=America/New_York:20261217T220000
-SUMMARY:NY Hardware Meetup Holiday Party — Newlab
-LOCATION:Newlab\, 19 Morris Ave\, Brooklyn\, NY 11205
-DESCRIPTION:Annual gathering for NYC physical-product designers\, roboti
- cists\, and hardware engineers inside Newlab with live jazz\, food\, an
- d drinks.\n\nhttps://luma.com/6fwvkuej
-URL:https://luma.com/6fwvkuej
-END:VEVENT
-BEGIN:VEVENT
-UID:pioneer-works-3etv-d0d288e8@mitchellcraft.net
-DTSTAMP:20261217T112824Z
-DTSTART;VALUE=DATE:20261218
-DTEND;VALUE=DATE:20261218
-SUMMARY:3ETV — Pioneer Works
-LOCATION:Pioneer Works\, 159 Pioneer St\, Brooklyn\, NY 11231
-DESCRIPTION:Nine-channel networked broadcast presented by Pioneer Works 
- with HEK\, M+\, and Onassis ONX featuring video works by Charles Atlas\
- , Tega Brain and Sam Lavigne\, ESP TV\, and Jenson Leonard.\n\nhttps://
- pioneerworks.org/programs/3etv
-URL:https://pioneerworks.org/programs/3etv
-END:VEVENT
-BEGIN:VEVENT
-UID:koid-hub-arc-robot-fight-night-bc596e87@mitchellcraft.net
-DTSTAMP:20261217T112824Z
-DTSTART;TZID=America/New_York:20261218T180000
-DTEND;TZID=America/New_York:20261218T213000
-SUMMARY:ARC Robot Fight Night — KOID Hub
-LOCATION:KOID Hub\, 73 Spring St\, New York\, NY 10012
-DESCRIPTION:Two live combat sessions between teleoperated humanoid robot
- s paired with hands-on robot piloting stations and a DJ set.\n\nhttps:/
- /luma.com/ARCRobotFightNightNYC
-URL:https://luma.com/ARCRobotFightNightNYC
+UID:haricot-vert-s-dreamworld-winter-solstice-manifestation-ornaments-w-
+ lisa-s-f19edf52@mitchellcraft.net
+DTSTAMP:20261221T113144Z
+DTSTART;TZID=America/New_York:20261221T183000
+DTEND;TZID=America/New_York:20261221T203000
+SUMMARY:Winter Solstice: Manifestation Ornaments w/ Lisa Stardust — Ha
+ ricot Vert's Dreamworld
+LOCATION:Haricot Vert's Dreamworld\, 119 N 1st St\, Brooklyn\, NY 11249
+DESCRIPTION:Candlelit craft workshop at the Williamsburg charm-jewelry s
+ tudio filling glass ornaments with dried botanicals\, small crystals\, 
+ silk ribbons\, and collage ephemera.\n\nhttps://luma.com/by1rdenq
+URL:https://luma.com/by1rdenq
 END:VEVENT
 BEGIN:VEVENT
 UID:cooper-hewitt-smithsonian-design-museum-at-the-hearth-make-holiday-t
  in-ornaments-with-ji-c2d07127@mitchellcraft.net
-DTSTAMP:20261217T112824Z
+DTSTAMP:20261221T113144Z
 DTSTART;TZID=America/New_York:20261223T170000
 DTEND;TZID=America/New_York:20261223T180000
 SUMMARY:At the Hearth: Make Holiday Tin Ornaments with Jing Jing — Coo
  per Hewitt\, Smithsonian Design Museum
 LOCATION:Cooper Hewitt\, Smithsonian Design Museum\, 2 East 91st St\, Ne
  w York\, NY 10128
-DESCRIPTION:Drop-in hand-embossed tin and mixed-media ornament workshop 
- in Cooper Hewitt’s Carnegie Library led by Shawna X and Wendie Lee of
-  Jing Jing.\n\nhttps://www.cooperhewitt.org/event/at-the-hearth-make-ho
+DESCRIPTION:Drop-in hand-embossing tin and mixed-media silver ornament w
+ orkshop led by Jing Jing founders Shawna X and Wendie Lee in the Carneg
+ ie Library.\n\nhttps://www.cooperhewitt.org/event/at-the-hearth-make-ho
  liday-tin-ornaments-with-jing-jing-12-23-2026/
 URL:https://www.cooperhewitt.org/event/at-the-hearth-make-holiday-tin-or
  naments-with-jing-jing-12-23-2026/
 END:VEVENT
 BEGIN:VEVENT
-UID:goca-by-garde-unfixed-neunoa-masaya-nakayama-alex-kukai-shinoh-441c3
- 746@mitchellcraft.net
-DTSTAMP:20261217T112824Z
-DTSTART;TZID=America/New_York:20261217T180000
-DTEND;TZID=America/New_York:20261217T200000
-SUMMARY:[OPENING] UNFIXED: NEUNOA\, Masaya Nakayama\, Alex Kukai Shinoha
- ra — Opening Reception — GOCA by Garde
-LOCATION:GOCA by Garde\, 515 West 23rd St\, New York\, NY 10011
-DESCRIPTION:Opening reception for obscured portraiture by NEUNOA\, linea
- r color-field paintings by Masaya Nakayama\, and sculptures assembled f
- rom discarded urban street materials by Alex Kukai Shinohara.\n\nhttps:
- //www.goca.gallery/exhibitions/unfixed
-URL:https://www.goca.gallery/exhibitions/unfixed
-END:VEVENT
-BEGIN:VEVENT
-UID:reccreate-collective-intro-to-soft-solder-mini-frames-gems-shells-12
- d1bb52@mitchellcraft.net
-DTSTAMP:20261217T112824Z
-DTSTART;TZID=America/New_York:20261217T183000
-DTEND;TZID=America/New_York:20261217T213000
-SUMMARY:Intro to Soft Solder: Mini Frames\, Gems & Shells — RecCreate 
- Collective
-LOCATION:RecCreate Collective\, 20 Grand Ave\, Brooklyn\, NY 11205
-DESCRIPTION:Introductory metalwork workshop teaching lead-free soft-sold
- er spikes\, dots\, and bezel textures around shells\, gems\, ceramics\,
-  and colored glass.\n\nhttps://luma.com/9ws9hhlv
-URL:https://luma.com/9ws9hhlv
-END:VEVENT
-BEGIN:VEVENT
-UID:welcome-to-chinatown-small-business-innovation-h-2026-holiday-market
- -at-the-hub-week-5-fc62d77e@mitchellcraft.net
-DTSTAMP:20261217T112824Z
-DTSTART;TZID=America/New_York:20261217T120000
-DTEND;TZID=America/New_York:20261217T180000
-SUMMARY:2026 Holiday Market at The Hub: Week 5 — Welcome to Chinatown 
- Small Business Innovation Hub
-LOCATION:Welcome to Chinatown Small Business Innovation Hub\, 115 Bowery
- \, New York\, NY 10002
-DESCRIPTION:Final week of Welcome to Chinatown’s five-week makers depa
- rtment store stocking independent jewelry\, ceramics\, and handmade pri
- nts alongside a weekend Kem x Ba Thao’s Kitchen pop-up.\n\nhttps://lu
- ma.com/q7lihqo5
-URL:https://luma.com/q7lihqo5
-END:VEVENT
-BEGIN:VEVENT
-UID:fabrik-dumbo-community-makers-holiday-market-25059671@mitchellcraft.
- net
-DTSTAMP:20261217T112824Z
-DTSTART;TZID=America/New_York:20261218T160000
-DTEND;TZID=America/New_York:20261218T200000
-SUMMARY:Community Makers Holiday Market — Fabrik DUMBO
-LOCATION:Fabrik DUMBO\, 20 Jay St\, Suite 218\, Brooklyn\, NY 11201
-DESCRIPTION:Evening holiday market inside Fabrik DUMBO featuring small-b
- atch objects\, books\, ceramics\, and maker goods from independent loca
- l studios.\n\nhttps://luma.com/erzetrtc
-URL:https://luma.com/erzetrtc
-END:VEVENT
-BEGIN:VEVENT
-UID:urbanglass-create-with-fire-intro-to-borosilicate-glass-pen-593f9ba7
- @mitchellcraft.net
-DTSTAMP:20261217T112824Z
-DTSTART;TZID=America/New_York:20261219T110000
-DTEND;TZID=America/New_York:20261219T170000
-SUMMARY:Create with Fire: Intro to Borosilicate Glass Pendant Weekend 
- — UrbanGlass
-LOCATION:UrbanGlass\, 647 Fulton St\, Brooklyn\, NY 11217
-DESCRIPTION:Two-day torch flameworking workshop taught by Alex Utts cove
- ring heat control\, gathering\, and surface color to make finished boro
- silicate glass pendants.\n\nhttps://urbanglass.org/classes/detail/creat
- e-with-fire-intro-to-borosilicate-glass-pendant-weekend
-URL:https://urbanglass.org/classes/detail/create-with-fire-intro-to-boro
- silicate-glass-pendant-weekend
-END:VEVENT
-BEGIN:VEVENT
-UID:st-paul-fad-market-holiday-pop-up-cobble-hill-c1f5dfeb@mitchellcraft
+UID:fat-cat-fab-lab-open-house-at-fat-cat-fab-lab-3ec2cb19@mitchellcraft
  .net
-DTSTAMP:20261217T112824Z
-DTSTART;TZID=America/New_York:20261219T110000
-DTEND;TZID=America/New_York:20261219T180000
-SUMMARY:FAD Market Holiday Pop-Up: Cobble Hill — St. Paul
-LOCATION:St. Paul\, 190 Court St\, Brooklyn\, NY 11201
-DESCRIPTION:Final weekend of FAD Market’s Cobble Hill holiday pop-up f
- eaturing 70+ independent jewelry makers\, ceramicists\, and small-batch
-  designers.\n\nhttps://fadmarket.co/cobble-hill-holiday-market
-URL:https://fadmarket.co/cobble-hill-holiday-market
+DTSTAMP:20261221T113144Z
+DTSTART;TZID=America/New_York:20261223T190000
+DTEND;TZID=America/New_York:20261223T200000
+SUMMARY:Open House at Fat Cat Fab Lab — Fat Cat Fab Lab
+LOCATION:Fat Cat Fab Lab\, 224 W 4th St #250\, New York\, NY 10014
+DESCRIPTION:Public makerspace open house offering tours of the laser roo
+ m\, woodshop\, metal shop\, 3D printers\, and electronics lab alongside
+  open project time.\n\nhttps://luma.com/wwm7f1v8
+URL:https://luma.com/wwm7f1v8
+END:VEVENT
+BEGIN:VEVENT
+UID:work-in-progress-synth-cafe-synth-cafe-sample-lab-roland-alpha-juno-
+ 2-1d214dc3@mitchellcraft.net
+DTSTAMP:20261221T113144Z
+DTSTART;TZID=America/New_York:20261228T183000
+DTEND;TZID=America/New_York:20261228T210000
+SUMMARY:Synth Cafe: Sample Lab — Roland Alpha JUNO-2 — Work in Progr
+ ess / Synth Cafe
+LOCATION:Work in Progress / Synth Cafe\, 657 Meeker Ave\, Brooklyn\, NY 
+ 11222
+DESCRIPTION:Greenpoint hardware synth workshop introducing the Roland Al
+ pha JUNO-2 followed by open synthesis noodling\, a record-sampling stat
+ ion\, and shared session samples.\n\nhttps://luma.com/fhu26kui
+URL:https://luma.com/fhu26kui
+END:VEVENT
+BEGIN:VEVENT
+UID:21-spring-st-the-war-we-forgot-garden-of-memory-opening-recep-e4e822
+ 33@mitchellcraft.net
+DTSTAMP:20261221T113144Z
+DTSTART;TZID=America/New_York:20261230T190000
+DTEND;TZID=America/New_York:20261230T210000
+SUMMARY:[OPENING] The War We Forgot: Garden of Memory — Opening Recept
+ ion — 21 Spring St
+LOCATION:21 Spring St\, 21 Spring St\, New York\, NY 10012
+DESCRIPTION:Opening reception for a Seoul-to-NYC installation of sculptu
+ re\, textiles\, archival photographs\, and Korean-Vietnamese ancestral 
+ ritual objects (pop-up open Dec 30–Jan 3\, 1–7 PM).\n\nhttps://luma
+ .com/pzvw4pqv
+URL:https://luma.com/pzvw4pqv
+END:VEVENT
+BEGIN:VEVENT
+UID:anthology-film-archives-essential-cinema-marie-menken-2e42aab9@mitch
+ ellcraft.net
+DTSTAMP:20261221T113144Z
+DTSTART;TZID=America/New_York:20270102T194500
+DTEND;TZID=America/New_York:20270102T211500
+SUMMARY:Essential Cinema: Marie Menken — Anthology Film Archives
+LOCATION:Anthology Film Archives\, 32 Second Ave\, New York\, NY 10003
+DESCRIPTION:Anthology-preserved 16mm experimental film program featuring
+  Glimpse of the Garden (1957)\, Arabesque for Kenneth Anger (1961)\, an
+ d Eye Music in Red Major.\n\nhttps://www.anthologyfilmarchives.org/film
+ _screenings/calendar?view=list&month=1&year=2027
+URL:https://www.anthologyfilmarchives.org/film_screenings/calendar?view=
+ list&month=1&year=2027
+END:VEVENT
+BEGIN:VEVENT
+UID:chinatown-soup-tea-sit-meditate-learn-5b608778@mitchellcraft.net
+DTSTAMP:20261221T113144Z
+DTSTART;TZID=America/New_York:20270103T160000
+DTEND;TZID=America/New_York:20270103T173000
+SUMMARY:Tea Sit: Meditate & Learn — Chinatown Soup
+LOCATION:Chinatown Soup\, 16B Orchard St\, New York\, NY 10002
+DESCRIPTION:Four-seat\, 75-minute guided tea meditation led by Timothy H
+ su at Chinatown Soup tasting single-origin old-growth harvests and trad
+ itional brewing methods.\n\nhttps://luma.com/lk8xqorr
+URL:https://luma.com/lk8xqorr
+END:VEVENT
+BEGIN:VEVENT
+UID:art-laboratory-manifestation-trinket-box-workshop-4dcd3b7e@mitchellc
+ raft.net
+DTSTAMP:20261221T113144Z
+DTSTART;TZID=America/New_York:20270105T183000
+DTEND;TZID=America/New_York:20270105T203000
+SUMMARY:Manifestation Trinket Box Workshop — Art Laboratory
+LOCATION:Art Laboratory\, 40 Avenue B\, New York\, NY 10009
+DESCRIPTION:Hands-on Craft Club NYC workshop painting custom trinket box
+ es and assembling small keepsakes for the new year.\n\nhttps://luma.com
+ /t6o1gcgf
+URL:https://luma.com/t6o1gcgf
+END:VEVENT
+BEGIN:VEVENT
+UID:cooper-hewitt-smithsonian-design-museum-at-the-hearth-50-years-of-co
+ oper-hewitt-in-the-c-91ce1ccf@mitchellcraft.net
+DTSTAMP:20261221T113144Z
+DTSTART;TZID=America/New_York:20270106T170000
+DTEND;TZID=America/New_York:20270106T180000
+SUMMARY:At the Hearth: 50 Years of Cooper Hewitt in the Carnegie Mansion
+  — Cooper Hewitt\, Smithsonian Design Museum
+LOCATION:Cooper Hewitt\, Smithsonian Design Museum\, 2 East 91st St\, Ne
+ w York\, NY 10128
+DESCRIPTION:Chief curator Michelle Millar Fisher leads a fireplace talk 
+ examining architectural fragments and wood-paneling references from the
+  1902 Carnegie Mansion.\n\nhttps://www.cooperhewitt.org/event/at-the-he
+ arth-50-years-of-cooper-hewitt-in-the-carnegie-mansion-01-06-2027/
+URL:https://www.cooperhewitt.org/event/at-the-hearth-50-years-of-cooper-
+ hewitt-in-the-carnegie-mansion-01-06-2027/
+END:VEVENT
+BEGIN:VEVENT
+UID:open-book-club-open-book-club-vinyl-reading-rave-0d154294@mitchellcr
+ aft.net
+DTSTAMP:20261221T113144Z
+DTSTART;TZID=America/New_York:20270106T190000
+DTEND;TZID=America/New_York:20270106T210000
+SUMMARY:Open Book Club Vinyl Reading Rave — Open Book Club
+LOCATION:Open Book Club\, 80 Bowery\, New York\, NY 10013
+DESCRIPTION:Chinatown studio salon pairing an hour of silent floor-cushi
+ on reading under mood lighting with an ambient vinyl DJ set and book-sw
+ ap conversation.\n\nhttps://luma.com/t0oxvejj
+URL:https://luma.com/t0oxvejj
 END:VEVENT
 END:VCALENDAR
