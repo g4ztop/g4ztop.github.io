@@ -1,4 +1,4 @@
-// Builds instagram.html — a 3-column archive grid — from an Instaloader export.
+// Builds archive.html (served at /archive) — a 3-column archive grid — from an Instaloader export.
 //
 // Source media is far too heavy to publish as-is (1.2 GB, mostly video), so
 // every item gets a web-sized derivative in media/instagram/:
@@ -237,13 +237,13 @@ function buildPage(rows, items) {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Instagram Archive — Mitchell Craft</title>
+  <title>Archive — Mitchell Craft</title>
   <meta name="description" content="${description}">
-  <link rel="canonical" href="https://mitchellcraft.net/instagram.html">
-  <meta property="og:title" content="Instagram Archive — Mitchell Craft">
+  <link rel="canonical" href="https://mitchellcraft.net/archive">
+  <meta property="og:title" content="Archive — Mitchell Craft">
   <meta property="og:description" content="${description}">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://mitchellcraft.net/instagram.html">
+  <meta property="og:url" content="https://mitchellcraft.net/archive">
   <meta property="og:image" content="${ogImage}">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -255,8 +255,8 @@ function buildPage(rows, items) {
   <!-- Desktop Navigation -->
   <nav class="nav-desktop">
     <ul>
-      <li><a href="index.html">Work</a></li>
-      <li><a href="instagram.html" class="nav-active">Archive</a></li>
+      <li><a href="work.html">Work</a></li>
+      <li><a href="/archive" class="nav-active">Archive</a></li>
       <li><a href="about.html">About</a></li>
     </ul>
   </nav>
@@ -274,8 +274,8 @@ function buildPage(rows, items) {
   <!-- Mobile Menu -->
   <div class="mobile-menu" id="mobileMenu">
     <ul>
-      <li><a href="index.html">Work</a></li>
-      <li><a href="instagram.html">Archive</a></li>
+      <li><a href="work.html">Work</a></li>
+      <li><a href="/archive">Archive</a></li>
       <li><a href="about.html">About</a></li>
     </ul>
   </div>
@@ -348,9 +348,9 @@ function buildPage(rows, items) {
   fs.writeFileSync(MANIFEST, JSON.stringify(items, null, 2), 'utf8');
 
   const rows = packRows(items);
-  fs.writeFileSync(path.join(__dirname, 'instagram.html'), buildPage(rows, items), 'utf8');
+  fs.writeFileSync(path.join(__dirname, 'archive.html'), buildPage(rows, items), 'utf8');
 
   const full = rows.filter(r => r.length === 3).length;
   const buckets = [...new Set(items.map(i => i.bucket))].sort();
-  console.log(`\n✓  instagram.html — ${rows.length} rows (${full} full), ratios: ${buckets.join(', ')}`);
+  console.log(`\n✓  archive.html — ${rows.length} rows (${full} full), ratios: ${buckets.join(', ')}`);
 })();

@@ -924,7 +924,7 @@ function buildPage(project, index, media) {
   <nav class="nav-desktop">
     <ul>
       <li><a href="../work.html">Work</a></li>
-      <li><a href="../instagram.html">Archive</a></li>
+      <li><a href="/archive">Archive</a></li>
       <li><a href="../about.html">About</a></li>
     </ul>
   </nav>
@@ -941,7 +941,7 @@ function buildPage(project, index, media) {
   <div class="mobile-menu" id="mobileMenu">
     <ul>
       <li><a href="../work.html">Work</a></li>
-      <li><a href="../instagram.html">Archive</a></li>
+      <li><a href="/archive">Archive</a></li>
       <li><a href="../about.html">About</a></li>
     </ul>
   </div>
@@ -1059,7 +1059,7 @@ function buildMiscPage() {
   <nav class="nav-desktop">
     <ul>
       <li><a href="../work.html">Work</a></li>
-      <li><a href="../instagram.html">Archive</a></li>
+      <li><a href="/archive">Archive</a></li>
       <li><a href="../about.html">About</a></li>
     </ul>
   </nav>
@@ -1076,7 +1076,7 @@ function buildMiscPage() {
   <div class="mobile-menu" id="mobileMenu">
     <ul>
       <li><a href="../work.html">Work</a></li>
-      <li><a href="../instagram.html">Archive</a></li>
+      <li><a href="/archive">Archive</a></li>
       <li><a href="../about.html">About</a></li>
     </ul>
   </div>
@@ -1207,7 +1207,7 @@ function buildWorkPage() {
   <nav class="nav-desktop">
     <ul>
       <li><a href="work.html" class="nav-active">Work</a></li>
-      <li><a href="instagram.html">Archive</a></li>
+      <li><a href="/archive">Archive</a></li>
       <li><a href="about.html">About</a></li>
     </ul>
   </nav>
@@ -1226,7 +1226,7 @@ function buildWorkPage() {
   <div class="mobile-menu" id="mobileMenu">
     <ul>
       <li><a href="work.html">Work</a></li>
-      <li><a href="instagram.html">Archive</a></li>
+      <li><a href="/archive">Archive</a></li>
       <li><a href="about.html">About</a></li>
     </ul>
   </div>
@@ -1317,7 +1317,7 @@ const sitemapUrls = [
   'https://mitchellcraft.net/',
   'https://mitchellcraft.net/work.html',
   'https://mitchellcraft.net/about.html',
-  'https://mitchellcraft.net/instagram.html',
+  'https://mitchellcraft.net/archive',
   'https://mitchellcraft.net/archivolt/',
   ...projects.map(p => `https://mitchellcraft.net/projects/${p.slug}.html`),
   'https://mitchellcraft.net/projects/misc.html',
@@ -1331,9 +1331,9 @@ ${sitemapUrls.map(u => `  <url><loc>${u}</loc><lastmod>${todayIso}</lastmod></ur
 fs.writeFileSync(path.join(__dirname, 'sitemap.xml'), sitemapXml, 'utf8');
 console.log(`✓  sitemap.xml (${sitemapUrls.length} URLs)`);
 
-// about.html, coming-soon.html, instagram.html, and 404.html are hand-maintained / separately
+// about.html, coming-soon.html, archive.html, and 404.html are hand-maintained / separately
 // generated; keep their asset URLs on the same version stamp as the generated pages.
-['about.html', 'coming-soon.html', 'instagram.html', '404.html'].forEach(file => {
+['about.html', 'coming-soon.html', 'archive.html', '404.html'].forEach(file => {
   const full = path.join(__dirname, file);
   if (!fs.existsSync(full)) return;
   const before = fs.readFileSync(full, 'utf8');

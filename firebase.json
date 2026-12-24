@@ -1,6 +1,24 @@
 {
   "hosting": {
     "public": ".",
+    "redirects": [
+      {
+        "source": "/instagram",
+        "destination": "/archive",
+        "type": 301
+      },
+      {
+        "source": "/instagram.html",
+        "destination": "/archive",
+        "type": 301
+      }
+    ],
+    "rewrites": [
+      {
+        "source": "/archive",
+        "destination": "/archive.html"
+      }
+    ],
     "ignore": [
       "firebase.json",
       "**/.*",
