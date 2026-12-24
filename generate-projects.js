@@ -54,11 +54,58 @@ Alongside hands-on effect authoring, I help shape and evaluate the creative outp
     // Creator sample clips are vertical Shorts footage; the promo previews
     // (channel_page_preview, desktop_preview, shorts_preview) stay 16:9.
     portraitVideos: f => f.endsWith('_labeled_v2.webm'),
+    heroCaption: 'Platform reel — interactive AR effects, face filters, and Shorts camera experiences on YouTube Effect Maker.',
+    captions: {
+      'desktop_preview': 'Browser-based Effect Maker authoring studio — live scene preview, assets, and node scripting.',
+      'channel_page_preview': 'Published creator effects surfaced directly on YouTube channel pages for instant Shorts try-on.',
+      'shorts_preview': 'Real-time mobile Shorts camera preview — validating shader budgets and interactive triggers.',
+      'maxresdefault': 'YouTube Effect Maker official creator launch keynote.',
+      'landing_footer_image': 'Public Effect Maker landing visual — real-time face-tracking and makeup pipeline.',
+    },
     splitCommunityClips: {
       heading: 'Creator Ecosystem — Community Effects Built on Effect Maker',
       note: 'Public Shorts effects created by independent creators using Effect Maker, illustrating the platform’s real-time visual range and interactive capabilities.',
       match: item => item.type === 'video' && item.file.endsWith('_labeled_v2.webm'),
     },
+  },
+  {
+    slug: 'ai-art-control',
+    title: 'AI ART DIRECTION & CONTROL',
+    subtitle: 'Custom LoRA Lookdev, Verification & TopoForm',
+    year: '2025–2026',
+    role: 'Creative Technologist & Systems Architect',
+    client: 'Personal R&D · Provenance · TopoForm',
+    tags: ['GenAI', 'Art Direction', 'ComfyUI', 'LoRA', 'Blender Python'],
+    metaDescription: 'Personal 2025–2026 R&D pairing custom FLUX/Z-Image-Turbo LoRA lookdev in ComfyUI with deterministic verification (Provenance) and procedural Blender quad modeling (TopoForm).',
+    customOverviewHtml: `<section class="case-overview" data-review-id="case-overview" aria-label="AI Art Direction & Control overview">
+      <p class="case-deck">Artist-first generative workflows paired with strict visual quality bars—knowing when to steer AI models and when to use deterministic procedural code.</p>
+      <dl class="case-facts">
+        <div><dt>Style Consistency (LoRA)</dt><dd>Custom FLUX / Z-Image-Turbo LoRA training and ComfyUI graphs holding stylized character appeal and lighting across 10+ scenes.</dd></div>
+        <div><dt>Quality Gates (Provenance)</dt><dd>Automated silhouette IoU checks and deterministic verification layers separating ready assets from rework.</dd></div>
+        <div><dt>When Not to Use AI (TopoForm)</dt><dd>Procedural Python/bmesh Blender reconstruction producing 71.95% quads, 0 n-gons, and 0 non-manifold edges—zero generative 3D.</dd></div>
+      </dl>
+    </section>`,
+    description: `Generative AI is only useful in real art production when creative directors can hold a consistent style guide, keep expressive silhouette appeal, and tell the difference between an asset that is ready, one that needs artist rework, and a problem where AI is simply the wrong tool. This ongoing 2025–2026 personal R&D tracks all three layers in one pipeline.
+
+On the stylized lookdev side, I train custom FLUX and Z-Image-Turbo LoRAs locally in ComfyUI to explore tactile, all-ages character worlds—testing how directional velvet nap, soft silhouette readability, physical grounding, and expressive comedic timing hold together across varied NYC environments and generative video motion loops ("Second Wind" and "Spin Cycle").
+
+Where clean topology matters—hard-surface props, UV layouts, and engine-ready meshes—generative 3D still produces unusable triangle soup. I built TopoForm, an open-source Blender 5.x plugin written purely in deterministic Python (bmesh) that reconstructs clean, quad-first geometry (71.95% quads, 0 n-gons, 0 non-manifold edges, 0.94 reference silhouette IoU) paired with automated verification overlays modeled on my work co-founding Provenance.`,
+    mediaDir: 'ai-art-control',
+    cardImage: 'media/ai-art-control/images/thumbs/bg-01-harlem-velvet-duo.webp',
+    cardSub: 'Custom LoRA lookdev, ComfyUI & TopoForm deterministic 3D',
+    heroCaption: 'Stylized generative motion study ("Second Wind") — holding tactile velvet lookdev and playful comedic silhouette across motion frames.',
+    captions: {
+      '02-velvet-spin-cycle': 'Generative character motion study ("Spin Cycle") — stylized comedic timing and lighting continuity in a laundromat scene.',
+      '01-velvet-nyc-contact-sheet': 'Custom Style-1 LoRA consistency test across 10 NYC scenes — locking velvet material response, silhouette appeal, and grounding under varied daylight & night rain.',
+      '02-velvet-dumbo-walk': 'High-res character lookdev study — directional velvet nap, silhouette readability, and real-world cobblestone contact.',
+      '03-comfyui-style1-graph': 'Production ComfyUI node graph driving repeatable Style-1 LoRA inference (LoraLoader, KSampler, VAE Decode).',
+      '04-topoform-4panel-showcase': 'When AI is the wrong tool — TopoForm deterministic Python/bmesh reconstruction: Reference View (0.94 IoU), 3/4 Hero (71.95% quads), clean wireframe (0 n-gons, 0 NM), packed UVs + decals.',
+      '05-topoform-wireframe': 'TopoForm quad-first topology — predictable edge loops and deformation/engine readiness vs. generative-3D triangle soup.',
+      '06-topoform-iou-diff': 'Automated QA verification overlay — quantitative reference-vs-render silhouette diff (0.94 IoU) mirroring Provenance’s verification gates.',
+    },
+    links: [
+      { label: 'GitHub (@g4ztop)', url: 'https://github.com/g4ztop' },
+    ],
   },
   {
     slug: 'miumiu',
@@ -81,6 +128,16 @@ Premiering on March 5, 2024 inside Auguste Perret's concrete Palais d'Iéna, the
     cardSub: 'RECEPTION! — Directed by Cécile B. Evans',
     cardImage: 'media/miu-miu-fall-winter-2024/images/bg-01-429753658_18425388745049890_4814345837404597800_n-topaz-enhance-2x.webp',
     cardZoom: 1.32,
+    heroCaption: 'Multi-screen runway film "RECEPTION!" inside Palais d’Iéna for Miu Miu Fall/Winter 2024.',
+    captions: {
+      '02-MAIN-SECTION': 'Procedural murmuration static simulation and 3D sequences authored for the Paris runway installation.',
+      '03-52702927': 'Runway installation playback across Palais d’Iéna architectural screens.',
+      '04-316617052': '3D visual effects integration alongside live performance.',
+      '01-429665158': 'On-site Paris Fashion Week multi-screen installation still.',
+      '02-miumiunux': 'Color-graded production frame — Miu Miu FW24.',
+      '03-miumiunux': 'Color-graded production frame — spatial screen composition.',
+      '04-miumiunux': 'Color-graded production frame — visual effects lookdev.',
+    },
     links: [
       { label: 'Miu Miu FW24 Show', url: 'https://www.miumiu.com/us/en/editorial/fall-winter-2024-show.html' },
       { label: 'Director\'s Cut (YouTube)', url: 'https://www.youtube.com/watch?v=V8d6T4rRZ1U' },
@@ -110,6 +167,15 @@ Using SpeedTree for procedural foliage growth, Blender for environment assembly,
 Released globally on July 14, 2023 alongside Hala Matar's campaign film and Lauren Kim's photography, the imagery anchored major out-of-home billboard installations across Los Angeles and New York City and was featured in Hypebeast, Highsnobiety, Vogue Singapore, and Flaunt.`,
     mediaDir: 'moncler-x-salehe-bembury',
     cardSub: 'CG environments for a global fashion campaign',
+    heroCaption: 'Final retouched CG forest key visual — SpeedTree foliage, Blender lookdev, and Nuke atmospheric integration.',
+    captions: {
+      '01-Photo-Jul-21': 'Out-of-home billboard installation showcasing CG forest lookdev at city scale.',
+      '02-Photo-Jul-21': 'Nighttime billboard documentation — Moncler × Salehe Bembury July 2023 rollout.',
+      '04-Photo-Jul-17': 'Daytime out-of-home billboard placement in Los Angeles / NYC.',
+      '05-Photo-Jul-17': 'Large-format print & OOH botanical fidelity check.',
+      '06-Photo-Jul-25': 'Street-level billboard placement — Moncler ēquipements campaign.',
+      '07-Photo-Jul-21': 'Full-scale illuminated outdoor installation.',
+    },
     links: [
       { label: 'Moncler Genius Page', url: 'https://www.moncler.com/en-us/genius/moncler-genius/moncler-x-salehe-bembury' },
       { label: 'Campaign Film', url: 'https://www.youtube.com/watch?v=HgMMMktXVLw' },
@@ -135,6 +201,7 @@ Released globally on July 14, 2023 alongside Hala Matar's campaign film and Laur
 Directed by Douglas Bernardt and released independently on November 3, 2023 under Hot Girl Productions, "Cobra" drew over 2.14 million YouTube views in its first 24 hours—the largest single-day YouTube debut for a solo female hip-hop artist in 2023. The release earned a 2024 Webby People's Voice Award for Best Editing and an Outstanding Music Video nomination at the 55th NAACP Image Awards.`,
     mediaDir: 'megan-thee-stallion-cobra',
     cardSub: 'Cobra — Directed by Douglas Bernardt',
+    heroCaption: 'Production still — CG set extensions, atmospheric backdrops, and 3D snake VFX with INCworks & ThermoNuclear.',
     links: [
       { label: 'Official Video (YouTube)', url: 'https://www.youtube.com/watch?v=DOZNRoL0310' },
       { label: 'ThermoNuclear', url: 'https://www.thermonuclear.tv' },
@@ -157,6 +224,15 @@ Directed by Douglas Bernardt and released independently on November 3, 2023 unde
 Directed and edited by Weston Allen and tied to Bring Me The Horizon's "Church of Genxsis" lore for the POST HUMAN: NeX GEn era, the official video premiered on June 23, 2023 across rock press including Rock Sound, Kerrang!, and NME. The project highlights end-to-end 3D character design and high-impact compositing under music-video turnaround constraints.`,
     mediaDir: 'bring-me-the-horizon-amen',
     cardSub: 'AmEN! — Directed by Weston Allen',
+    heroCaption: 'First-person POV communion wafer VFX sequence featuring Daryl Palumbo (Glassjaw).',
+    captions: {
+      '02-Uzi-Clip': 'Custom 3D demonized Lil Uzi Vert character animation integrated into the ritual sequence.',
+      '01-AmenScreenshot_49': 'Close-up lookdev of custom 3D Lil Uzi Vert character model, horns, and emissive shader pass.',
+      '02-AmenScreenshot_47': 'Inside-the-mouth POV compositing frame with fluid splash and facial projection.',
+      '03-AmenScreenshot_23': 'First-person POV lighting integration with 3D character rig.',
+      '04-uzi_scoials3': 'Full-body 3D character turnaround & crimson robe lookdev render.',
+      '05-uzi_scoials2': 'Three-quarter silhouette and cloth simulation check.',
+    },
     links: [
       { label: 'Official Video (YouTube)', url: 'https://www.youtube.com/watch?v=2TjcPpasesA' },
       { label: 'INCworks Studio', url: 'https://incworks.studio/projects/' },
@@ -179,11 +255,16 @@ To turn flat generative explorations into controllable camera-ready spaces, I br
 
 Premiering at NYFW in February 2023 and published via SHOWstudio alongside editorial coverage in V Magazine and Office Magazine, the project stands as an early production proof point for hybrid generative-AI-plus-3D pipeline design.`,
     mediaDir: 'elena-velez-yr-003-how-s-my-driving',
-    // Source still is pillarboxed; 1.7 crops past the black bars. Full-size
-    // image rather than the thumb so it stays sharp at that crop.
-    cardImage: 'media/elena-velez-yr-003-how-s-my-driving/images/01-Capture.webp',
-    cardZoom: 1.7,
+    exclude: ['01-Capture.webp'],
+    cardImage: 'media/elena-velez-yr-003-how-s-my-driving/images/bg-01-elena-hero-clean.webp',
     cardSub: 'AI imagery, depth maps & Blender for NYFW',
+    heroCaption: 'Eight-screen NYFW runway film combining Stable Diffusion/DALL-E depth projections with 3D Blender geometry.',
+    captions: {
+      '02-Elena_Cutdown_1': 'Vertical 9:16 social cutdown — depth-projected AI textures in 3D camera space.',
+      '03-Elena_Cutdown_6': 'Atmospheric lighting & generative texture transition.',
+      '04-Elena_Cutdown_8_9x16': 'Vertical runway visual study.',
+      '05-Elena_Cutdown_8': 'Widescreen multi-panel backdrop sequence.',
+    },
     links: [
       { label: 'SHOWstudio Film', url: 'https://showstudio.com/projects/fashion-film-elena-velez-a-w-23-womenswear' },
       { label: 'Ophelia & Company', url: 'https://www.ophelia.company/work/elena-velez-hows-my-driving' },
@@ -200,7 +281,23 @@ Premiering at NYFW in February 2023 and published via SHOWstudio alongside edito
     studio: 'INCworks',
     tags: ['Film', 'VFX', 'AI', 'Unreal Engine 5'],
     metaDescription: 'AI-assisted character animation (ControlNet, EbSynth) and Unreal Engine 5 VFX by Mitchell Craft for Cécile B. Evans\'s 2023 film "Reality or Not".',
-    exclude: ['01-REALITY-OR-NOT-STILL-13-2.webp', '03-Screenshot-2023-12-07'],
+    exclude: [
+      '01-REALITY-OR-NOT-STILL-13-2.webp',
+      '03-Screenshot-2023-12-07',
+      '02-SC1SH7_8_9.mp4',
+      '04-MLSC2-SH1-Prores.mp4',
+      '07-AVF4-final.mp4',
+      '08-AVF_extrashot.mp4',
+      '10-CoR-Scene-1-4K-Final.mp4',
+    ],
+    heroCaption: 'Subsystem 1 (ML) — live-action performance mapped to hand-drawn character aesthetic via ControlNet and EbSynth.',
+    captions: {
+      '03-MLSC2-SH6': 'ML character temporal-consistency pass — ControlNet + EbSynth hybrid pipeline.',
+      '05-AVF1_4k': 'Subsystem 2 (Anti-Verity Factory) — flooded CERN ELENA collider staged in Unreal Engine 5.',
+      '06-AVF_flood': 'Unreal Engine 5 real-time flood and CG butterfly swarm environment sequence.',
+      '09-CoR-Scene-2': 'Subsystem 3 (Collective of Renders) — fictional virtual K-Pop group built with Unreal MetaHuman.',
+      '02-AVF_noflood': 'Anti-Verity Factory UE5 environment lighting & lookdev frame prior to flood pass.',
+    },
     description: `For artist Cécile B. Evans's 35-minute film and multimedia installation "Reality or Not" (2023), I served as VFX Artist with INCworks Studio, delivering both AI-assisted character pipelines and large-scale real-time Unreal Engine 5 environments. Blending speculative CGI with live action, the work follows Parisian suburban high school students who abandon a reality-TV script for "reality shifting" across competing virtual worlds.
 
 Across three distinct visual subsystems, I adapted the pipeline to each narrative layer: running live-action performances through Stable Diffusion's ControlNet and EbSynth to map a hand-drawn aesthetic onto the character ML while managing temporal consistency; staging the "Anti-Verity Factory"—a flooded, post-apocalyptic reimagining of CERN's ELENA particle collider—in Unreal Engine 5 with CG butterfly swarms; and building MetaHuman assets for the "Collective of Renders," a fictional virtual K-Pop group.
@@ -231,6 +328,15 @@ The resulting animations played on the Crypto.com Arena jumbotron during LA King
     mediaDir: 'la-kings-jumbotron',
     cardImage: 'media/la-kings-jumbotron/images/thumbs/02-3.webp',
     cardSub: 'Jumbotron animations & 3D billboard — Crypto.com Arena',
+    heroCaption: 'Unreal Engine arena jumbotron reel combining YOOM on-ice volumetric captures with fluid and ice simulations.',
+    captions: {
+      '01-Sequence-01': 'Reflective ice shader & skyline environment framing volumetric goalie capture.',
+      '02-3': 'LA Kings captain #11 Anze Kopitar volumetric capture integrated into moody UE5 arena lighting.',
+      '03-1': 'Custom physics splash simulation triggered by hockey stick impact.',
+      '04-C031': 'Reverse-angle real-time UE5 arena shot.',
+      '05-6': 'Liquid-chrome fluid simulation across goal crease.',
+      '06-dustin-brown-billboard': 'DTLA’s first 3D anamorphic LED billboard (Figueroa & Pico) honoring Dustin Brown #23 jersey retirement, Feb 11, 2023.',
+    },
     links: [
       { label: 'Jumbotron Reel (YouTube)', url: 'https://www.youtube.com/watch?v=JGETVhesGkw' },
       { label: 'Dustin Brown 3D Billboard', url: 'https://www.youtube.com/watch?v=IFcZWVEDKXw' },
@@ -249,7 +355,20 @@ The resulting animations played on the Crypto.com Arena jumbotron during LA King
 
 I designed end-to-end art-to-development pipelines spanning asset ingestion, shader authoring, LOD creation, and real-time performance optimization in Unity. To accelerate throughput and keep visual quality consistent, I built 5+ custom production tools in C# and Python for Blender and Unity alongside procedural Houdini workflows supporting customizable modular interiors, terrain, and foliage.`,
     mediaDir: 'hometopia',
+    exclude: [
+      '02-screenshot.webp', '04-screenshot.webp', '06-screenshot.webp',
+      '08-screenshot.webp', '09-screenshot.webp', '12-screenshot.webp',
+      '13-screenshot.webp', '16-screenshot.webp', '18-screenshot.webp',
+    ],
     cardSub: 'Unity & Blender artist tools, shaders & pipelines',
+    heroCaption: 'Hometopia gameplay trailer — all-ages sandbox home-building game built in Unity with custom Blender/C#/Python art pipelines.',
+    captions: {
+      'Timeline-1': 'Real-time modular building & environment shader showcase.',
+      'Timeline-2': 'Interior customization and lighting lookdev.',
+      '20-dev-capture': 'In-engine Unity dev build — Unlimited Build Mode HUD, terrain shaders, and foliage optimization.',
+      '21-dev-capture': 'In-engine cliff & vegetation LOD lookdev pass.',
+      '01-screenshot': 'Player-built stylized neighborhood — modular architecture & lighting budget.',
+    },
     links: [
       { label: 'View on Steam', url: 'https://store.steampowered.com/app/1138640/Hometopia/' },
     ],
@@ -269,7 +388,35 @@ Working with INCworks Studio, I designed procedural level and environment assemb
 
 The pipeline enabled a small indie team to ship four cohesive visual worlds, distinct procedural skyboxes, and varied vertical layouts across the full Steam 1.0 release without manually authoring every climb.`,
     mediaDir: 'void-climber',
+    exclude: [
+      '04-Character_detail_2.webp', '05-Main-Menu.webp',
+      '16-Screenshot_', '17-Screenshot_', '19-Epoch_antiquity',
+      '20-Screenshot_', '21-Screenshot_', '22-Screenshot_', '23-Screenshot_',
+      '24-Screenshot_', '25-Screenshot_', '26-Screenshot_', '27-Screenshot_',
+      '28-Screenshot_', '30-Screenshot_', '32-VC_1.0', '33-VC_1.0',
+      '35-VC_1.0', '36-VC_1.0', '37-VC_1.0', '38-VC_1.0', '39-VC_1.0', '40-VC_1.0',
+    ],
     cardSub: 'Procedural level generation — FuturePerfect Studio',
+    heroCaption: 'Void Climber (Steam 1.0, Feb 2025) — procedural vertical parkour architecture generated from modular epoch kits.',
+    captions: {
+      '02-Character_full': 'Player character turnaround & readable high-speed silhouette.',
+      '03-Character_detail_1': 'Character material and prop detail pass.',
+      '06-Clusters_1': 'Procedural modular cluster kit — Epoch 1: Prehistory.',
+      '07-Clusters_2': 'Procedural modular cluster kit — Epoch 2: Antiquity.',
+      '08-Clusters_3': 'Procedural modular cluster kit — Epoch 3: Industrial.',
+      '09-Clusters_4': 'Procedural modular cluster kit — Epoch 4: Contemporary.',
+      '10-Resources_minerals': 'Procedural collectible asset kit — Minerals.',
+      '11-Resources_biomatter': 'Procedural collectible asset kit — Biomatter.',
+      '12-Resources_spawnableplatforms': 'Player-spawnable traversal platform variants.',
+      '13-Skybox_Procedural_1': 'Procedural skybox variation 1 — dynamically reshuffled per run.',
+      '14-Skybox_Procedural_2': 'Procedural skybox variation 2 — atmospheric horizon palette.',
+      '15-Skybox_Void': 'Collapsing void abyss skybox backdrop.',
+      '18-Epoch_prehistory': 'In-game Prehistory epoch vertical climb.',
+      '29-Epoch_industrial': 'In-game Industrial epoch traversal layout.',
+      '31-VC_1.0_screenshots-4': 'Shipped Steam 1.0 gameplay capture.',
+      '34-VC_1.0_screenshots-6': 'Shipped Steam 1.0 lighting & platforming readability.',
+      '41-HighresScreenshot00072': 'High-res environment composition pass.',
+    },
     links: [
       { label: 'View on Steam', url: 'https://store.steampowered.com/app/2568730/Void_Climber/' },
       { label: 'FuturePerfect Studio', url: 'https://futureperfect.studio' },
@@ -289,6 +436,10 @@ As a 3D and Character Artist, I modeled, sculpted, rigged, and animated stylized
     mediaDir: '1000-deaths',
     cardImage: 'images/1000deaths.jpg',
     cardSub: 'Stylized 3D characters & shaders — Pariah Interactive',
+    heroCaption: 'Real-time HLSL organic surface shader & deformation study built for Pariah Interactive’s 1000 Deaths.',
+    captions: {
+      'Capture-1': 'Stylized 3D character art and bedroom diorama — expressive silhouettes and all-ages charm for 1000 Deaths (Steam Aug 2025).',
+    },
     links: [
       { label: 'View on Steam', url: 'https://store.steampowered.com/app/2060430/1000_Deaths/' },
     ],
@@ -307,6 +458,11 @@ As Lead Unreal Artist, I architected and operated the Blender-to-Unreal Engine 5
     mediaDir: 'ultraman-connection',
     cardImage: 'images/ultraman.jpg',
     cardSub: 'Blender-to-UE5 virtual production — Elevate Pictures',
+    heroCaption: 'Real-time Unreal Engine 5 sci-fi hangar bay — built for live-rendered Ultraman Connection broadcasts.',
+    captions: {
+      'image33': 'UE5 hangar bay with modular red fighter fleet and real-time volumetric lighting.',
+      'image38': 'Real-time command center set featuring animated holographic planetary HUD displays.',
+    },
   },
   {
     slug: 'procedural',
@@ -321,14 +477,22 @@ Using Blender Geometry Nodes, Python, Houdini procedural rigs, and Unreal Engine
 
 Rather than one-off simulations, each system is structured for rapid iteration and reuse across commercial campaigns and real-time pipelines, forming the foundation for my open-source procedural Python tooling in Blender (including TopoForm, built with deterministic Python geometry code—intentionally zero generative-3D dependency).`,
     mediaDir: 'procedural-works',
+    exclude: ['02-inc-procedural-Mosnterskin'],
     cardSub: 'Blender geometry nodes, Python & Houdini systems',
+    heroCaption: 'Procedural fog forest — Blender Geometry Nodes & atmospheric scattering driven by controllable artist parameters.',
+    captions: {
+      '03-incworks-procedural-woods': 'Procedural woodland layout and camera-ready instancing study.',
+      '04-incworks-procedural-Kinetic_System': 'Rule-driven kinetic animation system built with reusable parametric controls.',
+      '01-inc-procedural-RainGrass4': 'Procedural rain-swept foliage & surface shader study.',
+      '02-inc-procedural-RainGrass2': 'Alternate lighting & wind-density parameter state.',
+    },
     links: [
       { label: 'INCworks Studio', url: 'https://incworks.studio/projects/' },
     ],
   },
 ];
 
-const projectOrder = ['effectmaker', 'moncler', 'miumiu', 'realityornot', 'hometopia', 'voidclimber', '1000deaths', 'ultraman', 'elena', 'procedural', 'lakings', 'megan', 'bmth'];
+const projectOrder = ['effectmaker', 'ai-art-control', 'hometopia', '1000deaths', 'voidclimber', 'moncler', 'realityornot', 'miumiu', 'ultraman', 'elena', 'procedural', 'lakings', 'megan', 'bmth'];
 projects.sort((a, b) => projectOrder.indexOf(a.slug) - projectOrder.indexOf(b.slug));
 
 const caseNotes = {
@@ -536,7 +700,11 @@ function resolveMedia(project) {
   const galleryVideos = m.videos.slice(1).filter(f => !excluded(f));
   let galleryImages = plain.filter(f => !excluded(f));
   if (hero && hero.type === 'image' && !hero.file.startsWith('bg-')) {
-    galleryImages = plain.filter(f => f !== hero.file);
+    galleryImages = galleryImages.filter(f => f !== hero.file);
+  }
+  // Surface dev-capture shots first on Hometopia so technical proof leads the gallery
+  if (project.slug === 'hometopia') {
+    galleryImages.sort((a, b) => (b.includes('dev-capture') ? 1 : 0) - (a.includes('dev-capture') ? 1 : 0));
   }
 
   const gallery = [
@@ -596,14 +764,25 @@ function renderLinks(links) {
 `;
 }
 
+function lookupCaption(project, filename) {
+  if (!project.captions || !filename) return '';
+  for (const [prefix, text] of Object.entries(project.captions)) {
+    if (filename.startsWith(prefix)) return text;
+  }
+  return '';
+}
+
 function renderHero(project, hero) {
   if (!hero) return '';
+  const cap = project.heroCaption
+    ? `\n      <figcaption class="media-caption">${escapeHtml(project.heroCaption)}</figcaption>`
+    : '';
   if (hero.type === 'video') {
     const poster = hero.poster ? ` poster="${imgPath(project, hero.poster)}"` : '';
-    return `<video src="${vidPath(project, hero.file)}" data-loop-preview muted loop playsinline controls preload="metadata"${poster}></video>`;
+    return `<video src="${vidPath(project, hero.file)}" data-loop-preview muted loop playsinline controls preload="metadata"${poster}></video>${cap}`;
   }
   const src = imgPath(project, hero.file);
-  return `<img src="${src}" alt="${project.title}"${imgDimAttrs(src)} loading="lazy">`;
+  return `<img src="${src}" alt="${escapeHtml(project.heroCaption || project.title)}"${imgDimAttrs(src)} loading="lazy">${cap}`;
 }
 
 function renderEmbeds(project) {
@@ -612,29 +791,40 @@ function renderEmbeds(project) {
     const start = i === 0 ? project.youtubeStart || 0 : 0;
     const params = `?playsinline=1&amp;rel=0${start ? `&amp;start=${start}` : ''}`;
     return `
-        <div class="gallery-item wide">
-          <iframe src="https://www.youtube.com/embed/${id}${params}" title="${project.title}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
-        </div>`;
+        <figure class="gallery-item wide">
+          <div class="media-frame">
+            <iframe src="https://www.youtube.com/embed/${id}${params}" title="${project.title}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+          </div>
+        </figure>`;
   }).join('');
 }
 
 function renderStills(project, gallery) {
   return gallery.map((item, i) => {
     const portrait = item.type === 'video' && project.portraitVideos && project.portraitVideos(item.file);
+    const wideOverride = item.type === 'image' && (item.file.includes('contact-sheet') || item.file.includes('4panel-showcase'));
     const cls = portrait
       ? 'gallery-item video-item portrait'
-      : (i === 0 && item.type === 'video' ? 'gallery-item video-item wide' : (item.type === 'video' ? 'gallery-item video-item' : 'gallery-item'));
+      : (wideOverride
+        ? 'gallery-item wide'
+        : (i === 0 && item.type === 'video' ? 'gallery-item video-item wide' : (item.type === 'video' ? 'gallery-item video-item' : 'gallery-item')));
+    const capText = lookupCaption(project, item.file);
+    const capHtml = capText ? `\n          <figcaption class="media-caption">${escapeHtml(capText)}</figcaption>` : '';
     if (item.type === 'video') {
       return `
-        <div class="${cls}">
-          <video data-src="${vidPath(project, item.file)}" data-loop-preview muted loop playsinline controls preload="none"></video>
-        </div>`;
+        <figure class="${cls}">
+          <div class="media-frame">
+            <video data-src="${vidPath(project, item.file)}" data-loop-preview muted loop playsinline controls preload="none"></video>
+          </div>${capHtml}
+        </figure>`;
     }
     const src = imgPath(project, item.file);
     return `
-        <div class="${cls}">
-          <img src="${src}" alt="${project.title} still"${imgDimAttrs(src)} loading="lazy">
-        </div>`;
+        <figure class="${cls}">
+          <div class="media-frame">
+            <img src="${src}" alt="${escapeHtml(capText || project.title + ' still')}"${imgDimAttrs(src)} loading="lazy">
+          </div>${capHtml}
+        </figure>`;
   }).join('');
 }
 
@@ -653,9 +843,9 @@ function buildPage(project, index, media) {
 
   const heroLast = project.videoFirst && !renderStills(project, media.gallery);
   const heroBlock = `<!-- Hero -->
-    <div class="proj-hero${heroLast ? ' proj-hero-last' : ''}">
+    <figure class="proj-hero${heroLast ? ' proj-hero-last' : ''}" style="margin:0 0 36px;">
       ${renderHero(project, media.hero)}
-    </div>`;
+    </figure>`;
 
   const textBlock = `<!-- Description -->
     ${renderDescription(project.description)}${renderLinks(project.links)}`;
@@ -794,6 +984,10 @@ function buildPage(project, index, media) {
   <footer class="site-footer">
     <a href="mailto:mitchell.a.craft@gmail.com">mitchell.a.craft@gmail.com</a>
     <span class="footer-sep">·</span>
+    <a href="https://www.linkedin.com/in/mitchell-c-1a5757141/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    <span class="footer-sep">·</span>
+    <a href="https://github.com/g4ztop" target="_blank" rel="noopener noreferrer">GitHub</a>
+    <span class="footer-sep">·</span>
     <a href="https://instagram.com/murchellcruft" target="_blank" rel="noopener noreferrer">@murchellcruft</a>
   </footer>
 
@@ -902,6 +1096,10 @@ function buildMiscPage() {
   <!-- Footer -->
   <footer class="site-footer">
     <a href="mailto:mitchell.a.craft@gmail.com">mitchell.a.craft@gmail.com</a>
+    <span class="footer-sep">·</span>
+    <a href="https://www.linkedin.com/in/mitchell-c-1a5757141/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    <span class="footer-sep">·</span>
+    <a href="https://github.com/g4ztop" target="_blank" rel="noopener noreferrer">GitHub</a>
     <span class="footer-sep">·</span>
     <a href="https://instagram.com/murchellcruft" target="_blank" rel="noopener noreferrer">@murchellcruft</a>
   </footer>
@@ -1040,28 +1238,30 @@ function buildWorkPage() {
       <div class="header-name">
         <p class="site-kicker">MITCHELL CRAFT / CREATIVE TECHNOLOGIST / NYC</p>
         <h1>I build AI + 3D<br>production pipelines.</h1>
-        <p class="home-intro">I’m a creative technologist at Google on YouTube’s Effects team. I combine Blender, real-time graphics, generative models and agentic coding to build visual tools and repeatable production workflows.</p>
+        <p class="home-intro">Creative Technologist on Google’s YouTube Effect Maker (Google AI Award 2026, YouTube North Star Award). Nearly 10 years bridging stylized 3D/VR games, commercial VFX, and creator-first generative AI workflows with strict visual quality bars.</p>
       </div>
       <div class="header-contact">
         <a href="mailto:mitchell.a.craft@gmail.com">mitchell.a.craft@gmail.com</a>
+        <a href="https://www.linkedin.com/in/mitchell-c-1a5757141/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://github.com/g4ztop" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="https://instagram.com/murchellcruft" target="_blank" rel="noopener noreferrer">@murchellcruft</a>
       </div>
     </header>
 
     <!-- Portfolio Grid -->
     <section class="portfolio" aria-labelledby="selected-work-title" data-review-id="selected-work">
-      <div class="section-heading"><h2 id="selected-work-title">Selected work</h2><span>Production systems, platforms &amp; visual craft</span></div>
+      <div class="section-heading"><h2 id="selected-work-title">Selected work</h2><span>GenAI platforms, stylized games &amp; visual craft</span></div>
       <div class="grid">
 ${cards}
       </div>
     </section>
 
     <section class="practice" data-review-id="current-practice" aria-labelledby="practice-title">
-      <div class="section-heading"><h2 id="practice-title">Current practice</h2><span>AI, automation &amp; creative tools</span></div>
+      <div class="section-heading"><h2 id="practice-title">Current practice</h2><span>Artist-first GenAI, verification &amp; real-time 3D</span></div>
       <div class="practice-grid">
-        <div class="practice-item" data-review-id="practice-agents"><h3>Agent workflows</h3><p>Blender MCP automation, Claude Code workflows with validation and failure handling, daily AI reports, and AR effects tracking.</p></div>
-        <div class="practice-item" data-review-id="practice-models"><h3>Generative systems</h3><p>FLUX LoRA training on an RTX 3090, API-driven Seedance video, and co-founding Provenance: a multi-step model pipeline with a verification layer.</p></div>
-        <div class="practice-item" data-review-id="practice-tools"><h3>Interactive tools</h3><p>A mobile-first 3D painting app in Three.js, alongside procedural Blender work and creative coding in p5.js and GLSL.</p></div>
+        <div class="practice-item" data-review-id="practice-agents"><h3>Artist-First AI Workflows</h3><p>YouTube Effect Maker &amp; Make with AI art-direction guardrails, custom FLUX / Z-Image-Turbo LoRA style guides in ComfyUI, and generative video lookdev.</p></div>
+        <div class="practice-item" data-review-id="practice-models"><h3>Quality Bars &amp; Deterministic 3D</h3><p>Knowing when AI is the wrong tool: open-source TopoForm (deterministic Python/bmesh quad modeling—zero gen-3D) and co-founding Provenance with deterministic QA gates.</p></div>
+        <div class="practice-item" data-review-id="practice-tools"><h3>Real-Time Engines &amp; Tools</h3><p>Blender MCP automation, Unity C# &amp; Python artist tools, Unreal Engine 5 virtual production, and interactive WebGL2/Three.js/GLSL/HLSL shaders.</p></div>
       </div>
     </section>
 
@@ -1075,6 +1275,10 @@ ${cards}
   <!-- Footer -->
   <footer class="site-footer">
     <a href="mailto:mitchell.a.craft@gmail.com">mitchell.a.craft@gmail.com</a>
+    <span class="footer-sep">·</span>
+    <a href="https://www.linkedin.com/in/mitchell-c-1a5757141/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    <span class="footer-sep">·</span>
+    <a href="https://github.com/g4ztop" target="_blank" rel="noopener noreferrer">GitHub</a>
     <span class="footer-sep">·</span>
     <a href="https://instagram.com/murchellcruft" target="_blank" rel="noopener noreferrer">@murchellcruft</a>
   </footer>

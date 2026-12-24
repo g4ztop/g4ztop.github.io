@@ -310,20 +310,29 @@
 .proj-gallery .gallery-item {
   background: #0d0d0d;
   overflow: hidden;
+  display: flex;
+  flex-direction: column;
 }
 
 /* Embeds and video need a fixed frame; images keep their own proportions */
-.proj-gallery .gallery-item.wide,
-.proj-gallery .gallery-item.video-item {
-  aspect-ratio: 16 / 9;
-}
-
 .proj-gallery .gallery-item.wide {
   grid-column: span 2;
 }
 
+.proj-gallery .gallery-item .media-frame {
+  position: relative;
+  width: 100%;
+  background: #0d0d0d;
+  overflow: hidden;
+}
+
+.proj-gallery .gallery-item.wide .media-frame,
+.proj-gallery .gallery-item.video-item .media-frame {
+  aspect-ratio: 16 / 9;
+}
+
 /* Vertical Shorts/face-filter samples, e.g. Effect Maker creator clips */
-.proj-gallery .gallery-item.portrait {
+.proj-gallery .gallery-item.portrait .media-frame {
   aspect-ratio: 9 / 16;
 }
 
@@ -337,6 +346,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  display: block;
 }
 
 .proj-gallery .gallery-item iframe {
@@ -344,6 +354,24 @@
   height: 100%;
   border: 0;
   display: block;
+}
+
+.media-caption {
+  padding: 9px 11px 10px;
+  font-size: 11.5px;
+  line-height: 1.42;
+  color: #8f8f8f;
+  background: #0b0b0b;
+  border-top: 1px solid #181818;
+  letter-spacing: 0.01em;
+}
+
+.proj-hero .media-caption {
+  background: transparent;
+  border-top: 0;
+  padding: 8px 0 0;
+  font-size: 12px;
+  color: #888;
 }
 
 /* Gallery lightbox */
