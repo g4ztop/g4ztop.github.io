@@ -16,16 +16,42 @@ const projects = [
   {
     slug: 'effectmaker',
     title: 'YOUTUBE: EFFECT MAKER',
-    year: '2024–Present',
+    year: '2025–Present',
     role: 'Creative Technologist',
-    client: 'YouTube',
-    tags: ['YouTube', 'Product Design', 'GenAI', 'VFX', 'AR Effects'],
-    description: `Creative Technologist on Effect Maker, YouTube's third-party design platform for Shorts effects and face filters. Designs and builds effects and homepage templates, and consults with engineering on best practices informed by real-world VFX production experience.
+    client: 'Google (YouTube)',
+    tags: ['YouTube', 'Product Design', 'GenAI', 'AR Effects', 'Mini-Games'],
+    metaDescription: 'Creative Technologist on YouTube Effect Maker (effects.youtube.com), building AR effects, mini-games, templates, and Make with AI art-direction guardrails.',
+    youtube: ['tgtT9IaCOmU'],
+    description: `YouTube Effect Maker (effects.youtube.com) is YouTube's free, browser-based creation studio that lets creators design, preview, and publish custom AR effects, face filters, and playable mini-games for YouTube Shorts. Sitting directly between UX design, product, and engineering as a Creative Technologist, I turn creative concepts into working interactive prototypes that help shape how millions of everyday creators make visual experiences.
 
-Also writes the system instructions and preamble behind the platform's generative AI features, including image and video generation.`,
+I author and stress-test interactive AR effects, node-based mini-games, and starter templates across face tracking, 3D wearables, body and background segmentation, color grading, and tap/gesture triggers—pushing the authoring tools and real-time performance budgets before features reach creators.
+
+Alongside hands-on effect authoring, I help shape and evaluate the creative output, prompts, and art-direction guardrails for Make with AI, Effect Maker's conversational prompt-to-effect workflow, so creators can generate polished, expressive effects from simple descriptions. Recognized with the YouTube North Star Award and Google AI Award (2026).`,
     mediaDir: 'effect-maker',
     cardImage: 'media/effect-maker/images/maxresdefault.webp',
-    cardSub: 'Effects, reusable templates & generative AI',
+    cardSub: 'AR effects, mini-games, templates & Make with AI',
+    links: [
+      { label: 'Launch Effect Maker', url: 'https://effects.youtube.com' },
+      { label: 'Official Showcase Video', url: 'https://www.youtube.com/watch?v=tgtT9IaCOmU' },
+      { label: 'Get Started Docs', url: 'https://support.google.com/youtube/answer/16524316' },
+      { label: 'Make with AI Guide', url: 'https://support.google.com/youtube/answer/16524177' },
+    ],
+    extraHtml: `
+    <section class="case-overview" aria-label="Effect Maker capabilities and live samples">
+      <p class="case-deck">Inside the creative-tech role &amp; public Shorts sandbox</p>
+      <dl class="case-facts">
+        <div><dt>Design → Eng Bridge</dt><dd>Translates UX and product concepts into working interactive browser prototypes across AR, shaders, and UI.</dd></div>
+        <div><dt>Mini-Games &amp; Templates</dt><dd>Builds and stress-tests node-based logic, gesture triggers, randomizers, and starter templates under real-time budgets.</dd></div>
+        <div><dt>Make with AI Quality</dt><dd>Shapes prompts, evaluations, and art-direction guardrails for conversational prompt-to-effect creation.</dd></div>
+      </dl>
+      <div class="proj-links" style="margin-top:18px;flex-wrap:wrap;gap:8px;">
+        <a href="https://www.youtube.com/effect/678b0596-0000-271f-bc5b-582429c9e25c" target="_blank" rel="noopener noreferrer">Try Sample 01 ↗</a>
+        <a href="https://www.youtube.com/effect/68128982-0000-2106-99ce-14223bc76426" target="_blank" rel="noopener noreferrer">Try Sample 02 ↗</a>
+        <a href="https://www.youtube.com/effect/67d4673b-0000-233c-b229-089e0828f448" target="_blank" rel="noopener noreferrer">Try Sample 03 ↗</a>
+        <a href="https://www.youtube.com/effect/667cf54c-0000-2a96-8350-883d24f1f71c" target="_blank" rel="noopener noreferrer">Try Sample 04 ↗</a>
+        <a href="https://www.youtube.com/effect/66f3086d-0000-2fb6-af18-f4f5e80d9a08" target="_blank" rel="noopener noreferrer">Try Sample 05 ↗</a>
+      </div>
+    </section>`,
     // Creator sample clips are vertical Shorts footage; the promo previews
     // (channel_page_preview, desktop_preview, shorts_preview) stay 16:9.
     portraitVideos: f => f.endsWith('_labeled_v2.webm'),
@@ -33,33 +59,59 @@ Also writes the system instructions and preamble behind the platform's generativ
   {
     slug: 'miumiu',
     title: 'MIU MIU FALL/WINTER 2024',
+    subtitle: 'RECEPTION!',
     year: '2024',
     role: 'VFX Artist',
     client: 'Miu Miu',
-    director: 'Cecile B Evans',
+    director: 'Cécile B. Evans',
     tags: ['Fashion', 'VFX', '3D Animation'],
     studio: 'INCworks',
-    description: `VFX for Miu Miu's Fall/Winter 2024 collection, directed by Cecile B Evans. Created a variety of 3D assets and animations for the short film "Reception!", which played before and during Miu Miu's show at Paris Fashion Week 2024. The film centers on a speculative future in which one of the last living translators on earth receives a series of messages in a mysterious storage center, and features challenging 3D animations and simulations — including a procedural static system designed to mimic the murmuration of flocks of birds.`,
+    metaDescription: '3D VFX and procedural particle animations by Mitchell Craft (INCworks) for Cécile B. Evans\'s film "RECEPTION!" at Miu Miu Fall/Winter 2024 in Paris.',
+    youtube: ['V8d6T4rRZ1U'],
+    description: `As a VFX Artist with INCworks Studio, I created 3D assets, animations, and procedural simulations for "RECEPTION!", the short film and multi-screen installation directed by Cécile B. Evans for Miu Miu's Fall/Winter 2024 Paris Fashion Week presentation. Set in a repurposed parliament data center after a global digital storage crisis, the film follows one of the last living human translators (Guslagie Malanda) as her memories escape across the physical show space.
+
+To translate Evans's concept of rogue, migrating digital memories into screen-ready visual effects, I authored bespoke 3D sequences and particle simulations—including a procedural static system engineered to behave with the emergent flocking dynamics of a starling murmuration. The technical setup balanced fine-grained artistic control with high-resolution multi-screen delivery across irregular architectural surfaces.
+
+Premiering on March 5, 2024 inside Auguste Perret's concrete Palais d'Iéna, the installation ran before and throughout the Miu Miu Fall/Winter 2024 runway show and was released as an 11-minute Director's Cut on Miu Miu's official YouTube channel, drawing international coverage from Cultured and Numéro.`,
     mediaDir: 'miu-miu-fall-winter-2024',
-    cardSub: 'Directed by Cecile B Evans',
+    cardSub: 'RECEPTION! — Directed by Cécile B. Evans',
     cardImage: 'media/miu-miu-fall-winter-2024/images/bg-01-429753658_18425388745049890_4814345837404597800_n-topaz-enhance-2x.webp',
     cardZoom: 1.32,
+    links: [
+      { label: 'Miu Miu FW24 Show', url: 'https://www.miumiu.com/us/en/editorial/fall-winter-2024-show.html' },
+      { label: 'Director\'s Cut (YouTube)', url: 'https://www.youtube.com/watch?v=V8d6T4rRZ1U' },
+      { label: 'Cultured Magazine', url: 'https://www.culturedmag.com/article/2024/03/05/cecile-b-evans-miu-miu-fall-winter-2024-show-palais-diena' },
+      { label: 'Numéro', url: 'https://numero.com/art-design/cecile-b-evans-film-defile-miu-miu-palais-iena-miuccia-prada-t/' },
+    ],
   },
   {
     slug: 'moncler',
     title: 'MONCLER × SALEHE BEMBURY',
+    subtitle: 'Moncler ēquipements',
     year: '2023',
     role: 'Lead VFX Artist',
     client: 'Moncler',
+    director: 'Hala Matar',
     tags: ['Fashion Campaign', 'VFX', 'CG'],
     studio: 'INCworks',
+    metaDescription: 'Lead VFX by Mitchell Craft (INCworks) building CG forest environments in Blender, SpeedTree, and Nuke for Moncler × Salehe Bembury\'s 2023 campaign.',
     youtube: ['HgMMMktXVLw'],
     videoFirst: true,
     exclude: ['03-'], // cropped repeat of the hero shot
     cardImage: 'media/moncler-x-salehe-bembury/images/bg-01-Moncler_SaleheBembury_FW23_0660_VFX_Retouched.webp',
-    description: `Lush CG forests created for the Moncler × Salehe Bembury 2023 release campaign, shown on billboards in Los Angeles and New York City. Built with Blender, Nuke, and SpeedTree.`,
+    description: `As Lead VFX Artist at INCworks Studio, I directed the CG environment pipeline for the July 2023 Moncler Genius × Salehe Bembury ("Moncler ēquipements") campaign. Tasked with realizing lush, mist-wrapped wilderness worlds around the campaign's photography and motion plates, I translated art direction into photorealistic botanical sets tailored for large-format luxury print and out-of-home display.
+
+Using SpeedTree for procedural foliage growth, Blender for environment assembly, lighting, and look development, and Nuke for multi-pass compositing and atmospheric integration, the team built dense forest canopies matching the rain-soaked lighting and color palette of the shoot. The pipeline prioritized high-resolution plate fidelity and clean render-layer separation for billboard-scale retouching.
+
+Released globally on July 14, 2023 alongside Hala Matar's campaign film and Lauren Kim's photography, the imagery anchored major out-of-home billboard installations across Los Angeles and New York City and was featured in Hypebeast, Highsnobiety, Vogue Singapore, and Flaunt.`,
     mediaDir: 'moncler-x-salehe-bembury',
     cardSub: 'CG environments for a global fashion campaign',
+    links: [
+      { label: 'Moncler Genius Page', url: 'https://www.moncler.com/en-us/genius/moncler-genius/moncler-x-salehe-bembury' },
+      { label: 'Campaign Film', url: 'https://www.youtube.com/watch?v=HgMMMktXVLw' },
+      { label: 'Highsnobiety', url: 'https://www.highsnobiety.com/p/moncler-salehe-bembury-release-date-price-shop-links/' },
+      { label: 'Hypebeast', url: 'https://hypebeast.com/2023/7/salehe-bembury-moncler-genius-collection-release-info' },
+    ],
   },
   {
     slug: 'megan',
@@ -67,14 +119,23 @@ Also writes the system instructions and preamble behind the platform's generativ
     subtitle: 'Cobra',
     year: '2023',
     role: 'VFX Artist',
+    director: 'Douglas Bernardt',
     studio: 'INCworks',
     tags: ['Music Video', 'VFX', '3D'],
+    metaDescription: '3D VFX, custom environments, and 3D snake animation by Mitchell Craft (INCworks & ThermoNuclear) for Megan Thee Stallion\'s "Cobra" music video.',
     youtube: ['DOZNRoL0310'],
     youtubeStart: 43,
     videoFirst: true,
-    description: `Custom backdrops, a snake animation, and visual effects for the music video accompanying Megan Thee Stallion's single "Cobra" — produced at INCworks in partnership with ThermoNuclear's creative team, using Unreal Engine, Blender, and After Effects.`,
+    description: `As VFX Artist with INCworks Studio in partnership with Los Angeles post-production house ThermoNuclear, I contributed custom 3D environments, snake animation, and visual effects for Megan Thee Stallion's "Cobra" music video. Working across Unreal Engine, Blender, and After Effects, the team built photoreal CG set extensions, atmospheric backdrops, and animated serpent sequences tailored to live-action studio plates and lighting.
+
+Directed by Douglas Bernardt and released independently on November 3, 2023 under Hot Girl Productions, "Cobra" drew over 2.14 million YouTube views in its first 24 hours—the largest single-day YouTube debut for a solo female hip-hop artist in 2023. The release earned a 2024 Webby People's Voice Award for Best Editing and an Outstanding Music Video nomination at the 55th NAACP Image Awards.`,
     mediaDir: 'megan-thee-stallion-cobra',
-    cardSub: 'Cobra — Studio: INCworks',
+    cardSub: 'Cobra — Directed by Douglas Bernardt',
+    links: [
+      { label: 'Official Video (YouTube)', url: 'https://www.youtube.com/watch?v=DOZNRoL0310' },
+      { label: 'ThermoNuclear', url: 'https://www.thermonuclear.tv' },
+      { label: 'INCworks Studio', url: 'https://incworks.studio/projects/' },
+    ],
   },
   {
     slug: 'bmth',
@@ -85,10 +146,17 @@ Also writes the system instructions and preamble behind the platform's generativ
     director: 'Weston Allen',
     tags: ['Music Video', 'VFX', 'Character Animation'],
     studio: 'INCworks',
+    metaDescription: 'Custom 3D Lil Uzi Vert character creation, animation, and VFX by Mitchell Craft (INCworks) for Bring Me The Horizon\'s "AmEN!" video, dir. Weston Allen.',
     youtube: ['2TjcPpasesA'],
-    description: `Custom character creation and animation of Lil Uzi Vert, a perspective-defying communion wafer consumption sequence, and more for Bring Me The Horizon's "AmEN!" (featuring Lil Uzi Vert, Daryl Palumbo, and Glassjaw), directed by Weston Allen.`,
+    description: `As VFX Artist at INCworks Studio, I built and animated the custom 3D demonized Lil Uzi Vert character and executed surreal visual-effects sequences for Bring Me The Horizon's "AmEN!" music video (featuring Lil Uzi Vert, Daryl Palumbo, and Glassjaw). The asset pipeline spanned stylized character sculpting, glowing eye and tattered-robe look development, skeletal rigging, and first-person POV integration—culminating in a perspective-defying inside-the-mouth communion wafer sequence featuring Daryl Palumbo.
+
+Directed and edited by Weston Allen and tied to Bring Me The Horizon's "Church of Genxsis" lore for the POST HUMAN: NeX GEn era, the official video premiered on June 23, 2023 across rock press including Rock Sound, Kerrang!, and NME. The project highlights end-to-end 3D character design and high-impact compositing under music-video turnaround constraints.`,
     mediaDir: 'bring-me-the-horizon-amen',
     cardSub: 'AmEN! — Directed by Weston Allen',
+    links: [
+      { label: 'Official Video (YouTube)', url: 'https://www.youtube.com/watch?v=2TjcPpasesA' },
+      { label: 'INCworks Studio', url: 'https://incworks.studio/projects/' },
+    ],
   },
   {
     slug: 'elena',
@@ -97,27 +165,51 @@ Also writes the system instructions and preamble behind the platform's generativ
     year: '2023',
     role: 'VFX Artist',
     client: 'Elena Velez',
+    director: 'C Prinz',
+    studio: 'INCworks',
     tags: ['Fashion', 'AI', 'NYFW'],
-    description: `Campaign video for CFDA award winner Elena Velez's Autumn/Winter 2023 fashion show "YR003 — HOW'S MY DRIVING?" at New York Fashion Week. The video was installed across eight screens as the backdrop for the catwalk and the introduction to the designer's visual and conceptual world. Graphics were created using a combination of AI imagery, AI-generated depth maps, and 3D modeling in Blender. In partnership with Ophelia & Company.`,
+    metaDescription: 'AI imagery, depth maps, and Blender 3D VFX by Mitchell Craft (INCworks) for Elena Velez\'s 8-screen AW23 NYFW film "YR003 — HOW\'S MY DRIVING?"',
+    description: `For CFDA award-winning designer Elena Velez's Autumn/Winter 2023 New York Fashion Week presentation ("YR003 — HOW'S MY DRIVING?"), I worked as VFX Artist at INCworks Studio alongside director C Prinz and Ophelia & Company. The multi-screen film served as the visual overture and eight-screen catwalk backdrop introducing Velez's exploration of overlooked Midwestern and Rust-Belt subcultures.
+
+To turn flat generative explorations into controllable camera-ready spaces, I bridged early generative image pipelines (Stable Diffusion, DALL-E 2, and custom img2img workflows) with AI-extracted depth maps and custom 3D scene geometry in Blender. Blending depth-projected AI textures with hard-surface 3D modeling enabled cohesive camera moves and atmospheric VFX across both wide multi-screen runway arrays and vertical 9:16 social cutdowns.
+
+Premiering at NYFW in February 2023 and published via SHOWstudio alongside editorial coverage in V Magazine and Office Magazine, the project stands as an early production proof point for hybrid generative-AI-plus-3D pipeline design.`,
     mediaDir: 'elena-velez-yr-003-how-s-my-driving',
-    // Source still is pillarboxed; 1.45 crops past the black bars. Full-size
+    // Source still is pillarboxed; 1.7 crops past the black bars. Full-size
     // image rather than the thumb so it stays sharp at that crop.
     cardImage: 'media/elena-velez-yr-003-how-s-my-driving/images/01-Capture.webp',
     cardZoom: 1.7,
     cardSub: 'AI imagery, depth maps & Blender for NYFW',
+    links: [
+      { label: 'SHOWstudio Film', url: 'https://showstudio.com/projects/fashion-film-elena-velez-a-w-23-womenswear' },
+      { label: 'Ophelia & Company', url: 'https://www.ophelia.company/work/elena-velez-hows-my-driving' },
+      { label: 'NOVA Credits', url: 'https://itsnova.com/projects/elena-velez-yr003-hows-my-driving' },
+      { label: 'V Magazine', url: 'https://vmagazine.com/article/elena-velez-explores-romanticized-abstractions-of-middle-america-for-fw23/' },
+    ],
   },
   {
     slug: 'realityornot',
-    title: 'CECILE B. EVANS',
-    subtitle: 'Reality or Not',
+    title: 'CECILE B. EVANS: REALITY OR NOT',
     year: '2023',
     role: 'VFX Artist',
-    director: 'Cecile B. Evans',
+    director: 'Cécile B. Evans',
     studio: 'INCworks',
-    tags: ['Film', 'VFX', 'AI'],
-    description: `A series of special effects for artist Cecile B. Evans' 2023 film "Reality Or Not", which premiered at MAMbo — Museo d'Arte Moderna di Bologna and has since been featured at the Singapore Art Museum, SODA Manchester, and Lafayette Anticipations. Work included AI-assisted character animation for ML — live-action performances by Hayett McCarthy run through Stable Diffusion's ControlNet and EbSynth to map a hand-drawn character onto the footage — plus the Anti-Verity Factory, a flooded, post-apocalyptic take on CERN's ELENA particle collider staged in Unreal Engine 5 with swarms of CG butterflies, and the Collective of Renders, a fictional K-Pop group built with MetaHuman.`,
+    tags: ['Film', 'VFX', 'AI', 'Unreal Engine 5'],
+    metaDescription: 'AI-assisted character animation (ControlNet, EbSynth) and Unreal Engine 5 VFX by Mitchell Craft for Cécile B. Evans\'s 2023 film "Reality or Not".',
+    exclude: ['01-REALITY-OR-NOT-STILL-13-2.webp', '03-Screenshot-2023-12-07'],
+    description: `For artist Cécile B. Evans's 35-minute film and multimedia installation "Reality or Not" (2023), I served as VFX Artist with INCworks Studio, delivering both AI-assisted character pipelines and large-scale real-time Unreal Engine 5 environments. Blending speculative CGI with live action, the work follows Parisian suburban high school students who abandon a reality-TV script for "reality shifting" across competing virtual worlds.
+
+Across three distinct visual subsystems, I adapted the pipeline to each narrative layer: running live-action performances through Stable Diffusion's ControlNet and EbSynth to map a hand-drawn aesthetic onto the character ML while managing temporal consistency; staging the "Anti-Verity Factory"—a flooded, post-apocalyptic reimagining of CERN's ELENA particle collider—in Unreal Engine 5 with CG butterfly swarms; and building MetaHuman assets for the "Collective of Renders," a fictional virtual K-Pop group.
+
+Co-produced by Lafayette Anticipations, Le Fresnoy, MAMbo/Fondazione MAST, and the Singapore Art Museum (with technical support from SODA Manchester), "Reality or Not" premiered at MAMbo during Foto/Industria (Oct–Dec 2023), anchored a behind-the-scenes exhibition at SODA's MODAL Gallery (Jan–Mar 2024), entered SAM's permanent collection, and continues to tour internationally.`,
     mediaDir: 'cecile-b-evans-reality-or-not',
-    cardSub: 'AI-assisted character animation & real-time VFX',
+    cardSub: 'AI-assisted character animation & real-time UE5 VFX',
+    links: [
+      { label: 'MAMbo Bologna', url: 'https://www.mambo-bologna.org/en/events/fotoh-industria-cecile-b-evans-reality-or-not/' },
+      { label: 'Le Fresnoy', url: 'https://www.lefresnoy.net/en/production/reality-or-not/2023' },
+      { label: 'SODA Manchester', url: 'https://www.mmu.ac.uk/news-and-events/news/story/16805-behind-the-scenes-with-c-cile-b-evans-an-interactive-exhibition-of-film-reality-and-youth' },
+      { label: 'SAM Collection', url: 'https://www.roots.gov.sg/stories-leisure/stories/museums/reality-or-not' },
+    ],
   },
   {
     slug: 'lakings',
@@ -125,23 +217,35 @@ Also writes the system instructions and preamble behind the platform's generativ
     year: '2023',
     role: 'Lead VFX Artist',
     client: 'LA Kings / AEG',
+    studio: 'INCworks',
     tags: ['Sports', 'Virtual Production', 'Volumetric Capture'],
+    metaDescription: 'Lead VFX Artist Mitchell Craft built Unreal Engine environments, physics sims, and volumetric LA Kings player animations with Yoom for Crypto.com Arena.',
     youtube: ['JGETVhesGkw', 'IFcZWVEDKXw'],
-    description: `Props, environments, physics simulations, and set pieces for a series of cinematic Unreal Engine animations featuring volumetric captures of LA Kings players, built on Yoom's volumetric capture technology. The videos were presented on the Crypto.com Arena jumbotron during LA Kings games. In partnership with Yoom and the LA Kings.`,
+    description: `Serving as Lead VFX Artist through INCworks Studio in partnership with volumetric capture company YOOM and AEG/LA Kings, I engineered Unreal Engine environments, custom props, liquid-metal and ice-splash physics simulations, and atmospheric arena lighting for a series of cinematic LA Kings player animations. Integrating YOOM's on-ice volumetric captures—including captain Anze Kopitar (#11) and franchise legend Dustin Brown (#23)—into real-time 3D scenes bridged live volumetric performance capture with stylized arena-scale CG.
+
+The resulting animations played on the Crypto.com Arena jumbotron during LA Kings home games, alongside YOOM and the LA Kings' February 2023 campaign honoring Dustin Brown's No. 23 jersey retirement on February 11, 2023—highlighted by Downtown Los Angeles's first 3D anamorphic LED billboard across from Crypto.com Arena and an accompanying WebAR fan activation.`,
     mediaDir: 'la-kings-jumbotron',
     cardImage: 'media/la-kings-jumbotron/images/thumbs/02-3.webp',
-    cardSub: 'Jumbotron animations — Crypto.com Arena',
+    cardSub: 'Jumbotron animations & 3D billboard — Crypto.com Arena',
+    links: [
+      { label: 'Jumbotron Reel (YouTube)', url: 'https://www.youtube.com/watch?v=JGETVhesGkw' },
+      { label: 'Dustin Brown 3D Billboard', url: 'https://www.youtube.com/watch?v=IFcZWVEDKXw' },
+      { label: 'INCworks Studio', url: 'https://incworks.studio/projects/' },
+    ],
   },
   {
     slug: 'hometopia',
     title: 'HOMETOPIA',
     year: '2022–2024',
     role: 'Lead Technical Artist',
-    client: 'Hometopia Inc.',
+    client: 'Hometopia Inc. / Everyrealm',
     tags: ['Game Development', 'Technical Art', 'Tools'],
-    description: `Lead Technical Artist on Hometopia, a sandbox home-building game released on Steam on April 2, 2025. Responsibilities spanned technical art pipeline development, custom tooling, and procedural systems designed to support a growing team of artists. Work included shader authoring, LOD and performance optimization, and developing Blender and Houdini tools to accelerate asset production.`,
+    metaDescription: 'Lead Technical Artist on Hometopia (Steam Early Access 2023, Legacy 1.0 2025): Unity/Blender C# and Python artist tools, shaders, and LOD pipelines.',
+    description: `As Lead Technical Artist on Hometopia—a sandbox home-building game backed by Everyrealm that entered Steam Early Access on September 27, 2023 and reached its final 1.0 Legacy release on April 2, 2025—I served as the primary bridge between art and engineering across a growing remote art team.
+
+I designed end-to-end art-to-development pipelines spanning asset ingestion, shader authoring, LOD creation, and real-time performance optimization in Unity. To accelerate throughput and keep visual quality consistent, I built 5+ custom production tools in C# and Python for Blender and Unity alongside procedural Houdini workflows supporting customizable modular interiors, terrain, and foliage.`,
     mediaDir: 'hometopia',
-    cardSub: 'Artist tools, shaders & asset production pipelines',
+    cardSub: 'Unity & Blender artist tools, shaders & pipelines',
     links: [
       { label: 'View on Steam', url: 'https://store.steampowered.com/app/1138640/Hometopia/' },
     ],
@@ -151,36 +255,92 @@ Also writes the system instructions and preamble behind the platform's generativ
     title: 'VOID CLIMBER',
     year: '2025',
     role: 'Technical Artist',
-    client: 'FuturePerfect Studios',
+    client: 'FuturePerfect Studio',
     studio: 'INCworks',
     tags: ['Game Development', 'Technical Art', 'Procedural'],
-    description: `Technical art for FuturePerfect Studios' 2025 video game Void Climber — a roguelike platformer in which the player climbs to the top of a collapsing universe and must survive its hazardous, decaying environment. Designed the game's procedural level generators in Blender and Python, building systems that assemble levels from modular assets and reshuffle the skybox, background, and environment on every playthrough. The generators were built to support the game's four historical "epochs" — prehistory, antiquity, industrial, and contemporary — so that each run produces a distinct climb while holding to the art direction.`,
+    metaDescription: 'Procedural level generation in Blender and Python for FuturePerfect Studio\'s 2025 Steam roguelike platformer Void Climber across four visual epochs.',
+    description: `Void Climber, a 2025 roguelike parkour platformer by Brooklyn-based FuturePerfect Studio (released on Steam February 13, 2025), drops players into a collapsing universe where each run reshuffles the climb. To support replayable vertical runs across four distinct historical epochs—prehistory, antiquity, industrial, and contemporary—the game needed level architecture that stayed legible for high-speed parkour while shifting visually on every playthrough.
+
+Working with INCworks Studio, I designed procedural level and environment assembly systems in Blender and Python, structuring modular cluster kits, spawnable platform and resource assets, and procedural skybox variations under rule-based placement constraints. Each epoch kit swaps architectural vocabulary and atmospheric backdrops while preserving traversal spacing and art-direction consistency.
+
+The pipeline enabled a small indie team to ship four cohesive visual worlds, distinct procedural skyboxes, and varied vertical layouts across the full Steam 1.0 release without manually authoring every climb.`,
     mediaDir: 'void-climber',
-    cardSub: 'Procedural level generation — FuturePerfect Studios',
+    cardSub: 'Procedural level generation — FuturePerfect Studio',
+    links: [
+      { label: 'View on Steam', url: 'https://store.steampowered.com/app/2568730/Void_Climber/' },
+      { label: 'FuturePerfect Studio', url: 'https://futureperfect.studio' },
+    ],
+  },
+  {
+    slug: '1000deaths',
+    title: '1000 DEATHS',
+    year: '2021–2022',
+    role: '3D Artist / Character Artist',
+    client: 'Pariah Interactive',
+    tags: ['Game Development', 'Character Art', 'Shaders', 'Stylized 3D'],
+    metaDescription: 'Stylized 3D characters, rigging, HLSL shaders, and UE5 cinematics for Pariah Interactive\'s Steam platformer 1000 Deaths (MAGFest & IndieCade).',
+    description: `1000 Deaths is a gravity-bending 3D platformer and branching narrative game developed by Pariah Interactive (launched on Steam August 7, 2025; official selections at MAGFest Indie Arcade, Game Devs of Color Expo, IndieCade GameSlam, and BitSummit).
+
+As a 3D and Character Artist, I modeled, sculpted, rigged, and animated stylized characters alongside organic real-time shader experiments (HLSL) and Unreal Engine 5 cinematic sequences—prioritizing expressive silhouette, charm, and immediate gameplay readability across surreal, shifting environments.`,
+    mediaDir: '1000-deaths',
+    cardImage: 'images/1000deaths.jpg',
+    cardSub: 'Stylized 3D characters & shaders — Pariah Interactive',
+    links: [
+      { label: 'View on Steam', url: 'https://store.steampowered.com/app/2060430/1000_Deaths/' },
+    ],
+  },
+  {
+    slug: 'ultraman',
+    title: 'ULTRAMAN CONNECTION',
+    year: '2022',
+    role: 'Lead Unreal Artist',
+    client: 'Elevate Pictures / Iceberg Theory',
+    tags: ['Virtual Production', 'Unreal Engine 5', 'Blender Pipeline'],
+    metaDescription: 'Lead Unreal Artist Mitchell Craft architected the Blender-to-UE5 virtual production pipeline and environments for Tsuburaya\'s Ultraman Connection.',
+    description: `Ultraman Connection is the official global digital hub and live-streamed virtual event series for Tsuburaya Productions' Ultraman, produced by Iceberg Theory (a joint venture of Elevate Pictures, Starlight Runner, and New Rockstars).
+
+As Lead Unreal Artist, I architected and operated the Blender-to-Unreal Engine 5 animation and virtual production pipeline—building real-time sci-fi hangar bays, command-center sets, holographic displays, lighting rigs, and performance optimizations for live-rendered broadcast delivery aligned with franchise art direction.`,
+    mediaDir: 'ultraman-connection',
+    cardImage: 'images/ultraman.jpg',
+    cardSub: 'Blender-to-UE5 virtual production — Elevate Pictures',
   },
   {
     slug: 'procedural',
     title: 'PROCEDURAL TOOLS & SYSTEMS',
-    year: 'Various',
+    year: '2022–Present',
     role: 'Technical Artist',
     tags: ['Technical Tools', 'Blender', 'Procedural', 'Houdini'],
-    description: `Custom tools and dynamic systems for procedural animation and generative art workflows. Includes a published Blender plugin for geometry-node-driven animation systems, Houdini procedural rigs, and various experimental real-time generative systems built in Unreal Engine.`,
+    metaDescription: 'Custom procedural 3D tools and animation systems in Blender Geometry Nodes, Python, Houdini, and Unreal Engine for generative environments and asset pipelines.',
+    description: `Production 3D environments and experimental motion work often break down when artists have to rebuild repetitive geometry, foliage, or kinetic motion by hand under tight commercial deadlines. Across commercial studio work at INCworks and personal R&D, I built reusable procedural systems that turn complex environment and surface behaviors into controllable artist parameters.
+
+Using Blender Geometry Nodes, Python, Houdini procedural rigs, and Unreal Engine real-time setups, these tools automate atmospheric scattering (Fog Forest, Woods), terrain and foliage dynamics (RainGrass), deforming creature surfaces, and rule-driven kinetic motion—exposing clean controls for timing, density, and silhouette variation without sacrificing art direction.
+
+Rather than one-off simulations, each system is structured for rapid iteration and reuse across commercial campaigns and real-time pipelines, forming the foundation for my open-source procedural Python tooling in Blender (including TopoForm, built with deterministic Python geometry code—intentionally zero generative-3D dependency).`,
     mediaDir: 'procedural-works',
-    cardSub: 'Blender geometry nodes & procedural animation',
+    cardSub: 'Blender geometry nodes, Python & Houdini systems',
+    links: [
+      { label: 'INCworks Studio', url: 'https://incworks.studio/projects/' },
+    ],
   },
 ];
 
-const projectOrder = ['effectmaker', 'moncler', 'hometopia', 'realityornot', 'elena', 'procedural', 'voidclimber', 'miumiu', 'lakings', 'megan', 'bmth'];
+const projectOrder = ['effectmaker', 'moncler', 'miumiu', 'realityornot', 'hometopia', 'voidclimber', '1000deaths', 'ultraman', 'elena', 'procedural', 'lakings', 'megan', 'bmth'];
 projects.sort((a, b) => projectOrder.indexOf(a.slug) - projectOrder.indexOf(b.slug));
 
 const caseNotes = {
-  effectmaker: ['Effects and generative AI for YouTube Shorts.', 'A third-party effects platform', 'Effects, reusable templates and GenAI system instructions', 'Platform templates and interactive experiences'],
-  moncler: ['CG environments for the Moncler × Salehe Bembury campaign.', 'Campaign art direction', 'Blender, SpeedTree and Nuke', 'Campaign imagery and billboard placements in LA and NYC'],
-  hometopia: ['Production tools and procedural systems for a growing art team.', 'Game asset production requirements', 'Blender and Houdini tools, shader authoring and optimization', 'Artist-facing tools and game-ready assets'],
-  realityornot: ['An AI-assisted character workflow within a larger film VFX production.', 'Live-action performance and a hand-drawn character', 'ControlNet and EbSynth, alongside Unreal Engine 5 work', 'Character animation and film environments'],
-  elena: ['AI imagery and 3D environments for a multi-screen fashion show.', 'The visual world of YR003', 'AI-generated imagery and depth maps, with Blender modeling', 'Campaign video installed across eight NYFW screens'],
-  procedural: ['Reusable controls for procedural animation and generative art.', 'Geometry, motion parameters and creative constraints', 'Blender geometry nodes, Houdini rigs and real-time systems', 'Custom tools, a Blender plugin and animated studies'],
-  voidclimber: ['Procedural level generation in Blender and Python.', 'Modular assets and four historical epochs', 'Rule-based assembly and environment variation', 'Distinct level layouts within the game’s art direction']
+  effectmaker: ['AR effects, mini-games, templates, and Make with AI for YouTube Shorts.', 'Browser-based AR & Shorts creation studio', 'Interactive prototyping, node scripting, and AI art-direction guardrails', 'Templates, mini-games, and creator-facing workflows'],
+  moncler: ['CG forest environments for Moncler Genius × Salehe Bembury (2023).', 'High-format luxury print & OOH campaign', 'SpeedTree, Blender lookdev, and Nuke compositing', 'Campaign film, global print, and LA/NYC billboards'],
+  miumiu: ['3D VFX and procedural flocking for Miu Miu FW24 "RECEPTION!" in Paris.', 'Multi-screen runway film by Cécile B. Evans', 'Custom 3D assets and emergent murmuration static simulation', 'Palais d\'Iéna installation & official Director\'s Cut'],
+  hometopia: ['Unity & Blender artist tools, shaders, and LOD pipelines.', 'Growing remote sandbox-game art team', '5+ C#/Python tools, Houdini workflows, and optimization', 'Steam Early Access (2023) & 1.0 Legacy release (2025)'],
+  realityornot: ['AI-assisted character animation & UE5 VFX for Cécile B. Evans.', '35-min film across three surreal visual layers', 'ControlNet + EbSynth, UE5 Anti-Verity Factory, and MetaHuman', 'MAMbo, Le Fresnoy, SODA Manchester & SAM collection'],
+  elena: ['AI imagery, depth maps & Blender 3D for AW23 NYFW.', '8-screen catwalk overture for Elena Velez YR003', 'Stable Diffusion/DALL-E depth projection + Blender modeling', 'NYFW multi-screen runway film & SHOWstudio premiere'],
+  procedural: ['Reusable procedural systems for animation and environment art.', 'Controllable artist parameters over repetitive builds', 'Blender Geometry Nodes, Python, Houdini & UE5', 'Foliage, fog, kinetic & deterministic tooling studies'],
+  voidclimber: ['Procedural level generation in Blender and Python.', 'Four historical epochs for replayable vertical climbs', 'Rule-based modular cluster assembly & procedural skyboxes', 'Shipped Steam 1.0 roguelike platformer (Feb 2025)'],
+  '1000deaths': ['Stylized 3D character art, rigging & HLSL shaders.', 'Expressive silhouette & readability for a 3D platformer', 'Sculpting, rigging, HLSL shaders & UE5 cinematics', 'MAGFest / IndieCade selections & Steam launch (Aug 2025)'],
+  ultraman: ['Blender-to-UE5 live virtual production pipeline.', 'Real-time broadcast sets for Ultraman Connection', 'Modular UE5 hangars, holographic HUDs & lighting', 'Live-streamed global Ultraman events'],
+  lakings: ['Unreal Engine environments & volumetric capture sims.', 'Crypto.com Arena jumbotron & jersey retirement', 'YOOM volumetric capture + fluid/ice simulations in UE5', 'In-arena playback & DTLA 3D anamorphic LED billboard'],
+  megan: ['3D environments, snake animation & VFX for "Cobra".', 'Fast-turnaround music video with ThermoNuclear', 'Unreal Engine, Blender & After Effects integration', '2.14M+ 24-hr YouTube debut & Webby People\'s Voice win'],
+  bmth: ['Custom 3D Lil Uzi Vert character & surreal VFX for "AmEN!".', 'Cult-horror visual directed by Weston Allen', 'Sculpting, lookdev, rigging & first-person POV compositing', 'Official video premiere tied to POST HUMAN: NeX GEn']
 };
 
 const DEFAULT_OG_IMAGE = 'https://mitchellcraft.net/media/moncler-x-salehe-bembury/images/bg-01-Moncler_SaleheBembury_FW23_0660_VFX_Retouched.webp';
@@ -301,20 +461,8 @@ function renderOverview(project) {
     </section>`;
 }
 
-// Folded into a single "Misc. Projects" page rather than individual cards.
+// Only PITSTOP remains in the misc archive after promoting 1000 Deaths & Ultraman Connection.
 const miscProjects = [
-  {
-    slug: '1000deaths',
-    title: '1000 DEATHS',
-    year: '2022',
-    role: 'Character Artist',
-    client: 'Pariah Interactive',
-    tags: ['Game Development', 'Character Art', 'Shaders'],
-    description: `Character creation, rigging, and custom shader effects for the video game 1000 Deaths, developed by Pariah Interactive. Work spanned concepting, high-poly sculpting, retopology, texturing, and implementation of stylized real-time shaders within the game engine.`,
-    mediaDir: '1000-deaths',
-    cardImage: 'images/1000deaths.jpg',
-    cardSub: 'Character Creation — Pariah Interactive',
-  },
   {
     slug: 'pitstop',
     title: 'PITSTOP',
@@ -322,21 +470,9 @@ const miscProjects = [
     year: '2022',
     role: 'Creative Direction, Typography, Animation',
     tags: ['Music', 'Animation', 'Typography'],
-    description: `A collection of music video teasers — "Missing One", "FRAME", and "ANALOG Remote" — for Pressure Fit & David Ben-Porat's collaborative album PITSTOP. Each video was themed around the music within, created in collaboration with the musicians.`,
+    description: `A collection of music video teasers — "Missing One", "FRAME", and "ANALOG Remote" — for Pressure Fit & David Ben-Porat's collaborative album PITSTOP (released September 2, 2022). Each video was themed around the music within, created in collaboration with the musicians.`,
     mediaDir: 'pitstop-album-promos',
     cardSub: 'Teasers for the album PITSTOP',
-  },
-  {
-    slug: 'ultraman',
-    title: 'ULTRAMAN CONNECTION',
-    year: '2023',
-    role: 'Lead Unreal Artist',
-    client: 'Ultraman Connection',
-    tags: ['Virtual Production', 'Unreal Engine 5', 'Game Engine'],
-    description: `Virtual production sets and environments built in Unreal Engine 5 for the Ultraman Connection project. As Lead Unreal Artist, responsibilities included set design, real-time lighting, and performance optimization for use across live-streamed virtual productions.`,
-    mediaDir: 'ultraman-connection',
-    cardImage: 'images/ultraman.jpg',
-    cardSub: 'Virtual Production — Unreal Engine 5',
   },
 ];
 
@@ -536,13 +672,34 @@ function buildPage(project, index, media) {
     : [heroBlock, textBlock, galleryWrap(embeds + stills)]
   ).filter(Boolean).join('\n\n    ');
 
+  const pageDesc = project.metaDescription || caseNotes[project.slug]?.[0] || project.cardSub || project.title;
+  const ogImg = resolveOgImage(project, media);
+  const projectLd = JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'CreativeWork',
+    name: project.subtitle ? `${project.title} — ${project.subtitle}` : project.title,
+    description: pageDesc,
+    url: `https://mitchellcraft.net/projects/${project.slug}.html`,
+    image: ogImg,
+    creator: {
+      '@type': 'Person',
+      name: 'Mitchell Craft',
+      url: 'https://mitchellcraft.net/',
+    },
+    dateCreated: String(project.year || ''),
+    keywords: (project.tags || []).join(', '),
+  }, null, 2);
+
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>${escapeHtml(project.title)} — Mitchell Craft</title>
-  ${metadata(project.title + " — Mitchell Craft", caseNotes[project.slug]?.[0] || project.cardSub || project.title, `projects/${project.slug}.html`, resolveOgImage(project, media))}
+  ${metadata(project.title + " — Mitchell Craft", pageDesc, `projects/${project.slug}.html`, ogImg)}
+  <script type="application/ld+json">
+  ${projectLd}
+  </script>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="stylesheet" href="../style.css?v=${assetVersion}">
@@ -598,6 +755,8 @@ function buildPage(project, index, media) {
     </div>
 
     ${renderOverview(project)}
+
+    ${project.extraHtml || ''}
 
     ${blocks}
 
@@ -756,15 +915,15 @@ function buildWorkPage() {
         <article class="card span-3">
           <a href="projects/misc.html">
             <div class="card-img" style="background-color:#0d0d0d;">
-              <img src="images/ultraman.jpg" alt="Misc. Projects"${imgDimAttrs('images/ultraman.jpg')} loading="lazy">
+              <img src="media/pitstop-album-promos/images/poster.jpg" alt="Misc. Projects — PITSTOP"${imgDimAttrs('media/pitstop-album-promos/images/poster.jpg')} loading="lazy">
             </div>
             <div class="card-info">
-              <h2>MISC. PROJECTS</h2>
-              <p class="card-sub">Ultraman Connection, 1000 Deaths, Pitstop</p>
+              <h2>MISC. ARCHIVE</h2>
+              <p class="card-sub">PITSTOP album promos &amp; motion studies</p>
               <div class="tags">
-                <span>Unreal Engine</span>
-              <span>Games</span>
-              <span>Animation</span>
+                <span>Music</span>
+                <span>Typography</span>
+                <span>Animation</span>
               </div>
             </div>
           </a>
@@ -773,13 +932,51 @@ function buildWorkPage() {
   const cards = projects.slice(0, 6).map(buildCard).join('\n');
   const moreCards = [...projects.slice(6).map(buildCard), miscCard].join('\n');
 
+  const personLd = JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    '@id': 'https://mitchellcraft.net/#person',
+    name: 'Mitchell Craft',
+    url: 'https://mitchellcraft.net/',
+    jobTitle: 'Creative Technologist, YouTube Effect Maker',
+    worksFor: { '@type': 'Organization', name: 'Google (YouTube Effects)' },
+    address: { '@type': 'PostalAddress', addressLocality: 'New York', addressRegion: 'NY', addressCountry: 'US' },
+    alumniOf: [
+      { '@type': 'CollegeOrUniversity', name: 'Tulane University' },
+      { '@type': 'CollegeOrUniversity', name: 'Virginia Commonwealth University School of the Arts' },
+    ],
+    award: ['Google AI Award (2026)', 'YouTube North Star Award'],
+    knowsAbout: [
+      'Creative Technology',
+      'AI and 3D Production Pipelines',
+      'Real-Time Graphics',
+      'YouTube Effect Maker',
+      'Blender Python and MCP Automation',
+      'Houdini',
+      'Unreal Engine 5',
+      'Unity',
+      'Three.js',
+      'GLSL Shaders',
+      'Generative Media Workflows',
+    ],
+    sameAs: [
+      'https://www.linkedin.com/in/mitchell-c-1a5757141/',
+      'https://github.com/g4ztop',
+      'https://www.instagram.com/murchellcruft/',
+      'https://incworks.studio/projects/',
+    ],
+  }, null, 2);
+
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mitchell Craft — AI + 3D Production Pipelines</title>
-  ${metadata("Mitchell Craft — AI + 3D Production Pipelines", "Creative technologist at Google on YouTube’s Effects team. AI-assisted production workflows, Blender, real-time graphics and commercial VFX. Based in NYC.", "")}
+  <title>Mitchell Craft — Creative Technologist · AI + 3D Production</title>
+  ${metadata("Mitchell Craft — Creative Technologist · AI + 3D Production", "Creative Technologist on YouTube Effect Maker at Google (Google AI Award 2026, YouTube North Star Award). AI-assisted 3D pipelines, real-time graphics, and commercial VFX in NYC.", "")}
+  <script type="application/ld+json">
+  ${personLd}
+  </script>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="stylesheet" href="style.css?v=${assetVersion}">
@@ -885,20 +1082,27 @@ projects.forEach((project, i) => {
 fs.writeFileSync(path.join(outDir, 'misc.html'), buildMiscPage(), 'utf8');
 console.log('✓  projects/misc.html');
 
-// Keep the portfolio homepage available for local review while the temporary
-// landing page is active. Removing coming-soon.html restores the full homepage.
+// Restore the full portfolio homepage directly to index.html and keep sitemap.xml synced.
 const workHomepage = buildWorkPage();
-const comingSoonPath = path.join(__dirname, 'coming-soon.html');
-if (fs.existsSync(comingSoonPath)) {
-  const reviewDir = path.join(__dirname, '.review');
-  fs.mkdirSync(reviewDir, { recursive: true });
-  fs.writeFileSync(path.join(reviewDir, 'portfolio-homepage.html'), workHomepage, 'utf8');
-  fs.copyFileSync(comingSoonPath, path.join(__dirname, 'index.html'));
-  console.log('✓  index.html (coming soon; portfolio draft retained in .review/)');
-} else {
-  fs.writeFileSync(path.join(__dirname, 'index.html'), workHomepage, 'utf8');
-  console.log('✓  index.html');
-}
+fs.writeFileSync(path.join(__dirname, 'index.html'), workHomepage, 'utf8');
+console.log('✓  index.html (full portfolio homepage)');
+
+const sitemapUrls = [
+  'https://mitchellcraft.net/',
+  'https://mitchellcraft.net/about.html',
+  'https://mitchellcraft.net/instagram.html',
+  'https://mitchellcraft.net/archivolt/',
+  ...projects.map(p => `https://mitchellcraft.net/projects/${p.slug}.html`),
+  'https://mitchellcraft.net/projects/misc.html',
+];
+const todayIso = new Date().toISOString().slice(0, 10);
+const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${sitemapUrls.map(u => `  <url><loc>${u}</loc><lastmod>${todayIso}</lastmod></url>`).join('\n')}
+</urlset>
+`;
+fs.writeFileSync(path.join(__dirname, 'sitemap.xml'), sitemapXml, 'utf8');
+console.log(`✓  sitemap.xml (${sitemapUrls.length} URLs)`);
 
 // about.html, coming-soon.html, instagram.html, and 404.html are hand-maintained / separately
 // generated; keep their asset URLs on the same version stamp as the generated pages.
