@@ -308,10 +308,22 @@
 }
 
 .proj-gallery .gallery-item {
+  margin: 0;
   background: #0d0d0d;
   overflow: hidden;
   display: flex;
   flex-direction: column;
+}
+
+.community-gallery .proj-gallery {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+}
+
+@media (max-width: 900px) {
+  .community-gallery .proj-gallery {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
 /* Embeds and video need a fixed frame; images keep their own proportions */
@@ -637,6 +649,10 @@ body.lightbox-open {
 
   .proj-gallery {
     grid-template-columns: 1fr;
+  }
+
+  .community-gallery .proj-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .proj-gallery .gallery-item.wide {
