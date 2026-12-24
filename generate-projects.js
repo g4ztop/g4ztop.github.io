@@ -709,7 +709,7 @@ function buildPage(project, index, media) {
   <!-- Desktop Navigation -->
   <nav class="nav-desktop">
     <ul>
-      <li><a href="../index.html">Work</a></li>
+      <li><a href="../work.html">Work</a></li>
       <li><a href="../instagram.html">Archive</a></li>
       <li><a href="../about.html">About</a></li>
     </ul>
@@ -726,7 +726,7 @@ function buildPage(project, index, media) {
   <!-- Mobile Menu -->
   <div class="mobile-menu" id="mobileMenu">
     <ul>
-      <li><a href="../index.html">Work</a></li>
+      <li><a href="../work.html">Work</a></li>
       <li><a href="../instagram.html">Archive</a></li>
       <li><a href="../about.html">About</a></li>
     </ul>
@@ -734,7 +734,7 @@ function buildPage(project, index, media) {
 
   <main>
 
-    <a href="../index.html" class="back-link">Work</a>
+    <a href="../work.html" class="back-link">Work</a>
 
     <!-- Project Header -->
     <div class="proj-header">
@@ -842,7 +842,7 @@ function buildMiscPage() {
   <!-- Desktop Navigation -->
   <nav class="nav-desktop">
     <ul>
-      <li><a href="../index.html">Work</a></li>
+      <li><a href="../work.html">Work</a></li>
       <li><a href="../instagram.html">Archive</a></li>
       <li><a href="../about.html">About</a></li>
     </ul>
@@ -859,7 +859,7 @@ function buildMiscPage() {
   <!-- Mobile Menu -->
   <div class="mobile-menu" id="mobileMenu">
     <ul>
-      <li><a href="../index.html">Work</a></li>
+      <li><a href="../work.html">Work</a></li>
       <li><a href="../instagram.html">Archive</a></li>
       <li><a href="../about.html">About</a></li>
     </ul>
@@ -867,7 +867,7 @@ function buildMiscPage() {
 
   <main>
 
-    <a href="../index.html" class="back-link">Work</a>
+    <a href="../work.html" class="back-link">Work</a>
 
     <div class="proj-header">
       <h1>MISC. PROJECTS</h1>
@@ -973,7 +973,7 @@ function buildWorkPage() {
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Mitchell Craft — Creative Technologist · AI + 3D Production</title>
-  ${metadata("Mitchell Craft — Creative Technologist · AI + 3D Production", "Creative Technologist on YouTube Effect Maker at Google (Google AI Award 2026, YouTube North Star Award). AI-assisted 3D pipelines, real-time graphics, and commercial VFX in NYC.", "")}
+  ${metadata("Mitchell Craft — Selected Work & Case Studies", "Creative Technologist on YouTube Effect Maker at Google (Google AI Award 2026, YouTube North Star Award). 13 case studies across AI + 3D pipelines, games, real-time graphics, and commercial VFX.", "work.html")}
   <script type="application/ld+json">
   ${personLd}
   </script>
@@ -986,7 +986,7 @@ function buildWorkPage() {
   <!-- Desktop Navigation -->
   <nav class="nav-desktop">
     <ul>
-      <li><a href="index.html" class="nav-active">Work</a></li>
+      <li><a href="work.html" class="nav-active">Work</a></li>
       <li><a href="instagram.html">Archive</a></li>
       <li><a href="about.html">About</a></li>
     </ul>
@@ -1005,7 +1005,7 @@ function buildWorkPage() {
   <!-- Mobile Menu -->
   <div class="mobile-menu" id="mobileMenu">
     <ul>
-      <li><a href="index.html">Work</a></li>
+      <li><a href="work.html">Work</a></li>
       <li><a href="instagram.html">Archive</a></li>
       <li><a href="about.html">About</a></li>
     </ul>
@@ -1082,13 +1082,14 @@ projects.forEach((project, i) => {
 fs.writeFileSync(path.join(outDir, 'misc.html'), buildMiscPage(), 'utf8');
 console.log('✓  projects/misc.html');
 
-// Restore the full portfolio homepage directly to index.html and keep sitemap.xml synced.
+// Write the full portfolio grid to work.html so index.html stays the interactive flower-wave enter page.
 const workHomepage = buildWorkPage();
-fs.writeFileSync(path.join(__dirname, 'index.html'), workHomepage, 'utf8');
-console.log('✓  index.html (full portfolio homepage)');
+fs.writeFileSync(path.join(__dirname, 'work.html'), workHomepage, 'utf8');
+console.log('✓  work.html (full portfolio grid)');
 
 const sitemapUrls = [
   'https://mitchellcraft.net/',
+  'https://mitchellcraft.net/work.html',
   'https://mitchellcraft.net/about.html',
   'https://mitchellcraft.net/instagram.html',
   'https://mitchellcraft.net/archivolt/',
