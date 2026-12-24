@@ -36,13 +36,12 @@ Alongside hands-on effect authoring, I help shape and evaluate the creative outp
       { label: 'Get Started Docs', url: 'https://support.google.com/youtube/answer/16524316' },
       { label: 'Make with AI Guide', url: 'https://support.google.com/youtube/answer/16524177' },
     ],
-    extraHtml: `
-    <section class="case-overview" aria-label="Effect Maker capabilities and live samples">
-      <p class="case-deck">Inside the creative-tech role &amp; public Shorts sandbox</p>
+    customOverviewHtml: `<section class="case-overview" data-review-id="case-overview" aria-label="Effect Maker overview, role pillars, and live samples">
+      <p class="case-deck">AR effects, playable mini-games, reusable templates, and Make with AI art-direction guardrails for YouTube Shorts.</p>
       <dl class="case-facts">
-        <div><dt>Design → Eng Bridge</dt><dd>Translates UX and product concepts into working interactive browser prototypes across AR, shaders, and UI.</dd></div>
-        <div><dt>Mini-Games &amp; Templates</dt><dd>Builds and stress-tests node-based logic, gesture triggers, randomizers, and starter templates under real-time budgets.</dd></div>
-        <div><dt>Make with AI Quality</dt><dd>Shapes prompts, evaluations, and art-direction guardrails for conversational prompt-to-effect creation.</dd></div>
+        <div><dt>Design → Eng Bridge</dt><dd>Translates UX and product concepts into working browser prototypes across AR, shaders, and UI.</dd></div>
+        <div><dt>Mini-Games &amp; Templates</dt><dd>Authors and stress-tests node scripting, gesture triggers, randomizers, and starter templates under real-time budgets.</dd></div>
+        <div><dt>Make with AI Quality</dt><dd>Shapes prompts, creative evaluations, and art-direction guardrails for conversational prompt-to-effect creation.</dd></div>
       </dl>
       <div class="proj-links" style="margin-top:18px;flex-wrap:wrap;gap:8px;">
         <a href="https://www.youtube.com/effect/678b0596-0000-271f-bc5b-582429c9e25c" target="_blank" rel="noopener noreferrer">Try Sample 01 ↗</a>
@@ -55,6 +54,11 @@ Alongside hands-on effect authoring, I help shape and evaluate the creative outp
     // Creator sample clips are vertical Shorts footage; the promo previews
     // (channel_page_preview, desktop_preview, shorts_preview) stay 16:9.
     portraitVideos: f => f.endsWith('_labeled_v2.webm'),
+    splitCommunityClips: {
+      heading: 'Creator Ecosystem — Community Effects Built on Effect Maker',
+      note: 'Public Shorts effects created by independent creators using Effect Maker, illustrating the platform’s real-time visual range and interactive capabilities.',
+      match: item => item.type === 'video' && item.file.endsWith('_labeled_v2.webm'),
+    },
   },
   {
     slug: 'miumiu',
@@ -454,6 +458,7 @@ function metadata(title, description, route, ogImage = DEFAULT_OG_IMAGE) {
   <meta name="twitter:card" content="summary_large_image">`;
 }
 function renderOverview(project) {
+  if (project.customOverviewHtml) return project.customOverviewHtml;
   const notes = caseNotes[project.slug]; if (!notes) return '';
   return `<section class="case-overview" data-review-id="case-overview" aria-label="Project overview">
       <p class="case-deck">${escapeHtml(notes[0])}</p>
@@ -656,7 +661,26 @@ function buildPage(project, index, media) {
     ${renderDescription(project.description)}${renderLinks(project.links)}`;
 
   const embeds = renderEmbeds(project);
-  const stills = renderStills(project, media.gallery);
+  let primaryGallery = media.gallery;
+  let communityBlock = '';
+  if (project.splitCommunityClips) {
+    const { heading, note, match } = project.splitCommunityClips;
+    primaryGallery = media.gallery.filter(item => !match(item));
+    const communityItems = media.gallery.filter(item => match(item));
+    if (communityItems.length) {
+      communityBlock = `<!-- Community Ecosystem Gallery -->
+    <section class="community-gallery" aria-label="${escapeHtml(heading)}" style="margin-top:44px;padding-top:28px;border-top:1px solid #242424;">
+      <div class="section-heading" style="margin-bottom:18px;">
+        <h2 style="font-size:15px;letter-spacing:0.04em;text-transform:uppercase;">${escapeHtml(heading)}</h2>
+        <span style="color:#888;font-size:13px;">${escapeHtml(note)}</span>
+      </div>
+      <div class="proj-gallery">
+        ${renderStills(project, communityItems)}
+      </div>
+    </section>`;
+    }
+  }
+  const stills = renderStills(project, primaryGallery);
 
   const galleryWrap = inner => inner
     ? `<!-- Gallery -->
@@ -668,8 +692,8 @@ function buildPage(project, index, media) {
   // videoFirst leads with the video, then the copy, then the hero still, then
   // whatever else is in the gallery
   const blocks = (project.videoFirst
-    ? [galleryWrap(embeds), textBlock, heroBlock, galleryWrap(stills)]
-    : [heroBlock, textBlock, galleryWrap(embeds + stills)]
+    ? [galleryWrap(embeds), textBlock, heroBlock, galleryWrap(stills), communityBlock]
+    : [heroBlock, textBlock, galleryWrap(embeds + stills), communityBlock]
   ).filter(Boolean).join('\n\n    ');
 
   const pageDesc = project.metaDescription || caseNotes[project.slug]?.[0] || project.cardSub || project.title;
@@ -755,8 +779,6 @@ function buildPage(project, index, media) {
     </div>
 
     ${renderOverview(project)}
-
-    ${project.extraHtml || ''}
 
     ${blocks}
 

@@ -48,10 +48,13 @@ export function createArrival(){
   if(reduced.matches){finish();return;}
   started=true;const token=run;clearTimeout(timer);apply();await wait(Math.max(0,intro.loaderMin-(performance.now()-created)));if(!alive(token))return;
   document.body.dataset.intro='scene';skip.hidden=false;
-  await wait(Math.max(intro.sceneFade,intro.sceneDelay));if(!alive(token))return;
-  for(let i=1;i<=3;i++){
-   if(!alive(token))return;document.body.dataset.intro='message';line.textContent=intro['message'+i];
-   await fade(line,0,1,intro.fadeIn,token);if(!alive(token))return;await wait(intro['hold'+i]);if(!alive(token))return;await fade(line,1,0,intro.fadeOut,token);if(!alive(token))return;await wait(intro.gap);
+  const msgs=[1,2,3].map(i=>({text:String(intro['message'+i]||'').trim(),hold:intro['hold'+i]||0})).filter(m=>m.text.length>0);
+  if(msgs.length>0){
+   await wait(Math.max(intro.sceneFade,intro.sceneDelay));if(!alive(token))return;
+   for(const m of msgs){
+    if(!alive(token))return;document.body.dataset.intro='message';line.textContent=m.text;
+    await fade(line,0,1,intro.fadeIn,token);if(!alive(token))return;await wait(m.hold);if(!alive(token))return;await fade(line,1,0,intro.fadeOut,token);if(!alive(token))return;await wait(intro.gap);
+   }
   }
   if(alive(token))await fade(root,1,0,intro.overlayFade,token);if(alive(token))finish();
  }
