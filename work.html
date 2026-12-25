@@ -4,25 +4,28 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
-  <title>Mitchell Craft — Creative Technologist in New York</title>
-  <meta name="description" content="Selected work by Mitchell Craft, from YouTube Effect Maker and game development tools to 3D animation and visual effects for fashion, music and film.">
+  <title>Selected Work — Mitchell Craft</title>
+  <meta name="description" content="Selected work by Mitchell Craft: YouTube Effect Maker, AI art direction (TopoForm, Provenance), game tools, real-time 3D, and commercial VFX.">
   <link rel="canonical" href="https://mitchellcraft.net/work.html">
-  <meta property="og:title" content="Mitchell Craft — Creative Technologist in New York">
-  <meta property="og:description" content="Selected work by Mitchell Craft, from YouTube Effect Maker and game development tools to 3D animation and visual effects for fashion, music and film.">
+  <meta property="og:title" content="Selected Work — Mitchell Craft">
+  <meta property="og:description" content="Selected work by Mitchell Craft: YouTube Effect Maker, AI art direction (TopoForm, Provenance), game tools, real-time 3D, and commercial VFX.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://mitchellcraft.net/work.html">
   <meta property="og:image" content="https://mitchellcraft.net/media/portfolio/work-social.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Selected work collage from Mitchell Craft’s portfolio">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="preload" href="media/flower-field/fonts/SpaceGrotesk-Variable.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="style.css?v=cb04b30dd2">
+  <link rel="stylesheet" href="style.css?v=15e5ad24b4">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "CollectionPage",
-  "name": "Mitchell Craft — Creative Technologist in New York",
-  "description": "Selected work by Mitchell Craft, from YouTube Effect Maker and game development tools to 3D animation and visual effects for fashion, music and film.",
+  "name": "Selected Work — Mitchell Craft",
+  "description": "Selected work by Mitchell Craft: YouTube Effect Maker, AI art direction (TopoForm, Provenance), game tools, real-time 3D, and commercial VFX.",
   "url": "https://mitchellcraft.net/work.html",
   "author": {
     "@type": "Person",
@@ -122,7 +125,7 @@
         "@type": "ListItem",
         "position": 15,
         "name": "PITSTOP",
-        "url": "https://mitchellcraft.net/projects/misc.html"
+        "url": "https://mitchellcraft.net/projects/pitstop.html"
       }
     ]
   }
@@ -154,85 +157,97 @@
   <main>
     <header class="work-intro" data-review-id="home-hero">
       <div>
-        <p class="index-label">Creative technologist <span> / </span> New York City</p>
+        <p class="index-label">Creative Technologist <span> / </span> AI + 3D Production <span> / </span> NYC</p>
         <h1>Mitchell Craft</h1>
       </div>
       <div class="work-bio">
-        <p>I build creative tools at Google for YouTube and make 3D worlds for games, film and fashion.</p>
+        <p>I build creative tools at Google for YouTube and ship real-time 3D worlds, AI pipelines, and commercial VFX for games, film, and fashion.</p>
         <a href="mailto:mitchell.a.craft@gmail.com">Email me ↗</a>
         <a href="about.html">About &amp; résumé →</a>
       </div>
     </header>
+    <div class="work-filters" role="group" aria-label="Filter projects by discipline" hidden>
+      <button type="button" class="work-filter-btn" data-track="all" aria-pressed="true">All (15)</button>
+      <button type="button" class="work-filter-btn" data-track="ai" aria-pressed="false">AI &amp; Tools</button>
+      <button type="button" class="work-filter-btn" data-track="games" aria-pressed="false">Games &amp; Real-Time</button>
+      <button type="button" class="work-filter-btn" data-track="vfx" aria-pressed="false">VFX &amp; Fashion</button>
+    </div>
     <section class="collection" id="media" aria-labelledby="selected-work-title" data-review-id="selected-work">
-      <div class="section-heading"><h2 id="selected-work-title">Selected work</h2><span>01 — 06</span></div>
+      <div class="section-heading"><h2 id="selected-work-title">Selected work</h2><span class="section-count">01 — 06</span></div>
       <div class="work-grid">
-      <article class="card" data-review-id="card-effectmaker">
+      <article class="card" data-review-id="card-effectmaker" data-tracks="ai games">
         <a href="projects/effectmaker.html">
           <div class="card-img">
             <img src="media/portfolio/cards/effectmaker-640.webp" srcset="media/portfolio/cards/effectmaker-640.webp 640w, media/portfolio/cards/effectmaker-1280.webp 1280w" sizes="(max-width:600px) 100vw, (max-width:900px) 50vw, 50vw"
-              width="1280" height="720" alt="" fetchpriority="high">
+              width="1280" height="720" alt="YouTube Effect Maker preview" fetchpriority="high">
           </div>
           <div class="card-info">
+            <p class="card-meta">Creative Technologist · 2025–Present</p>
             <h3>YouTube Effect Maker <span aria-hidden="true">↗</span></h3>
             <p>Playable templates and AI art direction</p>
           </div>
         </a>
       </article>
-      <article class="card" data-review-id="card-ai-art-control">
+      <article class="card" data-review-id="card-ai-art-control" data-tracks="ai games">
         <a href="projects/ai-art-control.html">
           <div class="card-img">
             <img src="media/portfolio/cards/ai-art-control-640.webp" srcset="media/portfolio/cards/ai-art-control-640.webp 640w, media/portfolio/cards/ai-art-control-1280.webp 1280w" sizes="(max-width:600px) 100vw, (max-width:900px) 50vw, 50vw"
-              width="1280" height="720" alt="" loading="lazy">
+              width="1280" height="720" alt="AI Art Direction &amp; Control preview" loading="lazy">
           </div>
           <div class="card-info">
+            <p class="card-meta">Creative Technologist &amp; Systems Architect · 2025–2026</p>
             <h3>AI Art Direction &amp; Control <span aria-hidden="true">↗</span></h3>
-            <p>Character studies and TopoForm</p>
+            <p>Character LoRAs, TopoForm &amp; Provenance</p>
           </div>
         </a>
       </article>
-      <article class="card" data-review-id="card-hometopia">
+      <article class="card" data-review-id="card-hometopia" data-tracks="games ai">
         <a href="projects/hometopia.html">
           <div class="card-img">
             <img src="media/portfolio/cards/hometopia-640.webp" srcset="media/portfolio/cards/hometopia-640.webp 640w, media/portfolio/cards/hometopia-1280.webp 1280w" sizes="(max-width:600px) 100vw, (max-width:900px) 50vw, 25vw"
-              width="1280" height="720" alt="" loading="lazy">
+              width="1280" height="720" alt="Hometopia preview" loading="lazy">
           </div>
           <div class="card-info">
+            <p class="card-meta">Lead Technical Artist · 2024</p>
             <h3>Hometopia <span aria-hidden="true">↗</span></h3>
             <p>Blender and Unity tools for a building game</p>
           </div>
         </a>
       </article>
-      <article class="card" data-review-id="card-1000deaths">
+      <article class="card" data-review-id="card-1000deaths" data-tracks="games">
         <a href="projects/1000deaths.html">
           <div class="card-img">
             <img src="media/portfolio/cards/1000deaths-640.webp" srcset="media/portfolio/cards/1000deaths-640.webp 640w, media/portfolio/cards/1000deaths-1280.webp 1280w" sizes="(max-width:600px) 100vw, (max-width:900px) 50vw, 25vw"
-              width="1280" height="720" alt="" loading="lazy">
+              width="1280" height="720" alt="1000 Deaths preview" loading="lazy">
           </div>
           <div class="card-info">
+            <p class="card-meta">3D Artist · 2021–2022</p>
             <h3>1000 Deaths <span aria-hidden="true">↗</span></h3>
             <p>Character art, rigging and shaders</p>
           </div>
         </a>
       </article>
-      <article class="card" data-review-id="card-voidclimber">
+      <article class="card" data-review-id="card-voidclimber" data-tracks="games ai">
         <a href="projects/voidclimber.html">
           <div class="card-img">
             <img src="media/portfolio/cards/voidclimber-640.webp" srcset="media/portfolio/cards/voidclimber-640.webp 640w, media/portfolio/cards/voidclimber-1280.webp 1280w" sizes="(max-width:600px) 100vw, (max-width:900px) 50vw, 25vw"
-              width="1280" height="720" alt="" loading="lazy">
+              width="1280" height="720" alt="Void Climber preview" loading="lazy">
           </div>
           <div class="card-info">
+            <p class="card-meta">Technical Artist · 2024–2025</p>
             <h3>Void Climber <span aria-hidden="true">↗</span></h3>
             <p>Procedural level design in Blender and Python</p>
           </div>
         </a>
       </article>
-      <article class="card" data-review-id="card-moncler">
+      <article class="card" data-review-id="card-moncler" data-tracks="vfx">
         <a href="projects/moncler.html">
           <div class="card-img">
             <img src="media/portfolio/cards/moncler-640.webp" srcset="media/portfolio/cards/moncler-640.webp 640w, media/portfolio/cards/moncler-1280.webp 1280w" sizes="(max-width:600px) 100vw, (max-width:900px) 50vw, 25vw"
-              width="1280" height="720" alt="" loading="lazy">
+              width="1280" height="720" alt="Moncler × Salehe Bembury preview" loading="lazy">
           </div>
           <div class="card-info">
+            <p class="card-meta">Lead VFX Artist · 2023</p>
             <h3>Moncler × Salehe Bembury <span aria-hidden="true">↗</span></h3>
             <p>A digital forest for print and film</p>
           </div>
@@ -241,111 +256,120 @@
       </div>
     </section>
     <section class="collection" data-review-id="more-work" aria-labelledby="more-work-title">
-      <div class="section-heading"><h2 id="more-work-title">More work</h2><span>07 — 15</span></div>
+      <div class="section-heading"><h2 id="more-work-title">More work</h2><span class="section-count">07 — 15</span></div>
       <div class="work-grid more">
-      <article class="card" data-review-id="card-realityornot">
+      <article class="card" data-review-id="card-realityornot" data-tracks="vfx ai">
         <a href="projects/realityornot.html">
           <div class="card-img">
             <img src="media/portfolio/cards/realityornot-640.webp" srcset="media/portfolio/cards/realityornot-640.webp 640w, media/portfolio/cards/realityornot-1280.webp 1280w" sizes="(max-width:600px) 100vw, (max-width:900px) 50vw, 33vw"
-              width="1280" height="720" alt="" loading="lazy">
+              width="1280" height="720" alt="Reality or Not preview" loading="lazy">
           </div>
           <div class="card-info">
+            <p class="card-meta">VFX Artist · 2023</p>
             <h3>Reality or Not <span aria-hidden="true">↗</span></h3>
             <p>Cécile B. Evans · Animation and real-time VFX</p>
           </div>
         </a>
       </article>
-      <article class="card" data-review-id="card-miumiu">
+      <article class="card" data-review-id="card-miumiu" data-tracks="vfx">
         <a href="projects/miumiu.html">
           <div class="card-img">
             <img src="media/portfolio/cards/miumiu-640.webp" srcset="media/portfolio/cards/miumiu-640.webp 640w, media/portfolio/cards/miumiu-1280.webp 1280w" sizes="(max-width:600px) 100vw, (max-width:900px) 50vw, 33vw"
-              width="1280" height="720" alt="" loading="lazy">
+              width="1280" height="720" alt="Miu Miu preview" loading="lazy">
           </div>
           <div class="card-info">
+            <p class="card-meta">VFX Artist · 2024</p>
             <h3>Miu Miu <span aria-hidden="true">↗</span></h3>
             <p>RECEPTION! · A runway installation in Paris</p>
           </div>
         </a>
       </article>
-      <article class="card" data-review-id="card-ultraman">
+      <article class="card" data-review-id="card-ultraman" data-tracks="games vfx">
         <a href="projects/ultraman.html">
           <div class="card-img">
             <img src="media/portfolio/cards/ultraman-640.webp" srcset="media/portfolio/cards/ultraman-640.webp 640w, media/portfolio/cards/ultraman-1280.webp 1280w" sizes="(max-width:600px) 100vw, (max-width:900px) 50vw, 33vw"
-              width="1280" height="720" alt="" loading="lazy">
+              width="1280" height="720" alt="Ultraman Connection preview" loading="lazy">
           </div>
           <div class="card-info">
+            <p class="card-meta">Lead Unreal Artist · 2022</p>
             <h3>Ultraman Connection <span aria-hidden="true">↗</span></h3>
             <p>Live virtual production in Unreal Engine</p>
           </div>
         </a>
       </article>
-      <article class="card" data-review-id="card-elena">
+      <article class="card" data-review-id="card-elena" data-tracks="vfx ai">
         <a href="projects/elena.html">
           <div class="card-img">
             <img src="media/portfolio/cards/elena-640.webp" srcset="media/portfolio/cards/elena-640.webp 640w, media/portfolio/cards/elena-1280.webp 1280w" sizes="(max-width:600px) 100vw, (max-width:900px) 50vw, 33vw"
-              width="1280" height="720" alt="" loading="lazy">
+              width="1280" height="720" alt="Elena Velez preview" loading="lazy">
           </div>
           <div class="card-info">
+            <p class="card-meta">VFX Artist · 2023</p>
             <h3>Elena Velez <span aria-hidden="true">↗</span></h3>
             <p>Depth projection for New York Fashion Week</p>
           </div>
         </a>
       </article>
-      <article class="card" data-review-id="card-procedural">
+      <article class="card" data-review-id="card-procedural" data-tracks="games ai">
         <a href="projects/procedural.html">
           <div class="card-img">
             <img src="media/portfolio/cards/procedural-640.webp" srcset="media/portfolio/cards/procedural-640.webp 640w, media/portfolio/cards/procedural-1280.webp 1280w" sizes="(max-width:600px) 100vw, (max-width:900px) 50vw, 33vw"
-              width="1280" height="720" alt="" loading="lazy">
+              width="1280" height="720" alt="Procedural Tools &amp; Systems preview" loading="lazy">
           </div>
           <div class="card-info">
+            <p class="card-meta">Technical Artist · 2022–Present</p>
             <h3>Procedural Tools &amp; Systems <span aria-hidden="true">↗</span></h3>
             <p>Artist controls for landscapes and motion</p>
           </div>
         </a>
       </article>
-      <article class="card" data-review-id="card-lakings">
+      <article class="card" data-review-id="card-lakings" data-tracks="vfx games">
         <a href="projects/lakings.html">
           <div class="card-img">
             <img src="media/portfolio/cards/lakings-640.webp" srcset="media/portfolio/cards/lakings-640.webp 640w, media/portfolio/cards/lakings-1280.webp 1280w" sizes="(max-width:600px) 100vw, (max-width:900px) 50vw, 33vw"
-              width="1280" height="720" alt="" loading="lazy">
+              width="1280" height="720" alt="YOOM × LA Kings preview" loading="lazy">
           </div>
           <div class="card-info">
+            <p class="card-meta">Lead VFX Artist · 2023</p>
             <h3>YOOM × LA Kings <span aria-hidden="true">↗</span></h3>
             <p>Volumetric capture for Crypto.com Arena</p>
           </div>
         </a>
       </article>
-      <article class="card" data-review-id="card-megan">
+      <article class="card" data-review-id="card-megan" data-tracks="vfx">
         <a href="projects/megan.html">
           <div class="card-img">
             <img src="media/portfolio/cards/megan-640.webp" srcset="media/portfolio/cards/megan-640.webp 640w, media/portfolio/cards/megan-1280.webp 1280w" sizes="(max-width:600px) 100vw, (max-width:900px) 50vw, 33vw"
-              width="1280" height="720" alt="" loading="lazy">
+              width="1280" height="720" alt="Megan Thee Stallion preview" loading="lazy">
           </div>
           <div class="card-info">
+            <p class="card-meta">VFX Artist · 2023</p>
             <h3>Megan Thee Stallion <span aria-hidden="true">↗</span></h3>
             <p>Cobra · Environments and snake animation</p>
           </div>
         </a>
       </article>
-      <article class="card" data-review-id="card-bmth">
+      <article class="card" data-review-id="card-bmth" data-tracks="vfx">
         <a href="projects/bmth.html">
           <div class="card-img">
             <img src="media/portfolio/cards/bmth-640.webp" srcset="media/portfolio/cards/bmth-640.webp 640w, media/portfolio/cards/bmth-1280.webp 1280w" sizes="(max-width:600px) 100vw, (max-width:900px) 50vw, 33vw"
-              width="1280" height="720" alt="" loading="lazy">
+              width="1280" height="720" alt="Bring Me The Horizon preview" loading="lazy">
           </div>
           <div class="card-info">
+            <p class="card-meta">Character &amp; VFX Artist · 2023</p>
             <h3>Bring Me The Horizon <span aria-hidden="true">↗</span></h3>
             <p>AmEN! · Character animation and compositing</p>
           </div>
         </a>
       </article>
-      <article class="card" data-review-id="card-misc">
-        <a href="projects/misc.html">
+      <article class="card" data-review-id="card-pitstop" data-tracks="vfx">
+        <a href="projects/pitstop.html">
           <div class="card-img">
             <img src="media/portfolio/cards/pitstop-640.webp" srcset="media/portfolio/cards/pitstop-640.webp 640w, media/portfolio/cards/pitstop-1280.webp 1280w" sizes="(max-width:600px) 100vw, (max-width:900px) 50vw, 33vw"
-              width="1280" height="720" alt="" loading="lazy">
+              width="1280" height="720" alt="PITSTOP preview" loading="lazy">
           </div>
           <div class="card-info">
+            <p class="card-meta">Creative Direction, Typography, Animation · 2022</p>
             <h3>PITSTOP <span aria-hidden="true">↗</span></h3>
             <p>Three album teasers in motion</p>
           </div>
@@ -356,20 +380,20 @@
     <section class="practice" data-review-id="current-practice" aria-labelledby="practice-title">
       <div class="section-heading"><h2 id="practice-title">Current practice</h2><a href="about.html">Full bio →</a></div>
       <div class="practice-grid">
-        <div><h3>Tools for creators</h3><p>I design camera effects, games and starting points that other people can open, take apart and make their own.</p></div>
-        <div><h3>AI art direction</h3><p>I train character styles and test how a face, a material or a gesture holds up as the setting changes.</p></div>
-        <div><h3>Real-time 3D</h3><p>I write Blender tools and build scenes in Unity and Unreal Engine, from a single modeled prop to an entire broadcast set.</p></div>
+        <div><h3>Tools for creators</h3><p>I design camera effects, playable templates, and starting points on YouTube Effect Maker that creators can open, inspect, and make their own.</p></div>
+        <div><h3>AI art direction &amp; Provenance</h3><p>I train consistent character LoRAs, build deterministic Python-to-3D tools like TopoForm, and co-founded Provenance to add verification checks into AI workflows.</p></div>
+        <div><h3>Real-time 3D</h3><p>I author Blender, Unity, and Unreal Engine 5 tools and scenes—from stylized rigged characters and procedural levels to live-rendered broadcast sets.</p></div>
       </div>
     </section>
   </main>
   <footer class="site-footer" id="contact">
     <a href="mailto:mitchell.a.craft@gmail.com">mitchell.a.craft@gmail.com</a>
-    <a href="https://www.linkedin.com/in/mitchell-c-1a5757141/">LinkedIn</a>
-    <a href="https://github.com/g4ztop">GitHub</a>
-    <a href="https://www.instagram.com/murchellcruft/">Instagram</a>
+    <a href="https://www.linkedin.com/in/mitchell-c-1a5757141/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    <a href="https://github.com/g4ztop" target="_blank" rel="noopener noreferrer">GitHub</a>
+    <a href="https://www.instagram.com/murchellcruft/" target="_blank" rel="noopener noreferrer">Instagram</a>
     <a href="#top">Back to top ↑</a>
   </footer>
-  <script src="script.js?v=cb04b30dd2"></script>
-  <script src="webgl-fx.js?v=cb04b30dd2"></script>
+  <script src="script.js?v=15e5ad24b4"></script>
+  <script src="webgl-fx.js?v=15e5ad24b4"></script>
 </body>
 </html>

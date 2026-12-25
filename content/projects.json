@@ -5,6 +5,11 @@
     "year": "2025–Present",
     "role": "Creative Technologist",
     "client": "Google (YouTube)",
+    "recognition": "Google AI Award (2026) · YouTube North Star Award",
+    "tracks": [
+      "ai",
+      "games"
+    ],
     "tags": [
       "YouTube",
       "Product Design",
@@ -14,7 +19,12 @@
     ],
     "card": "media/effect-maker/images/maxresdefault.webp",
     "cardSub": "Playable templates and AI art direction",
-    "metaDescription": "Creative Technologist on YouTube Effect Maker (effects.youtube.com): authored all 41 official starter templates and shaped Make with AI style direction and quality guardrails.",
+    "metaDescription": "Creative Technologist on YouTube Effect Maker: authored all 41 starter templates and shaped Make with AI style direction and quality guardrails.",
+    "jump": [
+      "Templates",
+      "Editor",
+      "Community"
+    ],
     "links": [
       {
         "label": "Launch Effect Maker",
@@ -76,7 +86,7 @@
       {
         "id": "community",
         "title": "Community effects",
-        "detail": "Independent creators made these effects. Try a few of them on YouTube.",
+        "detail": "Ten effects built by independent creators with Effect Maker, plus playable YouTube Shorts links—including Burger Bounce, This or That Cats, Purple Land, and Smokey Eyes.",
         "layout": "community",
         "items": [
           {
@@ -122,8 +132,8 @@
         ]
       }
     ],
-    "lead": "I built all 41 starter templates and wrote the creative instructions that shape the look of Effect Maker’s AI features.",
-    "text": "A template has two audiences. It needs to be fun on camera, and a creator opening the editor needs to see how it works. In the stacking game, a face-tracked plate catches falling food. The node graph connects the catch, the score and the burst of particles when you win.\n\nFor Make with AI, I defined how the tools interpret a creator’s prompt and how the result should look. I tested styles and interactions against the same small screen where people play the finished effect.",
+    "lead": "I built all 41 starter templates and shaped the visual style direction and quality guardrails for Effect Maker’s Make with AI features.",
+    "text": "A template has two audiences. It needs to feel immediate on camera, and a creator opening the editor needs to understand how it works. In the 3D stacking game, a face-tracked plate catches falling food while the visual node graph connects collision checks, scoring, and particle bursts.\n\nFor Make with AI, I shaped creative art direction, style presets, and quality guardrails so creators can turn plain descriptions into polished, editable effects that hold up on a mobile Shorts screen.",
     "samples": [
       {
         "label": "Tap Cat Game",
@@ -253,69 +263,97 @@
   {
     "slug": "ai-art-control",
     "title": "AI Art Direction & Control",
-    "subtitle": "New York studies / TopoForm",
+    "pageTitle": "AI Art Direction & TopoForm",
+    "subtitle": "New York studies / TopoForm / Provenance",
     "year": "2025–2026",
+    "schemaDate": "2026",
     "role": "Creative Technologist & Systems Architect",
+    "tracks": [
+      "ai",
+      "games"
+    ],
     "tags": [
       "GenAI",
       "Art Direction",
       "ComfyUI",
       "LoRA",
-      "Blender Python"
+      "Blender Python",
+      "TopoForm",
+      "Provenance"
     ],
     "card": "media/ai-art-control/images/thumbs/bg-01-harlem-velvet-duo.webp",
-    "cardSub": "Character studies and TopoForm",
-    "metaDescription": "Mitchell Craft’s experiments in character consistency with LoRA and ComfyUI, alongside TopoForm, a procedural Blender modeling tool.",
+    "cardSub": "Character LoRAs, TopoForm & Provenance",
+    "metaDescription": "Consistent AI character lookdev (FLUX, ComfyUI, LoRA), TopoForm procedural Python-to-3D Blender tooling (zero generative 3D), and Provenance checks.",
+    "jump": [
+      "TopoForm",
+      "Characters"
+    ],
+    "links": [
+      {
+        "label": "GitHub (g4ztop)",
+        "url": "https://github.com/g4ztop"
+      },
+      {
+        "label": "Procedural Tools & Systems",
+        "url": "procedural.html"
+      }
+    ],
     "hero": {
       "src": "media/ai-art-control/video/01-velvet-second-wind.mp4",
       "caption": "Second Wind · A velvet character in motion."
+    },
+    "pairedHero": {
+      "src": "media/ai-art-control/images/07-topoform-3q-hero.webp",
+      "alt": "Three-quarter shaded Blender render of a cordless drill reconstructed procedurally with TopoForm",
+      "href": "#topoform",
+      "label": "Explore TopoForm (zero generative 3D) ↓"
     },
     "sections": [
       {
         "id": "topoform",
         "title": "TopoForm",
-        "detail": "A drill needs edges an artist can edit. I wrote a Blender tool that constructs the mesh with Python and bmesh. I compare a render against the reference outline to locate differences, then inspect the wireframe before working on UVs.",
+        "detail": "Production hard-surface assets need clean, editable edge flow—not black-box triangle soup. TopoForm is an open-source Blender plugin I wrote in Python and bmesh that reconstructs meshes purely through deterministic code, with zero generative 3D. Each build checks a silhouette IoU diff against the reference before UV work begins.",
         "items": [
           {
             "src": "media/ai-art-control/images/04-topoform-4panel-showcase.webp",
-            "caption": "A single drill study, from the reference to the reconstructed mesh. The overlays describe this example only."
+            "caption": "A single drill study, from reference image to procedural mesh. Overlays describe this example only."
           },
           {
             "src": "media/ai-art-control/images/05-topoform-wireframe.webp",
-            "caption": "Blender wireframe · Edge flow across the grip, chuck and battery."
+            "caption": "Blender wireframe · Clean quad/edge flow across the grip, chuck, and battery built with Python bmesh."
           },
           {
             "src": "media/ai-art-control/images/06-topoform-iou-diff.webp",
-            "caption": "Silhouette check · The colored edges show where the rendered outline diverges from the reference."
+            "caption": "Silhouette IoU diff · Colored contour bands isolate where the rendered outline diverges from the reference."
           }
         ]
       },
       {
         "id": "characters",
         "title": "One material, many streets",
-        "detail": "The contact sheet makes it easier to spot a change in texture or proportion. The walk and laundromat studies put the same qualities to the test in motion.",
+        "detail": "The contact sheet makes it easier to spot drift in texture or proportion. The walk and laundromat studies test the same material and silhouette in motion.",
         "items": [
           {
             "src": "media/ai-art-control/images/01-velvet-nyc-contact-sheet.webp",
-            "caption": "New York contact sheet · A shared material and silhouette in different light."
+            "caption": "New York contact sheet · Shared velvet material and silhouette across changing daylight and storefronts."
           },
           {
             "src": "media/ai-art-control/images/02-velvet-dumbo-walk.webp",
-            "caption": "DUMBO · Feet, shadows and the uneven surface of the street."
+            "caption": "DUMBO · Grounded foot contact, shadows, and asphalt grain."
           },
           {
             "src": "media/ai-art-control/video/02-velvet-spin-cycle.mp4",
-            "caption": "Spin Cycle · Testing comic timing in a laundromat."
+            "caption": "Spin Cycle · Testing comic timing and fabric consistency in a laundromat."
           },
           {
             "src": "media/ai-art-control/images/03-comfyui-style1-graph.webp",
-            "caption": "ComfyUI · The LoRA loader, sampling path and decode stage."
+            "caption": "ComfyUI · Custom LoRA loader, sampling path, and decode graph."
           }
         ]
       }
     ],
-    "lead": "How do you keep a character recognizable across a city, or a modeled object faithful to its reference?",
-    "text": "I trained LoRAs locally with FLUX and Z-Image-Turbo and built the image workflow in ComfyUI. For the velvet characters, I checked the direction of the nap, the curve of the silhouette and the shadow where each foot meets the pavement."
+    "lead": "How do you keep an AI-generated character recognizable across a city, or reconstruct hard-surface 3D geometry without generative mesh soup?",
+    "text": "I trained local character LoRAs with FLUX and Z-Image-Turbo and built controllable lookdev pipelines in ComfyUI. For the velvet characters, I tracked fabric nap direction, silhouette stability, and ground-contact shadows across shifting New York lighting.\n\nIn parallel, I co-founded Provenance, an AI platform pairing multi-step generative pipelines with a deterministic verification layer so creative output stays consistent and art-directable."
   },
   {
     "slug": "hometopia",
@@ -323,14 +361,24 @@
     "year": "2024",
     "role": "Lead Technical Artist",
     "client": "Hometopia Inc. / Everyrealm",
+    "tracks": [
+      "games",
+      "ai"
+    ],
     "tags": [
       "Game Development",
       "Technical Art",
-      "Tools"
+      "Tools",
+      "Blender",
+      "Unity"
     ],
     "card": "media/hometopia/images/thumbs/bg-01-hometopia.webp",
     "cardSub": "Blender and Unity tools for a building game",
     "metaDescription": "Lead Technical Artist on Hometopia (Steam Early Access 2023, Legacy 1.0 2025): Unity/Blender C# and Python artist tools, shaders, and LOD pipelines.",
+    "jump": [
+      "Tools",
+      "Game"
+    ],
     "links": [
       {
         "label": "View on Steam",
@@ -345,30 +393,30 @@
       {
         "id": "tools",
         "title": "From asset to level",
-        "detail": "The development views show where terrain and foliage meet. The building controls show what a player sees when choosing a piece, placing it and changing the finish.",
+        "detail": "The development views show where terrain and foliage meet. The building controls show what a player sees when choosing a piece, placing it, and swapping finishes.",
         "items": [
           {
             "src": "media/hometopia/images/20-dev-capture.webp",
-            "caption": "Development view · Building tools, terrain and tree placement."
+            "caption": "Unity development view · Modular building tools, terrain, and foliage placement."
           },
           {
             "src": "media/hometopia/images/21-dev-capture.webp",
-            "caption": "Vegetation and rock silhouettes at a distance."
+            "caption": "Vegetation and rock LOD silhouettes tuned for distance readability."
           },
           {
             "src": "media/hometopia/images/10-screenshot.webp",
-            "caption": "The placement palette with a house and garden in view."
+            "caption": "In-game placement palette with exterior architecture and landscaping."
           },
           {
             "src": "media/hometopia/images/03-screenshot.webp",
-            "caption": "The material picker inside a furnished kitchen."
+            "caption": "Runtime material picker inside a furnished kitchen."
           }
         ]
       },
       {
         "id": "game",
         "title": "Inside the build",
-        "detail": "A closer look at the same mix of modular construction, materials and lighting.",
+        "detail": "A closer look at modular construction, surface finishes, and daylight across interiors.",
         "items": [
           {
             "src": "media/hometopia/video/Timeline-1_00000225.mp4",
@@ -380,7 +428,7 @@
           },
           {
             "src": "media/hometopia/images/01-screenshot.webp",
-            "caption": "Street view · The finished facade and landscaping."
+            "caption": "Street view · Finished facade and neighborhood landscaping."
           },
           {
             "src": "media/hometopia/images/19-screenshot.webp",
@@ -390,14 +438,18 @@
       }
     ],
     "lead": "I built tools that took artists’ assets from Blender into a playable neighborhood in Unity.",
-    "text": "At Everyrealm in 2024, I built at least five production tools in C# and Python. My work covered asset ingestion, material setup and levels of detail. A building has to hold up at street level and still read when the camera pulls back across a neighborhood.\n\nThe game entered Early Access in 2023. Its 1.0 release followed in 2025."
+    "text": "At Everyrealm in 2024, I designed the art-to-development pipeline and shipped 5+ custom C# and Python production tools covering Blender-to-Unity asset export, automated material setup, batch LOD/collider generation, and pre-import validation. Every building asset had to hold up at street level while staying performant across multiplayer neighborhoods.\n\nThe game entered Early Access in 2023. Its 1.0 release followed in 2025."
   },
   {
     "slug": "1000deaths",
     "title": "1000 Deaths",
     "year": "2021–2022",
-    "role": "3D Artist / Character Artist",
+    "schemaDate": "2022",
+    "role": "3D Artist",
     "client": "Pariah Interactive",
+    "tracks": [
+      "games"
+    ],
     "tags": [
       "Game Development",
       "Character Art",
@@ -415,7 +467,7 @@
     ],
     "hero": {
       "src": "media/1000-deaths/Capture-1.webp",
-      "caption": "Character study · Two figures framed by the light behind them."
+      "caption": "Character study · Two stylized figures framed against dramatic backlighting."
     },
     "sections": [
       {
@@ -425,29 +477,42 @@
         "items": [
           {
             "src": "media/1000-deaths/MosnterSKin-1.mp4",
-            "caption": "Real-time HLSL organic surface shader & deformation study built for Pariah Interactive’s 1000 Deaths."
+            "caption": "Real-time HLSL organic surface shader and deformation study built for Pariah Interactive’s 1000 Deaths."
           }
         ]
       }
     ],
     "lead": "I modeled and rigged stylized characters for Pariah Interactive’s gravity-shifting platformer.",
-    "text": "The world turns under the player. I worked on shapes that stay readable from changing angles, from the outer contour of the head to the pose of the hands. My character work ran from 2021 to 2022. The game launched on Steam in August 2025."
+    "text": "When gravity rotates mid-jump, every character silhouette has to stay readable from shifting camera angles. From 2021 to 2022, I modeled, UV-unwrapped, weighted, and rigged stylized 3D characters in Blender for real-time engine integration, alongside organic HLSL surface deformation studies. The game launched on Steam in August 2025."
   },
   {
     "slug": "voidclimber",
     "title": "Void Climber",
-    "year": "2025",
+    "year": "2024–2025",
+    "schemaDate": "2025",
     "role": "Technical Artist",
     "client": "FuturePerfect Studio",
-    "studio": "INCworks",
+    "studio": "INCworks (Co-Founder)",
+    "tracks": [
+      "games",
+      "ai"
+    ],
     "tags": [
       "Game Development",
       "Technical Art",
-      "Procedural"
+      "Procedural",
+      "Blender Python"
     ],
     "card": "media/void-climber/images/thumbs/01-Screenshot_-5.webp",
     "cardSub": "Procedural level design in Blender and Python",
     "metaDescription": "Procedural level generation in Blender and Python for FuturePerfect Studio's 2025 Steam roguelike platformer Void Climber across four visual epochs.",
+    "jump": [
+      "Climb",
+      "Kits",
+      "Resources",
+      "Sky",
+      "Detail"
+    ],
     "links": [
       {
         "label": "View on Steam",
@@ -466,7 +531,7 @@
       {
         "id": "climb",
         "title": "From kit to climb",
-        "detail": "A branch or slab can change shape, but the next landing still has to stay within jumping distance. Compare the loose prehistoric pieces with the route through the finished world.",
+        "detail": "A branch or slab can change shape, but the next landing still has to stay within jumping distance. Compare the modular kits with the vertical route through the finished world.",
         "items": [
           {
             "src": "media/void-climber/images/06-Clusters_1_prehistory.webp",
@@ -504,7 +569,7 @@
       {
         "id": "resources",
         "title": "Pickups and platforms",
-        "detail": "Minerals, biomatter and platforms a player can place.",
+        "detail": "Minerals, biomatter, and spawnable traversal platforms placed along valid climb paths.",
         "items": [
           {
             "src": "media/void-climber/images/10-Resources_minerals.webp",
@@ -523,7 +588,7 @@
       {
         "id": "sky",
         "title": "Sky and depth",
-        "detail": "The sky changes the sense of scale above the player. The collapsing void signals what is happening underneath.",
+        "detail": "Procedural skyboxes shift vertical scale above the player while the collapsing void signals danger underneath.",
         "items": [
           {
             "src": "media/void-climber/images/13-Skybox_Procedural_1.webp",
@@ -538,37 +603,37 @@
             "caption": "Collapsing void abyss skybox backdrop."
           },
           {
-            "src": "media/void-climber/images/31-VC_1.0_screenshots-4.webp",
-            "caption": "Shipped Steam 1.0 gameplay capture."
+            "src": "media/void-climber/images/41-HighresScreenshot00072.webp",
+            "caption": "High-resolution environment depth and atmosphere composition."
           }
         ]
       },
       {
         "id": "detail",
-        "title": "Character and world",
-        "detail": "The silhouette from different angles, followed by the character in the wider environment.",
+        "title": "Character and shipped gameplay",
+        "detail": "High-contrast character turnaround passes paired with shipped Steam 1.0 ultrawide captures.",
         "items": [
           {
             "src": "media/void-climber/images/02-Character_full.webp",
-            "caption": "Player character turnaround & readable high-speed silhouette."
+            "caption": "Player character turnaround tuned for high-speed silhouette readability."
           },
           {
             "src": "media/void-climber/images/03-Character_detail_1.webp",
             "caption": "Character material and prop detail pass."
           },
           {
-            "src": "media/void-climber/images/34-VC_1.0_screenshots-6.webp",
-            "caption": "Shipped Steam 1.0 lighting & platforming readability."
+            "src": "media/void-climber/images/31-VC_1.0_screenshots-4.webp",
+            "caption": "Shipped Steam 1.0 capture — vertical platforming readability against the void."
           },
           {
-            "src": "media/void-climber/images/41-HighresScreenshot00072.webp",
-            "caption": "High-res environment composition pass."
+            "src": "media/void-climber/images/34-VC_1.0_screenshots-6.webp",
+            "caption": "Shipped Steam 1.0 capture — traversal lighting and jump-target clarity."
           }
         ]
       }
     ],
-    "lead": "I built modular systems for a climb that changes on every run.",
-    "text": "Four periods of history share the same basic problem. The player has to read the next jump while the world falls away below. I used Blender and Python to assemble clusters of platforms, place resources and vary the sky without losing the rhythm of the climb."
+    "lead": "I built modular Blender and Python level-generation systems for a climb that changes on every run.",
+    "text": "Four periods of history share one gameplay constraint: the player has to read the next jump at high speed while the void collapses below. Working through INCworks Studio ahead of FuturePerfect Studio’s February 2025 Steam 1.0 launch, I built Blender and Python generators that assemble modular platform clusters under jump-distance reachability rules, swap epoch kits per seed, scatter collectible resources, and reshuffle procedural skyboxes for engine handoff."
   },
   {
     "slug": "moncler",
@@ -577,12 +642,19 @@
     "year": "2023",
     "role": "Lead VFX Artist",
     "client": "Moncler",
-    "studio": "INCworks",
+    "collaborator": "Salehe Bembury",
+    "studio": "INCworks (Co-Founder)",
     "director": "Hala Matar",
+    "tracks": [
+      "vfx"
+    ],
     "tags": [
       "Fashion Campaign",
       "VFX",
-      "CG"
+      "CG",
+      "Blender",
+      "SpeedTree",
+      "Nuke"
     ],
     "card": "media/moncler-x-salehe-bembury/images/bg-01-Moncler_SaleheBembury_FW23_0660_VFX_Retouched.webp",
     "cardSub": "A digital forest for print and film",
@@ -606,119 +678,131 @@
     ],
     "hero": {
       "src": "media/moncler-x-salehe-bembury/images/bg-01-Moncler_SaleheBembury_FW23_0660_VFX_Retouched.webp",
-      "caption": "Final composite · The forest behind the campaign portrait."
+      "caption": "Final composite · The CG forest behind the campaign portrait."
     },
     "sections": [
       {
         "id": "print",
         "title": "From texture to street scale",
-        "detail": "The small breaks in the foliage keep the figures distinct. At street scale the same contrast has to read in a glance.",
+        "detail": "Breaks in the foliage keep garment silhouettes distinct up close and readable in a glance on street-scale OOH billboards.",
         "items": [
           {
             "src": "media/moncler-x-salehe-bembury/images/04-Photo-Jul-17-2023-11-42-40-AM-gigapixel-standard-scale-2_00x.webp",
-            "caption": "A closer view of the canopy behind the models."
+            "caption": "Close-up foliage density and atmospheric depth behind the models."
           },
           {
             "src": "media/moncler-x-salehe-bembury/images/01-Photo-Jul-21-2023-9-36-24-PM-gigapixel-standard-scale-2_00x-e1693261685468.webp",
-            "caption": "Street view of the illuminated campaign."
+            "caption": "Street view of the illuminated campaign installation."
           },
           {
             "src": "media/moncler-x-salehe-bembury/images/05-Photo-Jul-17-2023-11-42-25-AM-gigapixel-standard-scale-2_00x.webp",
-            "caption": "The texture of the knitted hat against the bark."
+            "caption": "Knitted garment texture balanced against layered CG bark."
           },
           {
             "src": "media/moncler-x-salehe-bembury/images/06-Photo-Jul-25-2023-9-52-42-AM-gigapixel-standard-scale-2_00x.webp",
-            "caption": "Footwear detail against moss and roots."
+            "caption": "Salehe Bembury footwear detail set against moss and roots."
           },
           {
             "src": "media/moncler-x-salehe-bembury/images/02-Photo-Jul-21-2023-9-36-21-PM-gigapixel-standard-scale-2_00x-e1693261630994.webp",
-            "caption": "The portrait and product image at night."
+            "caption": "Portrait and product outdoor signage at night."
           },
           {
             "src": "media/moncler-x-salehe-bembury/images/07-Photo-Jul-21-2023-9-36-18-PM-gigapixel-standard-scale-2_00x.webp",
-            "caption": "Aerial view of the billboard in its surroundings."
+            "caption": "Aerial view of the billboard in its urban surroundings."
           }
         ]
       }
     ],
-    "lead": "I led the CG environment work for a forest that had to hold up at billboard scale.",
-    "text": "I used SpeedTree for branching and foliage, Blender to arrange and light the forest, and Nuke to bring the atmosphere into the photographic plates. Keeping the layers separate let us adjust haze without losing the edges of the garments."
+    "lead": "I led the CG environment lookdev for a digital forest that had to hold up at billboard scale.",
+    "text": "At INCworks—the studio I co-founded—I generated branching and foliage in SpeedTree, arranged and lit the forest in Blender to complement Salehe Bembury’s outdoor palette, and composited atmospheric depth passes in Nuke. Separating foliage and haze layers let us dial contrast around the garments without losing photographic grit."
   },
   {
     "slug": "realityornot",
     "title": "Reality or Not",
+    "pageTitle": "Reality or Not — UE5 & AI VFX",
     "year": "2023",
     "role": "VFX Artist",
-    "studio": "INCworks",
+    "exhibition": "Le Fresnoy · Cultura Bologna",
+    "studio": "INCworks (Co-Founder)",
     "director": "Cécile B. Evans",
+    "tracks": [
+      "vfx",
+      "ai"
+    ],
     "tags": [
       "Film",
       "VFX",
       "AI",
-      "Unreal Engine 5"
+      "Unreal Engine 5",
+      "MetaHuman"
     ],
     "card": "media/cecile-b-evans-reality-or-not/images/thumbs/bg-01-REALITY-OR-NOT-STILL-13-2.webp",
     "cardSub": "Cécile B. Evans · Animation and real-time VFX",
     "metaDescription": "AI-assisted character animation (ControlNet, EbSynth) and Unreal Engine 5 VFX by Mitchell Craft for Cécile B. Evans's 2023 film \"Reality or Not\".",
+    "jump": [
+      "Transfer",
+      "Factory",
+      "Performers"
+    ],
     "links": [
       {
         "label": "Le Fresnoy",
         "url": "https://www.lefresnoy.net/en/exposition/1952/oeuvre/2004/"
       },
       {
-        "label": "Cultura Bologna",
+        "label": "Cultura Bologna (IT)",
         "url": "https://www.culturabologna.it/lang/it/events/cecile-b-evans-reality-or-not"
       }
     ],
     "hero": {
       "src": "media/cecile-b-evans-reality-or-not/video/01-SC1SH5.mp4",
-      "caption": "A live performance seen through the layered interface of the film."
+      "caption": "Live performance framed through the layered interface of the film."
     },
     "sections": [
       {
         "id": "transfer",
         "title": "Character transfer",
-        "detail": "I used ControlNet and EbSynth to carry a drawn treatment across live-action movement. The challenge was holding the character’s outline between frames.",
+        "detail": "I used ControlNet and EbSynth to transfer a hand-drawn look onto live-action plates, anchoring keyframe guidance to suppress temporal flicker across camera cuts.",
         "items": [
           {
             "src": "media/cecile-b-evans-reality-or-not/video/03-MLSC2-SH6-Prores.mp4",
-            "caption": "ML sits beside a stone figure in the courtyard."
+            "caption": "ControlNet + EbSynth sequence · ML sits beside a stone figure in the courtyard."
           }
         ]
       },
       {
         "id": "factory",
         "title": "The flooded environment",
-        "detail": "In Unreal Engine 5, I staged the Anti-Verity Factory around the circular collider. Compare the dry lighting pass with the flooded sequence.",
+        "detail": "In Unreal Engine 5, I staged and lit the Anti-Verity Factory around a circular collider, pairing dry-pass global illumination with animated water refraction for the flood sequence.",
         "items": [
           {
             "src": "media/cecile-b-evans-reality-or-not/images/02-AVF_noflood.00_00_15_12.Still005.webp",
-            "caption": "Lighting study of the facility before the flood."
+            "caption": "UE5 dry lighting study of the facility before the flood."
           },
           {
             "src": "media/cecile-b-evans-reality-or-not/video/06-AVF_flood.mp4",
-            "caption": "The flooded collider in Unreal Engine 5."
+            "caption": "The flooded collider rendered in Unreal Engine 5."
           },
           {
             "src": "media/cecile-b-evans-reality-or-not/video/05-AVF1_4k-prores.mp4",
-            "caption": "Butterflies cross the foreground of a live-action plate."
+            "caption": "CG butterflies integrated across the foreground of a live-action plate."
           }
         ]
       },
       {
         "id": "performers",
         "title": "Digital performers",
-        "detail": "I built MetaHuman assets for the Collective of Renders, a fictional pop group. The shared styling makes the differences in their movement easier to see.",
+        "detail": "I customized MetaHuman rigs and shared styling for the Collective of Renders, a fictional pop group, so subtle differences in motion-captured gesture stayed readable.",
         "items": [
           {
             "src": "media/cecile-b-evans-reality-or-not/video/09-CoR-Scene-2-with-grain.mp4",
-            "caption": "Collective of Renders · The digital performers inside the facility."
+            "caption": "Collective of Renders · MetaHuman performers inside the facility."
           }
         ]
       }
     ],
-    "lead": "I worked across three visual worlds for Cécile B. Evans’s film about students who leave a reality show’s script behind.",
-    "text": "The students move between a drawn character, a flooded research facility and a group of digital performers. Each world needed its own way of carrying a human performance into the image."
+    "lead": "I architected three visual pipelines—AI style transfer, Unreal Engine 5 environments, and MetaHuman performers—for Cécile B. Evans’s film.",
+    "text": "Through INCworks Studio, I built the technical pipelines linking a drawn AI-transferred character, a flooded Unreal Engine 5 research facility, and a group of MetaHuman performers. Each world solved a different challenge in carrying live human performance into CG."
   },
   {
     "slug": "miumiu",
@@ -727,23 +811,29 @@
     "year": "2024",
     "role": "VFX Artist",
     "client": "Miu Miu",
-    "studio": "INCworks",
+    "venue": "Palais d’Iéna · Paris Fashion Week",
+    "studio": "INCworks (Co-Founder)",
     "director": "Cécile B. Evans",
+    "tracks": [
+      "vfx"
+    ],
     "tags": [
       "Fashion",
       "VFX",
-      "3D Animation"
+      "3D Animation",
+      "Houdini",
+      "Blender"
     ],
     "card": "media/miu-miu-fall-winter-2024/images/bg-01-429753658_18425388745049890_4814345837404597800_n-topaz-enhance-2x.webp",
     "cardSub": "RECEPTION! · A runway installation in Paris",
-    "metaDescription": "3D VFX and procedural particle animations by Mitchell Craft (INCworks) for Cécile B. Evans's film \"RECEPTION!\" at Miu Miu Fall/Winter 2024 in Paris.",
+    "metaDescription": "3D VFX and procedural particle flocking by Mitchell Craft (INCworks) for Cécile B. Evans’s RECEPTION! at Miu Miu FW24 in Paris.",
     "links": [
       {
         "label": "Fall/Winter 2024 show",
         "url": "https://www.miumiu.com/us/en/miumiu-club/fashion-shows/fw24-fashion-show.html"
       },
       {
-        "label": "Flocking in the Director’s Cut · 7∶10",
+        "label": "Flocking in the Director’s Cut · 7:10",
         "url": "https://www.youtube.com/watch?v=V8d6T4rRZ1U&t=430s"
       },
       {
@@ -762,56 +852,62 @@
       {
         "id": "flock",
         "title": "The flock and the room",
-        "detail": "Compare the short simulation with the way the particles wrap around the installed screens.",
+        "detail": "Compare the procedural particle simulation with how the flocking mass wraps around the installed LED towers.",
         "items": [
           {
             "src": "media/miu-miu-fall-winter-2024/video/02-MAIN-SECTION.mp4",
-            "caption": "The static pours down the center aisle and gathers into a column."
+            "caption": "Procedural static pours down the center aisle and gathers into a column."
           },
           {
             "src": "media/miu-miu-fall-winter-2024/images/04-miumiunux_color.1280.1280.webp",
-            "caption": "Static surrounds the audience across the installation."
+            "caption": "Particle static surrounds the audience across the runway space."
           },
           {
             "src": "media/miu-miu-fall-winter-2024/video/03-52702927_1107548220373089_5220130859166115193_n.mp4",
-            "caption": "Vertical study · The flock closes around the title."
+            "caption": "Vertical study · The flocking simulation closes around the title."
           },
           {
             "src": "media/miu-miu-fall-winter-2024/video/04-316617052_3616096215299665_4094932517025216200_n.mp4",
-            "caption": "Vertical study · Particles cross the tiers of benches."
+            "caption": "Vertical study · Particles cross the tiers of seating."
           }
         ]
       },
       {
         "id": "installation",
         "title": "Inside the installation",
-        "detail": "The placement of each screen changes how much of a face or gesture the audience can see.",
+        "detail": "Multi-face screen placement shapes how each figure and particle wave reads from across the room.",
         "items": [
           {
             "src": "media/miu-miu-fall-winter-2024/images/02-miumiunux_color.1280.1280-1.webp",
-            "caption": "Screen towers inside the Palais d’Iéna."
+            "caption": "LED screen towers inside the Palais d’Iéna."
           },
           {
             "src": "media/miu-miu-fall-winter-2024/images/03-miumiunux_color.1280.1280-2.webp",
-            "caption": "The speaker appears on separate faces of the display."
+            "caption": "The speaker split across separate display faces."
           },
           {
             "src": "media/miu-miu-fall-winter-2024/images/01-429665158_18425388733049890_8523237369486914783_n.webp",
-            "caption": "The translator’s desk, reflected in the surface below."
+            "caption": "The translator’s desk reflected across the floor surface."
           }
         ]
       }
     ],
-    "lead": "I made digital static flock like starlings across the screens of Miu Miu’s Fall/Winter 2024 show.",
-    "text": "In Cécile B. Evans’s RECEPTION!, a translator’s memories escape into the architecture. I built 3D sequences and a procedural particle simulation for the installation at the Palais d’Iéna. The particles had to gather into a recognizable mass and then break apart across separate screens.",
+    "lead": "I made digital static flock like starlings across the screens of Miu Miu’s Fall/Winter 2024 Paris Fashion Week show.",
+    "text": "For Cécile B. Evans’s RECEPTION! installation at the Palais d’Iéna during Paris Fashion Week, I built 3D sequences and a procedural boids particle simulation in Blender and Houdini through INCworks Studio. Each sequence was mapped for multi-face LED screen towers so static could coalesce into a moving mass and fracture across separate architectural planes.",
     "youtubeStart": 430
   },
   {
     "slug": "ultraman",
     "title": "Ultraman Connection",
+    "pageTitle": "Ultraman Connection — UE5 Virtual Production",
     "year": "2022",
     "role": "Lead Unreal Artist",
-    "client": "Elevate Pictures / Iceberg Theory",
+    "client": "Tsuburaya Productions",
+    "production": "Elevate Pictures / Iceberg Theory",
+    "tracks": [
+      "games",
+      "vfx"
+    ],
     "tags": [
       "Virtual Production",
       "Unreal Engine 5",
@@ -822,45 +918,50 @@
     "metaDescription": "Lead Unreal Artist Mitchell Craft architected the Blender-to-UE5 virtual production pipeline and environments for Tsuburaya's Ultraman Connection.",
     "hero": {
       "src": "media/ultraman-connection/image13.webp",
-      "caption": "Hangar detail · The red fighter seen through a set of narrow windows."
+      "caption": "Hangar detail · Fighter craft viewed through modular observation windows in Unreal Engine 5."
     },
     "sections": [
       {
         "id": "sets",
         "title": "Two live sets",
-        "detail": "The hangar uses physical repetition to establish scale. In the command center, animated displays carry the movement.",
+        "detail": "The hangar establishes scale through instanced architecture. In the command center, animated emissive displays drive motion independently of the room geometry.",
         "items": [
           {
             "src": "media/ultraman-connection/image33.webp",
-            "caption": "Hangar floor · Repeated fighter modules sit under the same overhead lighting rig."
+            "caption": "Hangar floor · Modular fighter bays under real-time overhead lighting rigs."
           },
           {
             "src": "media/ultraman-connection/image38-e1681494273877.webp",
-            "caption": "Command center · The planetary display and side panels are independent of the room geometry."
+            "caption": "Command center · Real-time holographic planetary display and decoupled UI panels."
           }
         ]
       }
     ],
-    "lead": "I built the Blender-to-Unreal pipeline for a live broadcast set.",
-    "text": "As Lead Unreal Artist, I brought animation from Blender into Unreal Engine 5 and assembled modular hangars, displays and lighting rigs. The set had to render during the broadcast. Keeping the lighting and holographic displays adjustable in Unreal let the crew change the scene without waiting for a new offline render."
+    "lead": "I architected the Blender-to-Unreal Engine 5 pipeline for a live-rendered virtual production broadcast set.",
+    "text": "As Lead Unreal Artist with Elevate Pictures on Tsuburaya’s Ultraman Connection, I designed the Blender-to-Unreal Engine 5 animation and asset-interchange pipeline and assembled modular hangars, real-time lighting rigs, and animated UI displays. Decoupling lighting and holographic Sequencer controls in Unreal let the broadcast crew adjust cameras and staging live without waiting for offline re-renders."
   },
   {
     "slug": "elena",
     "title": "Elena Velez",
-    "subtitle": "YR003 — HOW'S MY DRIVING?",
+    "subtitle": "YR003 — How’s My Driving?",
     "year": "2023",
     "role": "VFX Artist",
     "client": "Elena Velez",
-    "studio": "INCworks",
+    "studio": "INCworks (Co-Founder)",
     "director": "C Prinz",
+    "tracks": [
+      "vfx",
+      "ai"
+    ],
     "tags": [
       "Fashion",
       "AI",
+      "Blender",
       "NYFW"
     ],
     "card": "media/elena-velez-yr-003-how-s-my-driving/images/bg-01-elena-hero-clean.webp",
     "cardSub": "Depth projection for New York Fashion Week",
-    "metaDescription": "AI imagery, depth maps, and Blender 3D VFX by Mitchell Craft (INCworks) for Elena Velez's 8-screen AW23 NYFW film \"YR003 — HOW'S MY DRIVING?\"",
+    "metaDescription": "AI imagery, depth-map projection, and Blender 3D VFX by Mitchell Craft (INCworks) for Elena Velez’s 8-screen AW23 NYFW runway film.",
     "links": [
       {
         "label": "Ophelia & Company",
@@ -881,54 +982,72 @@
     },
     "sections": [
       {
+        "id": "projection",
+        "title": "Depth-mapped projection",
+        "detail": "Generated plates were separated into depth layers in Blender so foreground vehicles, concrete structures, and sky move with true 3D parallax across the eight-screen runway.",
+        "items": [
+          {
+            "src": "media/elena-velez-yr-003-how-s-my-driving/images/01-depth-projection-still.webp",
+            "caption": "Still frame · Depth-projected brutalist concrete backdrop behind the truck and model."
+          }
+        ]
+      },
+      {
         "id": "formats",
         "title": "One sequence, two frames",
-        "detail": "Follow the figure and the vehicle through the same sequence in the wide and vertical cuts.",
+        "detail": "Follow the figure and the vehicle through synchronized widescreen and vertical deliverables.",
         "layout": "formats",
         "items": [
           {
             "src": "media/elena-velez-yr-003-how-s-my-driving/video/05-Elena_Cutdown_8.mp4",
-            "caption": "Widescreen cut · The surrounding space changes the same movement."
+            "caption": "Widescreen cut · Surrounding architecture reframes the camera push."
           },
           {
             "src": "media/elena-velez-yr-003-how-s-my-driving/video/04-Elena_Cutdown_8_9x16.mp4",
-            "caption": "The vertical cut centers the figure and machine."
+            "caption": "Vertical cut · Centers the figure and machine for tall screens."
           }
         ]
       },
       {
         "id": "vertical",
         "title": "Portrait studies",
-        "detail": "The crop pulls the viewer closer to the textures, from the folds of cloth to the edge of a silhouette.",
+        "detail": "Tighter vertical framing isolates garment texture, silhouette edges, and industrial depth.",
         "items": [
           {
             "src": "media/elena-velez-yr-003-how-s-my-driving/video/02-Elena_Cutdown_1_9x16.mp4",
-            "caption": "The camera closes in on the face and fabric."
+            "caption": "Close framing on face, hood, and fabric."
           },
           {
             "src": "media/elena-velez-yr-003-how-s-my-driving/video/03-Elena_Cutdown_6_9x16.mp4",
-            "caption": "A figure crosses a dark industrial space."
+            "caption": "Figure crossing a dark industrial horizon."
           }
         ]
       }
     ],
-    "lead": "I turned generated images into spaces a camera could move through for an eight-screen runway film.",
-    "text": "I projected images from Stable Diffusion and DALL·E onto geometry in Blender. Depth maps separated foreground and background. As the camera pushed in, nearby forms passed the viewer faster than the landscape behind them."
+    "lead": "I turned generated images into 3D spaces a camera could move through for an eight-screen NYFW runway film.",
+    "text": "Working with director C Prinz through INCworks Studio, I projected Stable Diffusion and DALL·E plates onto displacement geometry in Blender using depth maps to separate foreground trucks, concrete structures, and sky planes. Synchronized 16:9 and 9:16 master renders gave the eight-screen runway installation true 3D parallax as cameras pushed through each scene."
   },
   {
     "slug": "procedural",
     "title": "Procedural Tools & Systems",
     "year": "2022–Present",
+    "schemaDate": "2022",
     "role": "Technical Artist",
+    "studio": "INCworks (Co-Founder)",
+    "tracks": [
+      "games",
+      "ai"
+    ],
     "tags": [
       "Technical Tools",
       "Blender",
       "Procedural",
-      "Houdini"
+      "Houdini",
+      "Python"
     ],
     "card": "media/procedural-works/images/thumbs/01-inc-procedural-RainGrass4-optimized.webp",
     "cardSub": "Artist controls for landscapes and motion",
-    "metaDescription": "Custom procedural 3D tools and animation systems in Blender Geometry Nodes, Python, Houdini, and Unreal Engine for generative environments and asset pipelines.",
+    "metaDescription": "Custom procedural 3D tools and animation systems in Blender Geometry Nodes, Python, and Houdini for controllable environments and motion.",
     "links": [
       {
         "label": "TopoForm study",
@@ -947,23 +1066,22 @@
       {
         "id": "wind",
         "title": "RainGrass",
-        "detail": "Move the slider to compare the open clearing with a denser band of windblown grass. These are two rendered variations of the field.",
-        "layout": "compare",
+        "detail": "Two procedural RainGrass field variations showing how Geometry Nodes density and wind-direction inputs shift clearings and canopy flow without hand-placing blades.",
         "items": [
           {
             "src": "media/procedural-works/images/01-inc-procedural-RainGrass4-optimized.webp",
-            "caption": "RainGrass · A green clearing opens between dense tufts."
+            "caption": "RainGrass Variation A · Open clearing carved between dense grass tufts."
           },
           {
             "src": "media/procedural-works/images/02-inc-procedural-RainGrass2-optimized.webp",
-            "caption": "RainGrass · Wind reveals a lighter band across the vegetation."
+            "caption": "RainGrass Variation B · Directional wind field sweeping a lighter band across the canopy."
           }
         ]
       },
       {
         "id": "scattering",
         "title": "Scattering and timing",
-        "detail": "From woodland spacing to the rhythm of repeated shapes.",
+        "detail": "From terrain-aware woodland instancing to rule-driven kinetic animation.",
         "items": [
           {
             "src": "media/procedural-works/video/03-incworks-procedural-woods60001-0250.mp4",
@@ -975,17 +1093,17 @@
           },
           {
             "src": "media/procedural-works/images/03-inc-procedural-image29-compressed.webp",
-            "caption": "A dense stand of trees follows the steep edge of the terrain."
+            "caption": "Slope-masked tree scattering along steep terrain contours."
           },
           {
             "src": "media/procedural-works/images/04-inc-procedural-0018-optimized.webp",
-            "caption": "A field of yellow forms viewed from above."
+            "caption": "Top-down procedural clustering and color-variation pass."
           }
         ]
       }
     ],
     "lead": "I build tools that let artists change a landscape or a movement without rebuilding it by hand.",
-    "text": "I use Geometry Nodes, Python and Houdini to expose controls for density, timing and silhouette. For a forest, that means being able to adjust the spacing between trees while keeping the camera and terrain in place."
+    "text": "Through INCworks and independent R&D, I use Blender Geometry Nodes, Python, and Houdini to expose clean artist controls for density, wind direction, timing, and silhouette—letting teams art-direct entire forests or kinetic systems while keeping cameras and terrain locked."
   },
   {
     "slug": "lakings",
@@ -993,15 +1111,20 @@
     "year": "2023",
     "role": "Lead VFX Artist",
     "client": "LA Kings / AEG",
-    "studio": "INCworks",
+    "studio": "INCworks (Co-Founder)",
+    "tracks": [
+      "vfx",
+      "games"
+    ],
     "tags": [
       "Sports",
       "Virtual Production",
-      "Volumetric Capture"
+      "Volumetric Capture",
+      "Unreal Engine"
     ],
     "card": "media/la-kings-jumbotron/images/thumbs/02-3.webp",
     "cardSub": "Volumetric capture for Crypto.com Arena",
-    "metaDescription": "Lead VFX Artist Mitchell Craft built Unreal Engine environments, physics sims, and volumetric LA Kings player animations with Yoom for Crypto.com Arena.",
+    "metaDescription": "Lead VFX Artist Mitchell Craft built Unreal Engine environments, Niagara sims, and volumetric LA Kings sequences with YOOM for Crypto.com Arena.",
     "links": [
       {
         "label": "Behind the scenes with YOOM",
@@ -1022,43 +1145,43 @@
     ],
     "hero": {
       "src": "media/la-kings-jumbotron/video/01-inc-lakings-Yoomxlakings-Gifcomp-2K-1-Compressed.mp4",
-      "caption": "Unreal Engine arena jumbotron reel combining YOOM on-ice volumetric captures with fluid and ice simulations."
+      "caption": "Unreal Engine arena jumbotron reel combining YOOM on-ice volumetric captures with Niagara fluid and ice simulations."
     },
     "sections": [
       {
         "id": "arena",
-        "title": "From performance to playback",
-        "detail": "The rim light separates the player from the background. The ice carries the reflection of the moving figure.",
+        "title": "From volumetric capture to arena & billboard playback",
+        "detail": "High-contrast rim lighting isolates volumetric player meshes against dark arena space, while real-time ice reflections and Niagara sims tie every move to the rink.",
         "items": [
           {
             "src": "media/la-kings-jumbotron/images/02-3.webp",
-            "caption": "A player emerges from the dark background of the arena."
+            "caption": "Rim-lit volumetric player mesh emerging against dark arena fog."
           },
           {
             "src": "media/la-kings-jumbotron/images/03-1.webp",
-            "caption": "The blade meets the ice and scatters droplets."
+            "caption": "Stick-driven Niagara fluid and ice-spray simulation at blade contact."
           },
           {
             "src": "media/la-kings-jumbotron/images/01-Sequence-01.00_00_20_05.Still001.webp",
-            "caption": "Light catches the goal through drifting mist."
+            "caption": "Volumetric mist and specular lighting rig framing the goal net."
           },
           {
             "src": "media/la-kings-jumbotron/images/04-C031_1284-1382-52322.webp",
-            "caption": "Reverse angle on the player and ice surface."
+            "caption": "Real-time reflective ice shader pass from a reverse camera angle."
           },
           {
             "src": "media/la-kings-jumbotron/images/05-6.webp",
-            "caption": "Liquid metal spreads across the goal crease."
+            "caption": "Liquid-metal shader transition spreading across the goal crease."
           },
           {
             "src": "media/la-kings-jumbotron/images/06-dustin-brown-billboard.webp",
-            "caption": "Dustin Brown’s jersey retirement on the anamorphic LED billboard in downtown Los Angeles."
+            "caption": "Anamorphic 3D LED billboard adaptation for Dustin Brown’s jersey retirement in downtown Los Angeles."
           }
         ]
       }
     ],
-    "lead": "I built the digital rink around YOOM’s volumetric recordings of the LA Kings.",
-    "text": "YOOM captured the players on ice. I brought those performances into Unreal Engine and built the environments, props and lighting around them. The timing of the splashes comes from the movement of the stick across the ice."
+    "lead": "I built the Unreal Engine digital rink, Niagara sims, and anamorphic LED adaptations around YOOM’s volumetric captures.",
+    "text": "YOOM captured LA Kings players on ice as volumetric performances. Through INCworks Studio, I ingested those volumetric meshes into Unreal Engine, built the digital rink, reflective ice shaders, and dramatic lighting, and drove Niagara fluid and ice simulations from stick movement. I also adapted the 3D pipeline for Dustin Brown’s jersey-retirement anamorphic LED billboard in downtown Los Angeles."
   },
   {
     "slug": "megan",
@@ -1066,19 +1189,24 @@
     "subtitle": "Cobra",
     "year": "2023",
     "role": "VFX Artist",
-    "studio": "INCworks",
+    "studio": "INCworks (Co-Founder) · with ThermoNuclear",
     "director": "Douglas Bernardt",
+    "tracks": [
+      "vfx"
+    ],
     "tags": [
       "Music Video",
       "VFX",
-      "3D"
+      "3D",
+      "Unreal Engine",
+      "Blender"
     ],
     "card": "media/megan-thee-stallion-cobra/images/thumbs/bg-01-megan-thee-stallion-cobra-tgj-1.webp",
     "cardSub": "Cobra · Environments and snake animation",
-    "metaDescription": "3D VFX, custom environments, and 3D snake animation by Mitchell Craft (INCworks & ThermoNuclear) for Megan Thee Stallion's \"Cobra\" music video.",
+    "metaDescription": "3D VFX, CG forest environments, and snake animation by Mitchell Craft (INCworks & ThermoNuclear) for Megan Thee Stallion’s Cobra video.",
     "links": [
       {
-        "label": "Cobra · Watch from 0∶43",
+        "label": "Cobra · Watch from 0:43",
         "url": "https://www.youtube.com/watch?v=DOZNRoL0310&t=43s"
       },
       {
@@ -1096,35 +1224,40 @@
     "youtubeStart": 43,
     "hero": {
       "src": "media/megan-thee-stallion-cobra/images/bg-01-megan-thee-stallion-cobra-tgj-1.webp",
-      "caption": "Cobra · Production still from the forest sequence. The video below opens at 0∶43."
+      "caption": "Cobra · Production still from the forest sequence. The video below opens at 0:43."
     },
     "sections": [],
-    "lead": "I built CG environments and animated snakes for the video for “Cobra.”",
-    "text": "Working with INCworks and ThermoNuclear, I matched the lighting of the live-action plates in Unreal Engine and Blender. The serpent needed to feel like it occupied the same space as the performer. I composited the extensions and animation in After Effects."
+    "lead": "I built CG forest environments and animated 3D snakes for Megan Thee Stallion’s “Cobra.”",
+    "text": "Working with director Douglas Bernardt alongside INCworks Studio and ThermoNuclear, I built CG forest set extensions in Unreal Engine and Blender and animated the 3D serpent to match the live-action plate lighting, contact shadows, and camera motion before final compositing in After Effects."
   },
   {
     "slug": "bmth",
     "title": "Bring Me The Horizon",
     "subtitle": "AmEN!",
     "year": "2023",
-    "role": "VFX Artist",
-    "studio": "INCworks",
+    "role": "Character & VFX Artist",
+    "studio": "INCworks (Co-Founder)",
     "director": "Weston Allen",
+    "tracks": [
+      "vfx"
+    ],
     "tags": [
       "Music Video",
       "VFX",
-      "Character Animation"
+      "Character Animation",
+      "Blender",
+      "ZBrush"
     ],
     "card": "media/bring-me-the-horizon-amen/images/thumbs/bg-01-uzi_scoials1.webp",
     "cardSub": "AmEN! · Character animation and compositing",
-    "metaDescription": "Custom 3D Lil Uzi Vert character creation, animation, and VFX by Mitchell Craft (INCworks) for Bring Me The Horizon's \"AmEN!\" video, dir. Weston Allen.",
+    "metaDescription": "3D Lil Uzi Vert digital double, rigging, animation, and VFX by Mitchell Craft (INCworks) for Bring Me The Horizon’s AmEN! video.",
     "links": [
       {
-        "label": "Character · 1∶18",
+        "label": "Character · 1:18",
         "url": "https://www.youtube.com/watch?v=2TjcPpasesA&t=78s"
       },
       {
-        "label": "Wafer sequence · 0∶56",
+        "label": "Wafer sequence · 0:56",
         "url": "https://www.youtube.com/watch?v=2TjcPpasesA&t=56s"
       },
       {
@@ -1136,67 +1269,79 @@
       "2TjcPpasesA"
     ],
     "hero": {
-      "src": "media/bring-me-the-horizon-amen/images/05-uzi_scoials2.webp",
-      "caption": "Character study · The crimson robe and emissive eyes against a dark background."
+      "src": "media/bring-me-the-horizon-amen/images/01-AmenScreenshot_49.webp",
+      "caption": "AmEN! · Close-up of the custom 3D Lil Uzi Vert digital double with emissive eyes in the final cut."
     },
     "sections": [
       {
         "id": "character",
         "title": "The character in motion",
-        "detail": "From full-body silhouette to the close-up in the final cut.",
+        "detail": "Final transformed clip at 1:18 paired with full-body and portrait lookdev studies of the horns and simulated robe.",
         "items": [
           {
             "src": "media/bring-me-the-horizon-amen/video/02-Uzi-Clip.mp4",
-            "caption": "The character’s transformation in the finished sequence, at 1∶18 in the official video."
+            "caption": "Digital double transformation in the finished cut, at 1:18 in the official video."
+          },
+          {
+            "src": "media/bring-me-the-horizon-amen/images/05-uzi_scoials2.webp",
+            "caption": "Portrait lookdev · Crimson robe cloth folds and emissive eye contrast."
           },
           {
             "src": "media/bring-me-the-horizon-amen/images/04-uzi_scoials3.webp",
-            "caption": "Full figure · The silhouette of the horns and robe."
-          },
-          {
-            "src": "media/bring-me-the-horizon-amen/images/01-AmenScreenshot_49.webp",
-            "caption": "The glowing eyes hold their shape as the camera moves in."
+            "caption": "Full figure · Horned silhouette tuned to read in dark lighting."
           }
         ]
       },
       {
         "id": "pov",
         "title": "Inside the mouth",
-        "detail": "For a second sequence I mapped Daryl Palumbo’s performance onto a communion wafer. The camera follows it into the mouth.",
+        "detail": "For a second sequence I tracked and UV-projected Daryl Palumbo’s face performance onto a communion wafer as the camera follows it into the mouth.",
         "items": [
           {
             "src": "media/bring-me-the-horizon-amen/video/01-Daryl1.mp4",
-            "caption": "Daryl Palumbo’s face follows the wafer from the tongue into the throat."
+            "caption": "Daryl Palumbo’s face tracked onto the wafer from tongue to throat."
           },
           {
             "src": "media/bring-me-the-horizon-amen/images/02-AmenScreenshot_47.webp",
-            "caption": "The projected face framed by the inside of the mouth."
+            "caption": "Projected face performance framed inside the mouth."
           },
           {
             "src": "media/bring-me-the-horizon-amen/images/03-AmenScreenshot_23.webp",
-            "caption": "The performer’s point of view during the transformation."
+            "caption": "Performer POV during the transformation sequence."
           }
         ]
       }
     ],
-    "lead": "I sculpted, rigged and animated Lil Uzi Vert’s digital double for “AmEN!”",
-    "text": "The silhouette had to read in a dark room, so I kept the horns sharp against the background and used the glowing eyes as a focal point. The robe adds a second layer of movement as the character leans toward the camera.",
+    "lead": "I sculpted, rigged, and animated Lil Uzi Vert’s 3D digital double for “AmEN!”",
+    "text": "Through INCworks Studio, I sculpted, rigged, and animated Lil Uzi Vert’s digital double in Blender and ZBrush, layering cloth simulation on the crimson robe and high-contrast emissive eyes so the horned silhouette read cleanly in dark grading. For a second sequence, I tracked and UV-projected Daryl Palumbo’s performance onto a communion wafer entering the mouth.",
     "youtubeStart": 78
   },
   {
-    "slug": "misc",
+    "slug": "pitstop",
     "title": "PITSTOP",
     "subtitle": "Album promos",
     "year": "2022",
     "role": "Creative Direction, Typography, Animation",
+    "client": "Pressure Fit & David Ben-Porat",
+    "studio": "INCworks (Co-Founder)",
+    "tracks": [
+      "vfx"
+    ],
     "tags": [
       "Music",
       "Animation",
-      "Typography"
+      "Typography",
+      "Blender"
     ],
     "card": "media/pitstop-album-promos/images/poster.jpg",
     "cardSub": "Three album teasers in motion",
-    "metaDescription": "Three animated teasers for PITSTOP by Pressure Fit and David Ben-Porat. Creative direction, typography and animation by Mitchell Craft.",
+    "metaDescription": "Three animated 3D teasers for PITSTOP by Pressure Fit and David Ben-Porat. Creative direction, typography, and Blender animation by Mitchell Craft.",
+    "links": [
+      {
+        "label": "INCworks Studio",
+        "url": "https://incworks.studio/projects/"
+      }
+    ],
     "hero": {
       "src": "media/pitstop-album-promos/video/01-incworks-Missing-One-2-optimized.mp4",
       "caption": "Missing One · Pink lettering sits low against a field of floating rocks."
@@ -1205,20 +1350,20 @@
       {
         "id": "tracks",
         "title": "FRAME and Analogue Remote",
-        "detail": "Two more treatments for the album, from soft forms to polished chrome.",
+        "detail": "Two more 3D motion-type treatments for the album rollout, moving from soft architectural forms to polished chrome.",
         "items": [
           {
             "src": "media/pitstop-album-promos/video/02-incworks-Frame-3-optimized.mp4",
-            "caption": "FRAME · The title moves with a soft figure as the pink studio opens onto grass."
+            "caption": "FRAME · Title motion tracks a soft figure as the pink studio opens onto grass."
           },
           {
             "src": "media/pitstop-album-promos/video/03-incworks-Analogue-Remote-3-1-optimized.mp4",
-            "caption": "Analogue Remote · Curved yellow type echoes a car racing toward the camera."
+            "caption": "Analogue Remote · Curved yellow typography echoes a car racing toward camera."
           }
         ]
       }
     ],
-    "lead": "I designed a different world for each of three tracks by Pressure Fit and David Ben-Porat.",
-    "text": "I worked with the musicians on the visual direction, animation and typography for the album rollout. The artist names stay recognizable across the set, while the lettering changes color, scale and placement with the mood of each track."
+    "lead": "I designed a distinct 3D world and motion-type treatment for each of three tracks by Pressure Fit and David Ben-Porat.",
+    "text": "Working with musicians Pressure Fit and David Ben-Porat through INCworks Studio, I led creative direction, 3D environment animation in Blender, and custom motion typography for the album rollout. Artist naming stays recognizable across the trio while letterform materials, scale, and camera motion adapt to each track."
   }
 ]

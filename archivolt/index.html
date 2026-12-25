@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Archivolt — Private by architecture.</title>
-<meta name="description" content="Archivolt is an offline-first, AES-256-GCM encrypted library for photos, 16 GB videos, visual references and annotated PDFs on iPhone and iPad. No accounts, no telemetry, no subscriptions.">
+<meta name="description" content="Offline-first, AES-256-GCM encrypted iOS library for photos, 16 GB videos, visual references, and PDFs. Zero telemetry and no subscriptions.">
 <meta name="theme-color" content="#111111">
 <link rel="canonical" href="https://mitchellcraft.net/archivolt/">
 <meta property="og:type" content="website">
@@ -18,10 +18,24 @@
 <meta name="twitter:image" content="https://mitchellcraft.net/archivolt/og-icon.png">
 <link rel="icon" href="/archivolt/icon-64.png" type="image/png">
 <link rel="apple-touch-icon" href="/archivolt/og-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&display=swap">
+<link rel="preload" href="/media/flower-field/fonts/SpaceGrotesk-Variable.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="/archivolt/styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Archivolt",
+  "operatingSystem": "iOS 18+",
+  "applicationCategory": "UtilitiesApplication",
+  "url": "https://mitchellcraft.net/archivolt/",
+  "description": "Offline-first, AES-256-GCM encrypted library for photos, 16 GB videos, visual references, and annotated PDFs on iPhone and iPad.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -31,10 +45,10 @@
     <a class="brand" href="/archivolt/"><img src="/archivolt/icon-64.png" alt="" width="28" height="28">Archivolt</a>
     <nav aria-label="Primary">
       <ul>
-        <li class="hide-sm"><a href="/archivolt/security/">Security</a></li>
-        <li class="hide-sm"><a href="/archivolt/privacy/">Privacy</a></li>
+        <li><a href="/archivolt/security/">Security</a></li>
+        <li><a href="/archivolt/privacy/">Privacy</a></li>
         <li><a href="/archivolt/support/">Support</a></li>
-        <li><a class="btn primary small" href="#download">Download</a></li>
+        <li><a class="btn primary small" href="#availability">Status</a></li>
       </ul>
     </nav>
   </div>
@@ -47,9 +61,8 @@
         <span class="eyebrow">iOS 18+ · SWIFT 6 · ZERO TELEMETRY · NO SUBSCRIPTIONS</span>
         <h1>Private by architecture.</h1>
         <p class="lede">Archivolt is an offline-first, AES-256-GCM encrypted library for your photos, 16&nbsp;GB videos, visual references and annotated PDFs. No account to create. No server to trust. Your library lives on your device — and only there.</p>
-        <div class="cta-row" id="download">
-          <!-- TODO: replace with live App Store URL -->
-          <span class="btn primary large is-coming-soon" aria-disabled="true">Coming Soon on the App Store — <span class="sub">Free · $14.99 Pro once</span></span>
+        <div class="cta-row" id="availability">
+          <a class="btn primary large" href="mailto:mitchellcraft1@gmail.com?subject=Archivolt%20App%20Store%20Launch%20Notification">Coming Soon on the App Store — <span class="sub">Request launch notice</span></a>
           <a class="btn large" href="/archivolt/security/">Read the Security Contract →</a>
         </div>
       </div>
@@ -122,7 +135,7 @@
         <div class="cell">
           <span class="label brass">Recover</span>
           <h3>Portable Encrypted Backups</h3>
-          <p>Create verified <code>.stillroombackup</code> archives you can store anywhere, and restore them with your recovery key on any device.</p>
+          <p>Create verified <code>.stillroombackup</code> archives (named after Archivolt’s original development title, Stillroom) you can store anywhere and restore with your recovery key on any device.</p>
         </div>
         <div class="cell">
           <span class="label">Scale</span>

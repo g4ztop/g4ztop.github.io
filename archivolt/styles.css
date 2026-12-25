@@ -1,5 +1,12 @@
 /* Archivolt — shared design system. No frameworks, no JS, no trackers. */
 
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("/media/flower-field/fonts/SpaceGrotesk-Variable.ttf") format("truetype");
+  font-weight: 300 700;
+  font-display: swap;
+}
+
 :root {
   --bg: #111111;
   --surface: #171717;
@@ -181,8 +188,9 @@ details > *:not(summary) { margin-top: 14px; }
   .wrap { padding: 0 18px; }
   section { padding: 64px 0; }
   .grid.cols-2 { grid-template-columns: 1fr; }
-  .nav ul { gap: 16px; }
-  .nav ul li.hide-sm { display: none; }
+  .nav { height: auto; min-height: 64px; flex-wrap: wrap; padding: 10px 0; gap: 10px 16px; }
+  .nav ul { gap: 12px 16px; flex-wrap: wrap; }
+  .nav ul a { font-size: 0.86rem; }
   .cta-row .btn { width: 100%; }
   .card { padding: 24px; }
 }

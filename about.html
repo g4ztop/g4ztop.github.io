@@ -3,20 +3,25 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
   <title>About — Mitchell Craft</title>
-  <meta name="description" content="Mitchell Craft is a creative technologist at Google on YouTube’s Effects team, working across AI-assisted production, Blender, real-time graphics and creative tools.">
+  <meta name="description" content="Mitchell Craft is a NYC Creative Technologist on Google’s YouTube Effects team with nearly 10 years in AI art direction, real-time 3D, and VFX.">
   <link rel="canonical" href="https://mitchellcraft.net/about.html">
   <meta property="og:title" content="About — Mitchell Craft">
-  <meta property="og:description" content="Mitchell Craft is a creative technologist at Google on YouTube’s Effects team, working across AI-assisted production, Blender, real-time graphics and creative tools.">
-  <meta property="og:type" content="website">
+  <meta property="og:description" content="Creative Technologist on YouTube Effect Maker at Google, co-founder of INCworks Studio and Provenance, and creator of TopoForm. Nearly 10 years in AI + 3D.">
+  <meta property="og:type" content="profile">
   <meta property="og:url" content="https://mitchellcraft.net/about.html">
-  <meta property="og:image" content="https://mitchellcraft.net/media/procedural-works/images/01-inc-procedural-RainGrass4-optimized.webp">
+  <meta property="og:image" content="https://mitchellcraft.net/media/portfolio/about-social.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Procedural RainGrass study by Mitchell Craft">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "ProfilePage",
     "url": "https://mitchellcraft.net/about.html",
+    "description": "Curriculum vitae, background, and independent ventures of Mitchell Craft, Creative Technologist in New York City.",
     "mainEntity": {
       "@type": "Person",
       "@id": "https://mitchellcraft.net/#person",
@@ -29,6 +34,18 @@
         { "@type": "CollegeOrUniversity", "name": "Tulane University" },
         { "@type": "CollegeOrUniversity", "name": "Virginia Commonwealth University School of the Arts" }
       ],
+      "knowsAbout": [
+        "Creative Technology",
+        "YouTube Effect Maker",
+        "AI Art Direction",
+        "Real-Time 3D Pipelines",
+        "Blender Python & bmesh",
+        "Unreal Engine 5",
+        "Unity",
+        "Houdini",
+        "Agentic Workflows & Verification",
+        "FLUX & Z-Image-Turbo LoRA"
+      ],
       "sameAs": [
         "https://www.linkedin.com/in/mitchell-c-1a5757141/",
         "https://github.com/g4ztop",
@@ -40,76 +57,10 @@
   </script>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
-  <link rel="stylesheet" href="style.css?v=cb04b30dd2">
-  <style>
-    .about-name { font-size: clamp(42px, 5.5vw, 80px); line-height: 1; letter-spacing: -.055em; }
-    .about-left .about-title-line { font-size: 16px; color: #c9c8c6; margin: 12px 0; }
-    .about-left .about-contact {
-      display: flex;
-      flex-flow: row wrap;
-      gap: 0 20px;
-      margin: 0 0 24px;
-      padding: 0 0 12px;
-      border-top: 0;
-      border-bottom: 1px solid #292929;
-    }
-    .about-left .about-contact a, #print-resume {
-      display: inline-flex;
-      align-items: center;
-      min-height: 44px;
-      font-size: 14px;
-      color: #d4d4d4;
-    }
-    .about-left .about-contact .email { flex-basis: 100%; gap: 8px; color: #f5f2e8; font-size: 16px; }
-    .about-left .about-contact .print-site, #print-resume[hidden] { display: none; }
-    #print-resume { background: none; border: none; font-family: inherit; cursor: pointer; }
-    .about-main a, #print-resume { text-decoration: underline; text-decoration-color: #777; text-underline-offset: 4px; }
-    .about-main a:hover, #print-resume:hover { color: #fff; text-decoration-color: currentColor; }
-    .about-bio p { max-width: 52ch; font-size: 16px; color: #c7c7c7; line-height: 1.55; }
-    .about-bio a, .cv-detail a { color: #f5f2e8; }
-    .recognition p { font-size: 14px; line-height: 1.6; color: #d4d4d4; }
-    .about-main .cv-section-title { margin-bottom: 8px; color: #b8c5b1; border-color: #383838; }
-    .cv-item { grid-template-columns: 88px 1fr; padding: 18px 0; border-color: #232323; }
-    .cv-role { font-size: 16px; line-height: 1.4; color: #f5f2e8; }
-    .cv-company { font-size: 14px; line-height: 1.6; }
-    .about-main .cv-scope { font-size: 14px; margin-top: 6px; }
-    .about-main { padding-top: 84px; }
-    .about-left { top: 84px; }
-    @media (max-height: 850px), (max-width: 1080px) { .about-left { position: static; } }
-    @media (max-width: 480px) {
-      .cv-item { grid-template-columns: 1fr; gap: 6px; }
-      .cv-meta:empty { display: none; }
-      .about-left .about-contact { column-gap: 16px; }
-    }
-    @page { margin: 0.45in; }
-    @media print {
-      html, body.about-page, .about-main * { background: white; color: #111 !important; box-shadow: none; }
-      .about-page .nav-desktop, .about-page .mobile-header, .about-page .mobile-menu, .about-page .site-footer,
-      .about-bio, #print-resume, .about-left .about-contact a:not(.email, .print-site), .email span { display: none !important; }
-      .about-page .about-main { padding: 0; }
-      .about-grid { display: block; }
-      .about-left { position: static; }
-      .about-name { font-size: 25pt; letter-spacing: -.035em; }
-      .about-left .about-title-line { margin: 0; font-size: 11pt; }
-      .about-main a { text-decoration: none; }
-      .about-left .about-contact { margin: 0 0 9pt; padding: 0; border: none; }
-      .about-left .about-contact a.email, .about-left .about-contact .print-site { display: inline; font-size: 10pt; min-height: 0; }
-      .recognition, .cv-section { margin-bottom: 10pt; }
-      .recognition p { font-size: 9.5pt; }
-      .about-main .cv-section-title { padding-bottom: 3pt; margin-bottom: 3pt; border-color: #777; font-size: 8pt; }
-      .cv-item { grid-template-columns: 82pt 1fr; padding: 5pt 0; border: 0; gap: 0; break-inside: avoid; }
-      .cv-role, .cv-company { display: inline; font-size: 10pt; line-height: 1.2; }
-      .cv-role { font-weight: 600; }
-      .cv-company::before { content: ' / '; }
-      .about-main .cv-scope { max-width: none; font-size: 9.5pt; margin: 1pt 0 0; line-height: 1.3; }
-      .cv-year { font-size: 9pt; }
-      .software-list { display: block; padding: 0; line-height: 1.2; }
-      .software-list span { font-size: 9pt; padding: 0; border: none; }
-      .software-list span:not(:last-child)::after { content: ' · '; }
-    }
-  </style>
+  <link rel="preload" href="media/flower-field/fonts/SpaceGrotesk-Variable.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="style.css?v=15e5ad24b4">
 </head>
-<body class="about-page">
+<body id="top" class="about-page">
 
   <!-- Desktop Navigation -->
   <nav class="nav-desktop" aria-label="Main">
@@ -124,7 +75,7 @@
   <!-- Mobile Header -->
   <header class="mobile-header">
     <a href="/" class="mobile-site-name">Mitchell Craft</a>
-    <button class="burger" id="burger" aria-label="Toggle menu">
+    <button class="burger" id="burger" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobileMenu">
       <span></span><span></span><span></span>
     </button>
   </header>
@@ -145,19 +96,19 @@
       <!-- LEFT: Bio -->
       <div class="about-left">
         <h1 class="about-name">Mitchell Craft</h1>
-        <p class="about-title-line">Creative Technologist · New York City</p>
+        <p class="about-title-line">Creative Technologist · AI + 3D Production · New York City (Since 2017)</p>
         <div class="about-contact">
           <a class="email" href="mailto:mitchell.a.craft@gmail.com">mitchell.a.craft@gmail.com <span aria-hidden="true">↗</span></a>
-          <a href="https://www.linkedin.com/in/mitchell-c-1a5757141/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          <a href="https://github.com/g4ztop" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a class="print-keep" href="https://www.linkedin.com/in/mitchell-c-1a5757141/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="print-url">: linkedin.com/in/mitchell-c-1a5757141</span></a>
+          <a class="print-keep" href="https://github.com/g4ztop" target="_blank" rel="noopener noreferrer">GitHub<span class="print-url">: github.com/g4ztop</span></a>
           <a href="https://www.instagram.com/murchellcruft/" target="_blank" rel="noopener noreferrer">Instagram</a>
           <button type="button" id="print-resume" hidden>Print résumé</button>
           <a class="print-site" href="https://mitchellcraft.net/">mitchellcraft.net</a>
         </div>
         <div class="about-bio" data-review-id="about-bio">
-          <p>I make tools for artists. At Google, I build interactive effects and starter templates for <a href="projects/effectmaker.html">YouTube Effect Maker</a> and shape the visual style of Make with AI.</p>
-          <p>At Everyrealm, I built tools that brought artwork from Blender into <a href="projects/hometopia.html">Hometopia</a>. I also co-founded INCworks Studio, where I worked on CG forests for <a href="projects/moncler.html">Moncler</a> and a flocking simulation for <a href="projects/miumiu.html">Miu Miu</a>.</p>
-          <p>In my own practice, I explore how much control an artist can keep while automating a process. <a href="projects/ai-art-control.html">TopoForm</a> uses Python to reconstruct hard-surface objects in Blender. I also co-founded Provenance, where we build checks into AI workflows.</p>
+          <p>I make tools for artists. At Google, I build interactive effects, all 41 starter templates, and AI-assisted creation workflows for <a href="projects/effectmaker.html">YouTube Effect Maker</a> and shape the visual style guardrails of Make with AI.</p>
+          <p>At Everyrealm, I architected art-to-development pipelines bringing assets from Blender into <a href="projects/hometopia.html">Hometopia</a> in Unity. I also co-founded INCworks Studio, delivering 3D/VFX campaigns and procedural environments for <a href="projects/moncler.html">Moncler</a>, <a href="projects/miumiu.html">Miu Miu</a>, <a href="projects/voidclimber.html">Void Climber</a>, and <a href="projects/realityornot.html">Cécile B. Evans</a>.</p>
+          <p>In my independent practice, I focus on artist control inside automated pipelines: <a href="projects/ai-art-control.html#topoform">TopoForm</a> reconstructs hard-surface meshes in Blender using deterministic Python and bmesh (zero generative 3D), and at <a href="projects/ai-art-control.html">Provenance</a> we build deterministic verification layers into multi-step AI workflows.</p>
         </div>
         <section class="recognition">
           <h2 class="cv-section-title">Recognition</h2>
@@ -176,7 +127,7 @@
             <div class="cv-detail">
               <p class="cv-role">Creative Technologist</p>
               <p class="cv-company">Google · <a href="projects/effectmaker.html">YouTube Effect Maker</a></p>
-              <p class="cv-scope">Build camera effects, playable templates and AI tools for YouTube creators.</p>
+              <p class="cv-scope">Build interactive camera effects, all 41 starter templates, real-time graphics tools, and AI-assisted production workflows for YouTube creators.</p>
             </div>
           </div>
 
@@ -185,7 +136,7 @@
             <div class="cv-detail">
               <p class="cv-role">Lead Technical Artist</p>
               <p class="cv-company">Everyrealm · <a href="projects/hometopia.html">Hometopia</a></p>
-              <p class="cv-scope">Built 5+ C# and Python tools for artists working in Blender and Unity.</p>
+              <p class="cv-scope">Designed end-to-end art-to-development pipelines and shipped 5+ custom C# and Python production tools for Blender and Unity.</p>
             </div>
           </div>
 
@@ -194,7 +145,7 @@
             <div class="cv-detail">
               <p class="cv-role">Technical Artist (Contract)</p>
               <p class="cv-company">YouTube via InfoObjects</p>
-              <p class="cv-scope">Prototyped camera effects and shaders for YouTube’s Effects team.</p>
+              <p class="cv-scope">Delivered shader and effect prototyping and production pipeline support for YouTube’s Effects ecosystem.</p>
             </div>
           </div>
 
@@ -202,8 +153,8 @@
             <div class="cv-meta"><span class="cv-year">2022–2024</span></div>
             <div class="cv-detail">
               <p class="cv-role">3D/VFX Technical Artist &amp; Co-Founder</p>
-              <p class="cv-company"><a href="https://incworks.studio/projects/">INCworks Studio</a></p>
-              <p class="cv-scope">Produced visual effects for <a href="projects/miumiu.html">Miu Miu</a>, <a href="projects/moncler.html">Moncler</a>, <a href="projects/elena.html">Elena Velez</a>, <a href="projects/megan.html">Megan Thee Stallion</a>, <a href="projects/bmth.html">Bring Me The Horizon</a> and the <a href="projects/lakings.html">LA Kings</a>.</p>
+              <p class="cv-company"><a href="https://incworks.studio/projects/" target="_blank" rel="noopener noreferrer">INCworks Studio</a></p>
+              <p class="cv-scope">Co-founded commercial 3D/VFX studio delivering campaigns, films, and procedural game systems for <a href="projects/miumiu.html">Miu Miu</a>, <a href="projects/moncler.html">Moncler</a>, <a href="projects/elena.html">Elena Velez</a>, <a href="projects/realityornot.html">Reality or Not</a>, <a href="projects/voidclimber.html">Void Climber</a>, <a href="projects/megan.html">Megan Thee Stallion</a>, <a href="projects/bmth.html">Bring Me The Horizon</a>, and the <a href="projects/lakings.html">LA Kings</a>.</p>
             </div>
           </div>
 
@@ -212,7 +163,7 @@
             <div class="cv-detail">
               <p class="cv-role">Lead Unreal Artist</p>
               <p class="cv-company">Elevate · <a href="projects/ultraman.html">Ultraman Connection</a></p>
-              <p class="cv-scope">Designed the Blender-to-Unreal Engine 5 animation pipeline for live broadcasts.</p>
+              <p class="cv-scope">Architected the Blender-to-Unreal Engine 5 animation pipeline for live-rendered virtual production broadcasts.</p>
             </div>
           </div>
 
@@ -221,7 +172,7 @@
             <div class="cv-detail">
               <p class="cv-role">3D Artist</p>
               <p class="cv-company">Pariah Interactive · <a href="projects/1000deaths.html">1000 Deaths</a></p>
-              <p class="cv-scope">Modeled, rigged and integrated stylized characters for a 3D platformer.</p>
+              <p class="cv-scope">Modeled, rigged, and integrated stylized characters for a gravity-shifting 3D platformer.</p>
             </div>
           </div>
 
@@ -230,7 +181,7 @@
             <div class="cv-detail">
               <p class="cv-role">Instructor of Digital Arts</p>
               <p class="cv-company">Tulane University</p>
-              <p class="cv-scope">Taught undergraduate digital art, 3D modeling and creative coding.</p>
+              <p class="cv-scope">Taught undergraduate digital arts, 3D modeling, and creative coding while completing MFA.</p>
             </div>
           </div>
 
@@ -239,7 +190,7 @@
             <div class="cv-detail">
               <p class="cv-role">Video Editor &amp; Motion Graphics Designer</p>
               <p class="cv-company">Glossy.tv</p>
-              <p class="cv-scope">Edited commercials and directed motion graphics, post-production and color grading.</p>
+              <p class="cv-scope">Edited commercial video and directed motion graphics, post-production, and color grading.</p>
             </div>
           </div>
 
@@ -248,7 +199,7 @@
             <div class="cv-detail">
               <p class="cv-role">3D Artist &amp; Animator (Freelance)</p>
               <p class="cv-company">CrossPlatform Design</p>
-              <p class="cv-scope">Visualized Richmond’s sewer system with CAD and GIS data and Cinema 4D fluid simulations.</p>
+              <p class="cv-scope">Built 3D CAD/GIS landscapes and Cinema 4D fluid simulations for Richmond’s Sewage and Water Board.</p>
             </div>
           </div>
 
@@ -257,7 +208,39 @@
             <div class="cv-detail">
               <p class="cv-role">VR Video Technician (Freelance)</p>
               <p class="cv-company">VArtisans LLC</p>
-              <p class="cv-scope">Stitched 8K VR footage and built interactive ride elements in Unity.</p>
+              <p class="cv-scope">Stitched 8K/16K 360° VR footage and built Cinema 4D assets and interactive Unity ride controls.</p>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="cv-section">
+          <h2 class="cv-section-title">Independent Ventures &amp; Open Source</h2>
+
+          <div class="cv-item">
+            <div class="cv-meta"><span class="cv-year">Active</span></div>
+            <div class="cv-detail">
+              <p class="cv-role">Co-Founder</p>
+              <p class="cv-company"><a href="projects/ai-art-control.html">Provenance</a></p>
+              <p class="cv-scope">AI platform combining multi-step generative pipelines with a deterministic verification layer.</p>
+            </div>
+          </div>
+
+          <div class="cv-item">
+            <div class="cv-meta"><span class="cv-year">Open Source</span></div>
+            <div class="cv-detail">
+              <p class="cv-role">Creator</p>
+              <p class="cv-company"><a href="projects/ai-art-control.html#topoform">TopoForm</a></p>
+              <p class="cv-scope">Procedural Python/bmesh Blender image-to-3D hard-surface plugin built with zero generative 3D.</p>
+            </div>
+          </div>
+
+          <div class="cv-item">
+            <div class="cv-meta"><span class="cv-year">Active</span></div>
+            <div class="cv-detail">
+              <p class="cv-role">Creator</p>
+              <p class="cv-company">Mobile-First 3D Painting App</p>
+              <p class="cv-scope">Browser-based mobile 3D painting application authored in Three.js and GLSL.</p>
             </div>
           </div>
 
@@ -305,9 +288,12 @@
             <span>Three.js</span>
             <span>GLSL</span>
             <span>TypeScript</span>
-            <span>FLUX / Z-Image-Turbo LoRA</span>
-            <span>Blender MCP</span>
             <span>p5.js</span>
+            <span>Blender MCP</span>
+            <span>FLUX / Z-Image-Turbo LoRA</span>
+            <span>Agentic Workflows &amp; Verification</span>
+            <span>Multi-Provider Model Routing</span>
+            <span>API-Driven Generative Video</span>
           </div>
         </div>
 
@@ -317,13 +303,15 @@
   </main>
 
   <!-- Footer -->
-  <footer class="site-footer">
+  <footer class="site-footer" id="contact">
     <a href="mailto:mitchell.a.craft@gmail.com">mitchell.a.craft@gmail.com</a>
-    <span class="footer-sep">·</span>
-    <a href="https://www.instagram.com/murchellcruft/" target="_blank" rel="noopener noreferrer">@murchellcruft</a>
+    <a href="https://www.linkedin.com/in/mitchell-c-1a5757141/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    <a href="https://github.com/g4ztop" target="_blank" rel="noopener noreferrer">GitHub</a>
+    <a href="https://www.instagram.com/murchellcruft/" target="_blank" rel="noopener noreferrer">Instagram</a>
+    <a href="#top">Back to top ↑</a>
   </footer>
 
-  <script src="script.js?v=cb04b30dd2"></script>
+  <script src="script.js?v=15e5ad24b4"></script>
   <script>
     const printButton = document.getElementById('print-resume');
     if (typeof window.print === 'function') {

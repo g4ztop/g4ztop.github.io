@@ -203,10 +203,16 @@ function rowRatio(row) {
 }
 
 // ─── HTML ─────────────────────────────────────────────────────────────────────
-const assetVersion = require('node:crypto').createHash('sha256')
-  .update(['style.css', 'script.js', 'media/archive/archive.js', 'media/archive/archive.css']
-    .map(f => fs.readFileSync(path.join(__dirname, f),'utf8')).join('\n'))
-  .digest('hex').slice(0,10);
+const crypto = require('node:crypto');
+const sharedVersion = crypto.createHash('sha256')
+  .update(fs.readFileSync(path.join(__dirname, 'style.css'), 'utf8'))
+  .update(fs.readFileSync(path.join(__dirname, 'script.js'), 'utf8'))
+  .update(fs.readFileSync(path.join(__dirname, 'webgl-fx.js'), 'utf8'))
+  .digest('hex').slice(0, 10);
+const archiveVersion = crypto.createHash('sha256')
+  .update(['media/archive/archive.js', 'media/archive/archive.css']
+    .map(f => fs.readFileSync(path.join(__dirname, f), 'utf8')).join('\n'))
+  .digest('hex').slice(0, 10);
 
 function renderItem(item) {
   const url = `https://www.instagram.com/p/${item.shortcode}/`;
@@ -256,11 +262,22 @@ function buildPage(items) {
   const jumpLinks = years.map(year => `<a href="#year-${year}">${year}</a>`).join('');
   const options = years.map(year => `<option value="year-${year}">${year}</option>`).join('');
 
+  const archiveSchema = JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: 'Archive — Mitchell Craft',
+    description,
+    url: 'https://mitchellcraft.net/archive',
+    author: { '@type': 'Person', '@id': 'https://mitchellcraft.net/#person', name: 'Mitchell Craft', url: 'https://mitchellcraft.net/' },
+    mainEntity: { '@type': 'ImageGallery', name: 'Instagram Archive', numberOfItems: items.length }
+  }, null, 2).replace(/</g, '\\u003c');
+
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
   <title>Archive — Mitchell Craft</title>
   <meta name="description" content="${description}">
   <link rel="canonical" href="https://mitchellcraft.net/archive">
@@ -272,8 +289,11 @@ function buildPage(items) {
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
-  <link rel="stylesheet" href="style.css?v=${assetVersion}">
-  <link rel="stylesheet" href="media/archive/archive.css?v=${assetVersion}">
+  <link rel="stylesheet" href="style.css?v=${sharedVersion}">
+  <link rel="stylesheet" href="media/archive/archive.css?v=${archiveVersion}">
+  <script type="application/ld+json">
+${archiveSchema}
+  </script>
 </head>
 <body id="archive-top" class="archive-page">
 
@@ -290,7 +310,7 @@ function buildPage(items) {
   <!-- Mobile Header -->
   <header class="mobile-header">
     <a href="/" class="mobile-site-name">Mitchell Craft</a>
-    <button class="burger" id="burger" aria-label="Toggle menu">
+    <button class="burger" id="burger" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobileMenu">
       <span></span>
       <span></span>
       <span></span>
@@ -298,13 +318,13 @@ function buildPage(items) {
   </header>
 
   <!-- Mobile Menu -->
-  <div class="mobile-menu" id="mobileMenu">
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile">
     <ul>
       <li><a href="work.html">Work</a></li>
-      <li><a href="/archive">Archive</a></li>
+      <li><a href="/archive" aria-current="page">Archive</a></li>
       <li><a href="about.html">About</a></li>
     </ul>
-  </div>
+  </nav>
 
   <main>
     <header class="archive-intro">
@@ -330,14 +350,16 @@ ${grid}
   </main>
 
   <!-- Footer -->
-  <footer class="site-footer">
+  <footer class="site-footer" id="contact">
     <a href="mailto:mitchell.a.craft@gmail.com">mitchell.a.craft@gmail.com</a>
-    <span class="footer-sep">·</span>
-    <a href="https://instagram.com/murchellcruft" target="_blank" rel="noopener noreferrer">@murchellcruft</a>
+    <a href="https://www.linkedin.com/in/mitchell-c-1a5757141/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    <a href="https://github.com/g4ztop" target="_blank" rel="noopener noreferrer">GitHub</a>
+    <a href="https://www.instagram.com/murchellcruft/" target="_blank" rel="noopener noreferrer">Instagram</a>
+    <a href="#archive-top">Back to top ↑</a>
   </footer>
 
-  <script src="media/archive/archive.js?v=${assetVersion}"></script>
-  <script src="script.js?v=${assetVersion}"></script>
+  <script src="media/archive/archive.js?v=${archiveVersion}"></script>
+  <script src="script.js?v=${sharedVersion}"></script>
 </body>
 </html>
 `;

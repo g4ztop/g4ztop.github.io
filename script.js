@@ -1,10 +1,69 @@
 document.addEventListener('DOMContentLoaded', () => {
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  // ─── Work discipline filter ─────────────────────────────────────
+  const filterBar = document.querySelector('.work-filters');
+  if (filterBar) {
+    filterBar.hidden = false;
+    const buttons = [...filterBar.querySelectorAll('button[data-track]')];
+    const cards = [...document.querySelectorAll('.collection .card')];
+    const collections = [...document.querySelectorAll('.collection')];
+
+    const applyTrack = (track, updateUrl = false) => {
+      for (const btn of buttons) {
+        btn.setAttribute('aria-pressed', String(btn.dataset.track === track));
+      }
+      for (const card of cards) {
+        const list = (card.dataset.tracks || '').split(/\s+/).filter(Boolean);
+        card.hidden = track !== 'all' && !list.includes(track);
+      }
+      for (const section of collections) {
+        const visible = section.querySelectorAll('.card:not([hidden])').length;
+        section.hidden = visible === 0;
+        const badge = section.querySelector('.section-count');
+        if (badge) {
+          if (!badge.dataset.defaultText) badge.dataset.defaultText = badge.textContent;
+          badge.textContent = track === 'all' ? badge.dataset.defaultText : `${visible} ${visible === 1 ? 'project' : 'projects'}`;
+        }
+      }
+      if (updateUrl && location.protocol !== 'file:') {
+        const next = new URL(location.href);
+        if (track === 'all') next.searchParams.delete('track');
+        else next.searchParams.set('track', track);
+        history.replaceState(history.state, '', next);
+      }
+    };
+
+    filterBar.addEventListener('click', e => {
+      const btn = e.target.closest('button[data-track]');
+      if (!btn || btn.getAttribute('aria-pressed') === 'true') return;
+      applyTrack(btn.dataset.track, true);
+    });
+
+    const initial = new URL(location.href).searchParams.get('track');
+    if (initial && buttons.some(b => b.dataset.track === initial)) {
+      applyTrack(initial, false);
+    }
+  }
+
+  // ─── YouTube origin sync for localhost/staging previews ─────────
+  const films = document.querySelectorAll('main iframe[src^="https://www.youtube.com/embed/"]');
+  if (location.protocol.startsWith('http')) {
+    for (const film of films) {
+      try {
+        const u = new URL(film.src);
+        if (u.searchParams.get('origin') !== location.origin) {
+          u.searchParams.set('origin', location.origin);
+          film.src = u.toString();
+        }
+      } catch (_) {}
+    }
+  }
+
   // Start with native poster controls. Playing, scrolling or leaving a clip
   // never opts a visitor into another video, even after closing the viewer.
   const players = [...document.querySelectorAll('main video')];
-  const films = document.querySelectorAll('main iframe[src^="https://www.youtube.com/embed/"]');
   function pauseVideos(except) {
     // Send the command only to the embedded players, never the new lightbox.
     for (const film of films) {
@@ -43,10 +102,10 @@ document.addEventListener('DOMContentLoaded', () => {
     players.forEach(video => visible.observe(video));
   }
 
-  // Without scripting both images remain fully visible.
-  const range = document.querySelector('#wind-slider');
-  if (range) {
-    const section = range.closest('.compare');
+  // Generic progressive-enhancement compare slider with direct pointer drag.
+  document.querySelectorAll('.compare').forEach(section => {
+    const range = section.querySelector('input[type="range"]');
+    if (!range) return;
     range.parentElement.hidden = false;
     section.classList.add('interactive');
     const update = () => {
@@ -54,29 +113,63 @@ document.addEventListener('DOMContentLoaded', () => {
       range.setAttribute('aria-valuetext', range.value + '% of the second study');
     };
     range.addEventListener('input', update);
-    update();
-  }
-
-  // ─── Lazy-load images ───────────────────────────────────────────
-  const images = document.querySelectorAll('.card-img img, .proj-hero img, .proj-gallery img, .ig-item img');
-
-  const imgObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (!entry.isIntersecting) return;
-      const img = entry.target;
-      img.addEventListener('load', () => img.classList.add('loaded'));
-      img.addEventListener('error', () => {
-        img.classList.add('image-unavailable');
+    const gallery = section.querySelector('.proj-gallery');
+    if (gallery) {
+      let dragging = false;
+      const setFromPointer = e => {
+        const rect = gallery.getBoundingClientRect();
+        const pct = Math.max(0, Math.min(100, Math.round(((e.clientX - rect.left) / rect.width) * 100)));
+        range.value = String(pct);
+        update();
+      };
+      gallery.addEventListener('pointerdown', e => {
+        dragging = true;
+        gallery.setPointerCapture?.(e.pointerId);
+        setFromPointer(e);
       });
-      // Trigger load (src already set in HTML; this handles cached images too)
-      if (img.complete && img.naturalWidth) {
-        img.classList.add('loaded');
-      }
-      imgObserver.unobserve(img);
-    });
-  }, { rootMargin: '200px' });
+      gallery.addEventListener('pointermove', e => { if (dragging) setFromPointer(e); });
+      gallery.addEventListener('pointerup', () => { dragging = false; });
+      gallery.addEventListener('pointercancel', () => { dragging = false; });
+    }
+    update();
+  });
 
-  images.forEach(img => imgObserver.observe(img));
+  // ─── Image error fallback marker ────────────────────────────────
+  document.querySelectorAll('.card-img img, .proj-hero img, .proj-gallery img, .ig-item img').forEach(img => {
+    img.addEventListener('error', () => img.classList.add('image-unavailable'));
+  });
+
+  // ─── Mobile burger menu ─────────────────────────────────────────
+  const burger     = document.getElementById('burger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  let closeMobileMenu = () => {};
+
+  if (burger && mobileMenu) {
+    const setMenu = isOpen => {
+      burger.classList.toggle('open', isOpen);
+      mobileMenu.classList.toggle('open', isOpen);
+      burger.setAttribute('aria-expanded', String(isOpen));
+      burger.setAttribute('aria-controls', 'mobileMenu');
+      mobileMenu.inert = !isOpen;
+      mobileMenu.setAttribute('aria-hidden', String(!isOpen));
+    };
+    closeMobileMenu = () => setMenu(false);
+    setMenu(false);
+    document.body.classList.add('menu-ready');
+    burger.addEventListener('click', () => {
+      setMenu(!burger.classList.contains('open'));
+    });
+
+    // Close menu when a link is tapped
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        setMenu(false);
+      });
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && burger.classList.contains('open')) { setMenu(false); burger.focus(); }
+    });
+  }
 
   // ─── Gallery lightbox ───────────────────────────────────────────
   const allMedia = Array.from(
@@ -94,12 +187,12 @@ document.addEventListener('DOMContentLoaded', () => {
     overlay.setAttribute('aria-label', 'Media viewer');
     overlay.hidden = true;
     overlay.innerHTML = `
-      <button class="lightbox-close" aria-label="Close">&times;</button>
-      <button class="lightbox-nav lightbox-prev" aria-label="Previous">&#8592;</button>
+      <button class="lightbox-close" type="button" aria-label="Close">&times;</button>
+      <button class="lightbox-nav lightbox-prev" type="button" aria-label="Previous">&#8592;</button>
       <div class="lightbox-stage"></div>
-      <button class="lightbox-nav lightbox-next" aria-label="Next">&#8594;</button>
+      <button class="lightbox-nav lightbox-next" type="button" aria-label="Next">&#8594;</button>
       <div class="lightbox-count"></div>
-      <a class="lightbox-link" target="_blank" rel="noopener" hidden>View on Instagram &#8599;</a>`;
+      <a class="lightbox-link" target="_blank" rel="noopener noreferrer" hidden>View on Instagram &#8599;</a>`;
     document.body.appendChild(overlay);
 
     const stage  = overlay.querySelector('.lightbox-stage');
@@ -115,6 +208,7 @@ document.addEventListener('DOMContentLoaded', () => {
       url.searchParams.set('autoplay', '0');
       url.searchParams.set('rel', '0');
       url.searchParams.delete('mute');
+      if (location.protocol.startsWith('http')) url.searchParams.set('origin', location.origin);
       return url.toString();
     };
 
@@ -178,8 +272,11 @@ document.addEventListener('DOMContentLoaded', () => {
       if (post) link.href = post;
     };
 
+    const backgroundNodes = () => document.querySelectorAll('body > nav, body > main, body > footer, body > .mobile-header, body > .skip-work');
+
     // Build the navigation list from the current filter.
     const open = (source, trigger) => {
+      closeMobileMenu();
       galleryMedia = allMedia.filter(el => !el.closest('[hidden]'));
       single = galleryMedia.length < 2;
       overlay.querySelectorAll('.lightbox-nav').forEach(btn => { btn.hidden = single; });
@@ -188,14 +285,15 @@ document.addEventListener('DOMContentLoaded', () => {
       show(galleryMedia.indexOf(source));
       overlay.hidden = false;
       document.body.classList.add('lightbox-open');
-      document.querySelectorAll('body > nav:not(.mobile-menu), body > main, body > footer, body > .mobile-header, body > .skip-work').forEach(el => { el.inert = true; });
+      backgroundNodes().forEach(el => { el.inert = true; });
       overlay.querySelector('.lightbox-close').focus();
     };
 
     const close = () => {
       overlay.hidden = true;
       document.body.classList.remove('lightbox-open');
-      document.querySelectorAll('body > nav:not(.mobile-menu), body > main, body > footer, body > .mobile-header, body > .skip-work').forEach(el => { el.inert = false; });
+      backgroundNodes().forEach(el => { el.inert = false; });
+      if (mobileMenu) mobileMenu.inert = !mobileMenu.classList.contains('open');
       stage.replaceChildren();
       if (lastFocus) lastFocus.focus({preventScroll:true});
     };
@@ -206,8 +304,10 @@ document.addEventListener('DOMContentLoaded', () => {
         const section = el.closest('.compare');
         const index = [...section.querySelectorAll('.proj-gallery img')].indexOf(el);
         const button = section.querySelectorAll('.compare-control button')[index];
-        button.setAttribute('aria-label', 'Expand ' + button.textContent.trim() + ' ' + el.alt);
-        button.addEventListener('click', () => open(el, button));
+        if (button) {
+          button.setAttribute('aria-label', 'Expand ' + button.textContent.trim() + ' ' + el.alt);
+          button.addEventListener('click', () => open(el, button));
+        }
         return;
       }
       if (['iframe', 'video'].includes(el.tagName.toLowerCase())) {
@@ -234,7 +334,8 @@ document.addEventListener('DOMContentLoaded', () => {
     overlay.addEventListener('click', e => {
       if (e.target.closest('.lightbox-next')) show(current + 1);
       else if (e.target.closest('.lightbox-prev')) show(current - 1);
-      else if (!e.target.closest('.lightbox-stage')) close();
+      else if (e.target.closest('.lightbox-close')) close();
+      else if (!e.target.closest('.lightbox-stage, .lightbox-link, .lightbox-count')) close();
     });
 
     document.addEventListener('keydown', e => {
@@ -249,36 +350,6 @@ document.addEventListener('DOMContentLoaded', () => {
       else if (e.target.matches('video')) return;
       else if (e.key === 'ArrowRight' && !single) show(current + 1);
       else if (e.key === 'ArrowLeft' && !single) show(current - 1);
-    });
-  }
-
-  // ─── Mobile burger menu ─────────────────────────────────────────
-  const burger     = document.getElementById('burger');
-  const mobileMenu = document.getElementById('mobileMenu');
-
-  if (burger && mobileMenu) {
-    const setMenu = isOpen => {
-      burger.classList.toggle('open', isOpen);
-      mobileMenu.classList.toggle('open', isOpen);
-      burger.setAttribute('aria-expanded', String(isOpen));
-      burger.setAttribute('aria-controls', 'mobileMenu');
-      mobileMenu.inert = !isOpen;
-      mobileMenu.setAttribute('aria-hidden', String(!isOpen));
-    };
-    setMenu(false);
-    document.body.classList.add('menu-ready');
-    burger.addEventListener('click', () => {
-      setMenu(!burger.classList.contains('open'));
-    });
-
-    // Close menu when a link is tapped
-    mobileMenu.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => {
-        setMenu(false);
-      });
-    });
-    document.addEventListener('keydown', event => {
-      if (event.key === 'Escape' && burger.classList.contains('open')) { setMenu(false); burger.focus(); }
     });
   }
 

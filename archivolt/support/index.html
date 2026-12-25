@@ -18,10 +18,31 @@
 <meta name="twitter:image" content="https://mitchellcraft.net/archivolt/og-icon.png">
 <link rel="icon" href="/archivolt/icon-64.png" type="image/png">
 <link rel="apple-touch-icon" href="/archivolt/og-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&display=swap">
+<link rel="preload" href="/media/flower-field/fonts/SpaceGrotesk-Variable.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="/archivolt/styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does importing delete the original?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. Archivolt never removes originals from Photos or Files on its own." }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I create a backup?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Go to Settings -> Backup to create a single verified encrypted .stillroombackup file. Backup is free on every tier." }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Archivolt Pro a subscription?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. Archivolt Pro is a single $14.99 one-time purchase with no renewal." }
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -30,10 +51,10 @@
     <a class="brand" href="/archivolt/"><img src="/archivolt/icon-64.png" alt="" width="28" height="28">Archivolt</a>
     <nav aria-label="Primary">
       <ul>
-        <li class="hide-sm"><a href="/archivolt/security/">Security</a></li>
-        <li class="hide-sm"><a href="/archivolt/privacy/">Privacy</a></li>
+        <li><a href="/archivolt/security/">Security</a></li>
+        <li><a href="/archivolt/privacy/">Privacy</a></li>
         <li><a href="/archivolt/support/" aria-current="page">Support</a></li>
-        <li><a class="btn primary small" href="/archivolt/#download">Download</a></li>
+        <li><a class="btn primary small" href="/archivolt/#availability">Status</a></li>
       </ul>
     </nav>
   </div>
@@ -106,7 +127,7 @@
           <h2>Backups &amp; recovery keys</h2>
           <details>
             <summary>How do I create a backup?</summary>
-            <p>Go to <strong>Settings → Backup</strong>, create a backup and choose where to save it. The result is a single encrypted <code>.stillroombackup</code> file. Archivolt verifies it before offering it to you. Backup is free on every tier.</p>
+            <p>Go to <strong>Settings → Backup</strong>, create a backup and choose where to save it. The result is a single encrypted <code>.stillroombackup</code> file (an extension retained from Archivolt’s original development title, Stillroom). Archivolt verifies it before offering it to you. Backup is free on every tier.</p>
           </details>
           <details>
             <summary>What is a recovery key, and why does it matter?</summary>

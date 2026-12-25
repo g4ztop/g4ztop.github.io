@@ -5,33 +5,37 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
   <title>Procedural Tools &amp; Systems — Mitchell Craft</title>
-  <meta name="description" content="Custom procedural 3D tools and animation systems in Blender Geometry Nodes, Python, Houdini, and Unreal Engine for generative environments and asset pipelines.">
+  <meta name="description" content="Custom procedural 3D tools and animation systems in Blender Geometry Nodes, Python, and Houdini for controllable environments and motion.">
   <link rel="canonical" href="https://mitchellcraft.net/projects/procedural.html">
   <meta property="og:title" content="Procedural Tools &amp; Systems — Mitchell Craft">
-  <meta property="og:description" content="Custom procedural 3D tools and animation systems in Blender Geometry Nodes, Python, Houdini, and Unreal Engine for generative environments and asset pipelines.">
+  <meta property="og:description" content="Custom procedural 3D tools and animation systems in Blender Geometry Nodes, Python, and Houdini for controllable environments and motion.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://mitchellcraft.net/projects/procedural.html">
-  <meta property="og:image" content="https://mitchellcraft.net/media/portfolio/cards/procedural-1280.webp">
+  <meta property="og:image" content="https://mitchellcraft.net/media/portfolio/cards/procedural-1280.jpg">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="720">
+  <meta property="og:image:alt" content="Procedural Tools &amp; Systems — Artist controls for landscapes and motion">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="preload" href="../media/flower-field/fonts/SpaceGrotesk-Variable.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="../style.css?v=cb04b30dd2">
+  <link rel="stylesheet" href="../style.css?v=15e5ad24b4">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "CreativeWork",
   "name": "Procedural Tools & Systems",
   "url": "https://mitchellcraft.net/projects/procedural.html",
-  "description": "Custom procedural 3D tools and animation systems in Blender Geometry Nodes, Python, Houdini, and Unreal Engine for generative environments and asset pipelines.",
-  "image": "https://mitchellcraft.net/media/portfolio/cards/procedural-1280.webp",
+  "description": "Custom procedural 3D tools and animation systems in Blender Geometry Nodes, Python, and Houdini for controllable environments and motion.",
+  "image": "https://mitchellcraft.net/media/portfolio/cards/procedural-1280.jpg",
   "creator": {
     "@type": "Person",
     "@id": "https://mitchellcraft.net/#person",
     "name": "Mitchell Craft",
     "url": "https://mitchellcraft.net/"
   },
-  "keywords": "Technical Tools, Blender, Procedural, Houdini"
+  "dateCreated": "2022",
+  "keywords": "Technical Tools, Blender, Procedural, Houdini, Python"
 }
   </script>
 </head>
@@ -69,56 +73,51 @@
     </header>
     <div id="media" class="feature">
       <figure class="proj-hero">
-        <div class="hero-frame"><video src="../media/procedural-works/video/01-incworks-procedural-fog-forest-16_9_scrap.mp4" poster="../media/portfolio/posters/01-incworks-procedural-fog-forest-16-9-scrap.webp" width="1600" height="900" aria-label="Procedural fog forest — Blender Geometry Nodes &amp; atmospheric scattering driven by controllable artist parameters." playsinline muted controls preload="none"></video></div>
+        <div class="hero-frame"><video src="../media/procedural-works/video/01-incworks-procedural-fog-forest-16_9_scrap.mp4" poster="../media/portfolio/posters/01-incworks-procedural-fog-forest-16-9-scrap.webp" width="1280" height="720" aria-label="Video: Procedural fog forest — Blender Geometry Nodes &amp; atmospheric scattering driven by controllable artist parameters." playsinline muted controls preload="none"></video></div>
         <figcaption class="media-caption">Procedural fog forest — Blender Geometry Nodes &amp; atmospheric scattering driven by controllable artist parameters.<span class="tpl-cat">Silent</span></figcaption>
       </figure>
 
     </div>
 
     <div class="project-notes">
-      <dl><div><dt>Role</dt><dd>Technical Artist</dd></div></dl>
-      <div><p>I use Geometry Nodes, Python and Houdini to expose controls for density, timing and silhouette. For a forest, that means being able to adjust the spacing between trees while keeping the camera and terrain in place.</p>
+      <dl><div><dt>Role</dt><dd>Technical Artist</dd></div><div><dt>Studio</dt><dd>INCworks (Co-Founder)</dd></div></dl>
+      <div><p>Through INCworks and independent R&amp;D, I use Blender Geometry Nodes, Python, and Houdini to expose clean artist controls for density, wind direction, timing, and silhouette—letting teams art-direct entire forests or kinetic systems while keeping cameras and terrain locked.</p>
       <div class="proj-links"><a href="ai-art-control.html#topoform">TopoForm study →</a>
       <a href="https://incworks.studio/projects/" target="_blank" rel="noopener noreferrer">INCworks Studio ↗</a></div></div>
     </div>
-    <section id="wind" class="study compare" aria-labelledby="wind-title">
-      <header><h2 id="wind-title">RainGrass</h2><p>Move the slider to compare the open clearing with a denser band of windblown grass. These are two rendered variations of the field.</p></header>
-      <div class="compare-control" hidden>
-        <label for="wind-slider">Compare grass studies</label>
-        <button type="button">01 ⤢</button>
-        <input id="wind-slider" type="range" min="0" max="100" value="50" aria-label="Reveal the second grass study">
-        <button type="button">02 ⤢</button>
-      </div>
+    <section id="wind" class="study " aria-labelledby="wind-title">
+      <header><h2 id="wind-title">RainGrass</h2><p>Two procedural RainGrass field variations showing how Geometry Nodes density and wind-direction inputs shift clearings and canopy flow without hand-placing blades.</p></header>
+
       <div class="proj-gallery count-2">
       <figure class="gallery-item">
-        <div class="media-frame"><img src="../media/procedural-works/images/01-inc-procedural-RainGrass4-optimized.webp" alt="RainGrass · A green clearing opens between dense tufts." width="1080" height="1080" loading="lazy"></div>
-        <figcaption class="media-caption">RainGrass · A green clearing opens between dense tufts.</figcaption>
+        <div class="media-frame"><img src="../media/procedural-works/images/01-inc-procedural-RainGrass4-optimized.webp" alt="Open clearing carved between dense grass tufts." width="1080" height="1080" loading="lazy"></div>
+        <figcaption class="media-caption">RainGrass Variation A · Open clearing carved between dense grass tufts.</figcaption>
       </figure>
       <figure class="gallery-item">
-        <div class="media-frame"><img src="../media/procedural-works/images/02-inc-procedural-RainGrass2-optimized.webp" alt="RainGrass · Wind reveals a lighter band across the vegetation." width="1080" height="1080" loading="lazy"></div>
-        <figcaption class="media-caption">RainGrass · Wind reveals a lighter band across the vegetation.</figcaption>
+        <div class="media-frame"><img src="../media/procedural-works/images/02-inc-procedural-RainGrass2-optimized.webp" alt="Directional wind field sweeping a lighter band across the canopy." width="1080" height="1080" loading="lazy"></div>
+        <figcaption class="media-caption">RainGrass Variation B · Directional wind field sweeping a lighter band across the canopy.</figcaption>
       </figure>
       </div>
     </section>
     <section id="scattering" class="study " aria-labelledby="scattering-title">
-      <header><h2 id="scattering-title">Scattering and timing</h2><p>From woodland spacing to the rhythm of repeated shapes.</p></header>
+      <header><h2 id="scattering-title">Scattering and timing</h2><p>From terrain-aware woodland instancing to rule-driven kinetic animation.</p></header>
 
       <div class="proj-gallery count-4">
       <figure class="gallery-item">
-        <div class="media-frame"><video src="../media/procedural-works/video/03-incworks-procedural-woods60001-0250.mp4" poster="../media/portfolio/posters/03-incworks-procedural-woods60001-0250.webp" width="1600" height="1600" aria-label="Procedural woodland layout and camera-ready instancing study." playsinline muted controls preload="none"></video></div>
+        <div class="media-frame"><video src="../media/procedural-works/video/03-incworks-procedural-woods60001-0250.mp4" poster="../media/portfolio/posters/03-incworks-procedural-woods60001-0250.webp" width="1600" height="1600" aria-label="Video: Procedural woodland layout and camera-ready instancing study." playsinline muted controls preload="none"></video></div>
         <figcaption class="media-caption">Procedural woodland layout and camera-ready instancing study.<span class="tpl-cat">Silent</span></figcaption>
       </figure>
       <figure class="gallery-item">
-        <div class="media-frame"><video src="../media/procedural-works/video/04-incworks-procedural-Kinetic_System-1.mp4" poster="../media/portfolio/posters/04-incworks-procedural-kinetic-system-1.webp" width="1080" height="1080" aria-label="Rule-driven kinetic animation system built with reusable parametric controls." playsinline muted controls preload="none"></video></div>
+        <div class="media-frame"><video src="../media/procedural-works/video/04-incworks-procedural-Kinetic_System-1.mp4" poster="../media/portfolio/posters/04-incworks-procedural-kinetic-system-1.webp" width="1080" height="1080" aria-label="Video: Rule-driven kinetic animation system built with reusable parametric controls." playsinline muted controls preload="none"></video></div>
         <figcaption class="media-caption">Rule-driven kinetic animation system built with reusable parametric controls.<span class="tpl-cat">Silent</span></figcaption>
       </figure>
       <figure class="gallery-item">
-        <div class="media-frame"><img src="../media/procedural-works/images/03-inc-procedural-image29-compressed.webp" alt="A dense stand of trees follows the steep edge of the terrain." width="540" height="540" loading="lazy"></div>
-        <figcaption class="media-caption">A dense stand of trees follows the steep edge of the terrain.</figcaption>
+        <div class="media-frame"><img src="../media/procedural-works/images/03-inc-procedural-image29-compressed.webp" alt="Slope-masked tree scattering along steep terrain contours." width="540" height="540" loading="lazy"></div>
+        <figcaption class="media-caption">Slope-masked tree scattering along steep terrain contours.</figcaption>
       </figure>
       <figure class="gallery-item">
-        <div class="media-frame"><img src="../media/procedural-works/images/04-inc-procedural-0018-optimized.webp" alt="A field of yellow forms viewed from above." width="1080" height="1080" loading="lazy"></div>
-        <figcaption class="media-caption">A field of yellow forms viewed from above.</figcaption>
+        <div class="media-frame"><img src="../media/procedural-works/images/04-inc-procedural-0018-optimized.webp" alt="Top-down procedural clustering and color-variation pass." width="1080" height="1080" loading="lazy"></div>
+        <figcaption class="media-caption">Top-down procedural clustering and color-variation pass.</figcaption>
       </figure>
       </div>
     </section>
@@ -131,11 +130,11 @@
   </main>
   <footer class="site-footer" id="contact">
     <a href="mailto:mitchell.a.craft@gmail.com">mitchell.a.craft@gmail.com</a>
-    <a href="https://www.linkedin.com/in/mitchell-c-1a5757141/">LinkedIn</a>
-    <a href="https://github.com/g4ztop">GitHub</a>
-    <a href="https://www.instagram.com/murchellcruft/">Instagram</a>
+    <a href="https://www.linkedin.com/in/mitchell-c-1a5757141/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    <a href="https://github.com/g4ztop" target="_blank" rel="noopener noreferrer">GitHub</a>
+    <a href="https://www.instagram.com/murchellcruft/" target="_blank" rel="noopener noreferrer">Instagram</a>
     <a href="#top">Back to top ↑</a>
   </footer>
-  <script src="../script.js?v=cb04b30dd2"></script>
+  <script src="../script.js?v=15e5ad24b4"></script>
 </body>
 </html>

@@ -12,6 +12,9 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://mitchellcraft.net/">
   <meta property="og:image" content="https://mitchellcraft.net/media/flower-field/poster.jpg">
+  <meta property="og:image:width" content="1920">
+  <meta property="og:image:height" content="1080">
+  <meta property="og:image:alt" content="Interactive 3D flower field backdrop on Mitchell Craft’s portfolio homepage">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
@@ -83,6 +86,7 @@
         New York City
       </p>
       <nav aria-label="Portfolio">
+        <a href="/work.html">Work</a>
         <a href="/about.html">About</a>
         <a href="/archive">Archive</a>
         <a href="mailto:mitchell.a.craft@gmail.com">Email <span aria-hidden="true">↗</span></a>
@@ -91,19 +95,21 @@
     <main class="identity">
       <h1>Mitchell Craft</h1>
       <p class="identity-role">Creative Technologist at Google. I build 3D tools and AI effects for YouTube creators.</p>
+      <p class="identity-sub">Nearly 10 years across real-time 3D, game pipelines, AI art direction, and commercial VFX.</p>
       <nav aria-label="Selected work">
         <a class="enter-portfolio" href="/work.html">View work <span aria-hidden="true">→</span></a>
         <a class="featured-project" href="/projects/effectmaker.html">YouTube Effect Maker <span aria-hidden="true">↗</span></a>
+        <a class="featured-project" href="/about.html">About &amp; résumé <span aria-hidden="true">→</span></a>
       </nav>
     </main>
     <footer class="field-footer">
       <nav aria-label="Elsewhere">
-        <a href="https://www.linkedin.com/in/mitchell-c-1a5757141/">LinkedIn</a>
-        <a href="https://github.com/g4ztop">GitHub</a>
-        <a href="https://www.instagram.com/murchellcruft/">Instagram</a>
-        <a href="https://incworks.studio/projects/">INCworks Studio</a>
+        <a href="https://www.linkedin.com/in/mitchell-c-1a5757141/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://github.com/g4ztop" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.instagram.com/murchellcruft/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://incworks.studio/projects/" target="_blank" rel="noopener noreferrer">INCworks Studio</a>
       </nav>
-      <button id="motion" class="motion-toggle" type="button" hidden></button>
+      <button id="motion" class="motion-toggle" type="button" aria-pressed="false" hidden>Pause motion</button>
     </footer>
   </div>
   <script type="module" src="media/flower-field/field.js"></script>

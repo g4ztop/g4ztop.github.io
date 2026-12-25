@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
   <title>Archive — Mitchell Craft</title>
   <meta name="description" content="Mitchell Craft’s visual archive of 3D, VFX and procedural studies from 2015–2025. Explore 290 items from 216 Instagram posts, including 148 videos.">
   <link rel="canonical" href="https://mitchellcraft.net/archive">
@@ -14,8 +15,28 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
-  <link rel="stylesheet" href="style.css?v=480b598c72">
-  <link rel="stylesheet" href="media/archive/archive.css?v=480b598c72">
+  <link rel="stylesheet" href="style.css?v=15e5ad24b4">
+  <link rel="stylesheet" href="media/archive/archive.css?v=81eac26855">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "Archive — Mitchell Craft",
+  "description": "Mitchell Craft’s visual archive of 3D, VFX and procedural studies from 2015–2025. Explore 290 items from 216 Instagram posts, including 148 videos.",
+  "url": "https://mitchellcraft.net/archive",
+  "author": {
+    "@type": "Person",
+    "@id": "https://mitchellcraft.net/#person",
+    "name": "Mitchell Craft",
+    "url": "https://mitchellcraft.net/"
+  },
+  "mainEntity": {
+    "@type": "ImageGallery",
+    "name": "Instagram Archive",
+    "numberOfItems": 290
+  }
+}
+  </script>
 </head>
 <body id="archive-top" class="archive-page">
 
@@ -32,7 +53,7 @@
   <!-- Mobile Header -->
   <header class="mobile-header">
     <a href="/" class="mobile-site-name">Mitchell Craft</a>
-    <button class="burger" id="burger" aria-label="Toggle menu">
+    <button class="burger" id="burger" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobileMenu">
       <span></span>
       <span></span>
       <span></span>
@@ -40,13 +61,13 @@
   </header>
 
   <!-- Mobile Menu -->
-  <div class="mobile-menu" id="mobileMenu">
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile">
     <ul>
       <li><a href="work.html">Work</a></li>
-      <li><a href="/archive">Archive</a></li>
+      <li><a href="/archive" aria-current="page">Archive</a></li>
       <li><a href="about.html">About</a></li>
     </ul>
-  </div>
+  </nav>
 
   <main>
     <header class="archive-intro">
@@ -1637,13 +1658,15 @@
   </main>
 
   <!-- Footer -->
-  <footer class="site-footer">
+  <footer class="site-footer" id="contact">
     <a href="mailto:mitchell.a.craft@gmail.com">mitchell.a.craft@gmail.com</a>
-    <span class="footer-sep">·</span>
-    <a href="https://instagram.com/murchellcruft" target="_blank" rel="noopener noreferrer">@murchellcruft</a>
+    <a href="https://www.linkedin.com/in/mitchell-c-1a5757141/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    <a href="https://github.com/g4ztop" target="_blank" rel="noopener noreferrer">GitHub</a>
+    <a href="https://www.instagram.com/murchellcruft/" target="_blank" rel="noopener noreferrer">Instagram</a>
+    <a href="#archive-top">Back to top ↑</a>
   </footer>
 
-  <script src="media/archive/archive.js?v=480b598c72"></script>
-  <script src="script.js?v=480b598c72"></script>
+  <script src="media/archive/archive.js?v=81eac26855"></script>
+  <script src="script.js?v=15e5ad24b4"></script>
 </body>
 </html>

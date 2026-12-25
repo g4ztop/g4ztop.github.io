@@ -11,12 +11,15 @@
   <meta property="og:description" content="Lead Technical Artist on Hometopia (Steam Early Access 2023, Legacy 1.0 2025): Unity/Blender C# and Python artist tools, shaders, and LOD pipelines.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://mitchellcraft.net/projects/hometopia.html">
-  <meta property="og:image" content="https://mitchellcraft.net/media/portfolio/cards/hometopia-1280.webp">
+  <meta property="og:image" content="https://mitchellcraft.net/media/portfolio/cards/hometopia-1280.jpg">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="720">
+  <meta property="og:image:alt" content="Hometopia — Blender and Unity tools for a building game">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="preload" href="../media/flower-field/fonts/SpaceGrotesk-Variable.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="../style.css?v=cb04b30dd2">
+  <link rel="stylesheet" href="../style.css?v=15e5ad24b4">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -24,7 +27,7 @@
   "name": "Hometopia",
   "url": "https://mitchellcraft.net/projects/hometopia.html",
   "description": "Lead Technical Artist on Hometopia (Steam Early Access 2023, Legacy 1.0 2025): Unity/Blender C# and Python artist tools, shaders, and LOD pipelines.",
-  "image": "https://mitchellcraft.net/media/portfolio/cards/hometopia-1280.webp",
+  "image": "https://mitchellcraft.net/media/portfolio/cards/hometopia-1280.jpg",
   "creator": {
     "@type": "Person",
     "@id": "https://mitchellcraft.net/#person",
@@ -32,7 +35,7 @@
     "url": "https://mitchellcraft.net/"
   },
   "dateCreated": "2024",
-  "keywords": "Game Development, Technical Art, Tools"
+  "keywords": "Game Development, Technical Art, Tools, Blender, Unity"
 }
   </script>
 </head>
@@ -66,62 +69,62 @@
         <h1>Hometopia</h1></div>
         <p class="case-deck">I built tools that took artists’ assets from Blender into a playable neighborhood in Unity.</p>
       </div>
-
+      <nav class="jump-links" aria-label="In this project"><a href="#tools">Tools ↓</a><a href="#game">Game ↓</a></nav>
     </header>
     <div id="media" class="feature">
       <figure class="proj-hero">
-        <div class="hero-frame"><video src="../media/hometopia/video/01-hometopia-gameplay-trailer.mp4" poster="../media/portfolio/posters/01-hometopia-gameplay-trailer.webp" width="1280" height="720" aria-label="Hometopia · Gameplay trailer." playsinline muted controls preload="none"><track kind="captions" srclang="en" label="English" src="../media/portfolio/captions/01-hometopia-gameplay-trailer.vtt"></video></div>
-        <figcaption class="media-caption">Hometopia · Gameplay trailer.</figcaption>
+        <div class="hero-frame"><video src="../media/hometopia/video/01-hometopia-gameplay-trailer.mp4" poster="../media/portfolio/posters/01-hometopia-gameplay-trailer.webp" width="1280" height="720" aria-label="Video: Hometopia · Gameplay trailer." playsinline muted controls preload="none"><track kind="captions" srclang="en" label="English" src="../media/portfolio/captions/01-hometopia-gameplay-trailer.vtt" default></video></div>
+        <figcaption class="media-caption">Hometopia · Gameplay trailer.<span class="tpl-cat audio-badge">Audio · CC</span></figcaption>
       </figure>
 
     </div>
 
     <div class="project-notes">
       <dl><div><dt>Role</dt><dd>Lead Technical Artist</dd></div><div><dt>Client</dt><dd>Hometopia Inc. / Everyrealm</dd></div></dl>
-      <div><p>At Everyrealm in 2024, I built at least five production tools in C# and Python. My work covered asset ingestion, material setup and levels of detail. A building has to hold up at street level and still read when the camera pulls back across a neighborhood.</p>
+      <div><p>At Everyrealm in 2024, I designed the art-to-development pipeline and shipped 5+ custom C# and Python production tools covering Blender-to-Unity asset export, automated material setup, batch LOD/collider generation, and pre-import validation. Every building asset had to hold up at street level while staying performant across multiplayer neighborhoods.</p>
       <p>The game entered Early Access in 2023. Its 1.0 release followed in 2025.</p>
       <div class="proj-links"><a href="https://store.steampowered.com/app/1138640/Hometopia/" target="_blank" rel="noopener noreferrer">View on Steam ↗</a></div></div>
     </div>
     <section id="tools" class="study " aria-labelledby="tools-title">
-      <header><h2 id="tools-title">From asset to level</h2><p>The development views show where terrain and foliage meet. The building controls show what a player sees when choosing a piece, placing it and changing the finish.</p></header>
+      <header><h2 id="tools-title">From asset to level</h2><p>The development views show where terrain and foliage meet. The building controls show what a player sees when choosing a piece, placing it, and swapping finishes.</p></header>
 
       <div class="proj-gallery count-4">
       <figure class="gallery-item">
-        <div class="media-frame"><img src="../media/hometopia/images/20-dev-capture.webp" alt="Development view · Building tools, terrain and tree placement." width="1920" height="1078" loading="lazy"></div>
-        <figcaption class="media-caption">Development view · Building tools, terrain and tree placement.</figcaption>
+        <div class="media-frame"><img src="../media/hometopia/images/20-dev-capture.webp" alt="Modular building tools, terrain, and foliage placement." width="1920" height="1078" loading="lazy"></div>
+        <figcaption class="media-caption">Unity development view · Modular building tools, terrain, and foliage placement.</figcaption>
       </figure>
       <figure class="gallery-item">
-        <div class="media-frame"><img src="../media/hometopia/images/21-dev-capture.webp" alt="Vegetation and rock silhouettes at a distance." width="1920" height="1079" loading="lazy"></div>
-        <figcaption class="media-caption">Vegetation and rock silhouettes at a distance.</figcaption>
+        <div class="media-frame"><img src="../media/hometopia/images/21-dev-capture.webp" alt="Vegetation and rock LOD silhouettes tuned for distance readability." width="1920" height="1079" loading="lazy"></div>
+        <figcaption class="media-caption">Vegetation and rock LOD silhouettes tuned for distance readability.</figcaption>
       </figure>
       <figure class="gallery-item">
-        <div class="media-frame"><img src="../media/hometopia/images/10-screenshot.webp" alt="The placement palette with a house and garden in view." width="1920" height="1080" loading="lazy"></div>
-        <figcaption class="media-caption">The placement palette with a house and garden in view.</figcaption>
+        <div class="media-frame"><img src="../media/hometopia/images/10-screenshot.webp" alt="In-game placement palette with exterior architecture and landscaping." width="1920" height="1080" loading="lazy"></div>
+        <figcaption class="media-caption">In-game placement palette with exterior architecture and landscaping.</figcaption>
       </figure>
       <figure class="gallery-item">
-        <div class="media-frame"><img src="../media/hometopia/images/03-screenshot.webp" alt="The material picker inside a furnished kitchen." width="1920" height="1080" loading="lazy"></div>
-        <figcaption class="media-caption">The material picker inside a furnished kitchen.</figcaption>
+        <div class="media-frame"><img src="../media/hometopia/images/03-screenshot.webp" alt="Runtime material picker inside a furnished kitchen." width="1920" height="1080" loading="lazy"></div>
+        <figcaption class="media-caption">Runtime material picker inside a furnished kitchen.</figcaption>
       </figure>
       </div>
     </section>
     <section id="game" class="study " aria-labelledby="game-title">
-      <header><h2 id="game-title">Inside the build</h2><p>A closer look at the same mix of modular construction, materials and lighting.</p></header>
+      <header><h2 id="game-title">Inside the build</h2><p>A closer look at modular construction, surface finishes, and daylight across interiors.</p></header>
 
       <div class="proj-gallery count-4">
       <figure class="gallery-item">
-        <div class="media-frame"><video src="../media/hometopia/video/Timeline-1_00000225.mp4" poster="../media/portfolio/posters/timeline-1-00000225.webp" width="1280" height="720" aria-label="Building a house with modular pieces." playsinline muted controls preload="none"><track kind="captions" srclang="en" label="English" src="../media/portfolio/captions/timeline-1-00000225.vtt"></video></div>
-        <figcaption class="media-caption">Building a house with modular pieces.</figcaption>
+        <div class="media-frame"><video src="../media/hometopia/video/Timeline-1_00000225.mp4" poster="../media/portfolio/posters/timeline-1-00000225.webp" width="1280" height="720" aria-label="Video: Building a house with modular pieces." playsinline muted controls preload="none"></video></div>
+        <figcaption class="media-caption">Building a house with modular pieces.<span class="tpl-cat">Silent</span></figcaption>
       </figure>
       <figure class="gallery-item">
-        <div class="media-frame"><video src="../media/hometopia/video/Timeline-2_00000000.mp4" poster="../media/portfolio/posters/timeline-2-00000000.webp" width="1280" height="720" aria-label="Interior customization and light." playsinline muted controls preload="none"></video></div>
-        <figcaption class="media-caption">Interior customization and light.</figcaption>
+        <div class="media-frame"><video src="../media/hometopia/video/Timeline-2_00000000.mp4" poster="../media/portfolio/posters/timeline-2-00000000.webp" width="1280" height="720" aria-label="Video: Interior customization and light." playsinline muted controls preload="none"></video></div>
+        <figcaption class="media-caption">Interior customization and light.<span class="tpl-cat">Silent</span></figcaption>
       </figure>
       <figure class="gallery-item">
-        <div class="media-frame"><img src="../media/hometopia/images/01-screenshot.webp" alt="Street view · The finished facade and landscaping." width="1920" height="1080" loading="lazy"></div>
-        <figcaption class="media-caption">Street view · The finished facade and landscaping.</figcaption>
+        <div class="media-frame"><img src="../media/hometopia/images/01-screenshot.webp" alt="Finished facade and neighborhood landscaping." width="1920" height="1080" loading="lazy"></div>
+        <figcaption class="media-caption">Street view · Finished facade and neighborhood landscaping.</figcaption>
       </figure>
       <figure class="gallery-item">
-        <div class="media-frame"><img src="../media/hometopia/images/19-screenshot.webp" alt="Interior view · Window modules and daylight across the room." width="1920" height="1080" loading="lazy"></div>
+        <div class="media-frame"><img src="../media/hometopia/images/19-screenshot.webp" alt="Window modules and daylight across the room." width="1920" height="1080" loading="lazy"></div>
         <figcaption class="media-caption">Interior view · Window modules and daylight across the room.</figcaption>
       </figure>
       </div>
@@ -135,11 +138,11 @@
   </main>
   <footer class="site-footer" id="contact">
     <a href="mailto:mitchell.a.craft@gmail.com">mitchell.a.craft@gmail.com</a>
-    <a href="https://www.linkedin.com/in/mitchell-c-1a5757141/">LinkedIn</a>
-    <a href="https://github.com/g4ztop">GitHub</a>
-    <a href="https://www.instagram.com/murchellcruft/">Instagram</a>
+    <a href="https://www.linkedin.com/in/mitchell-c-1a5757141/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    <a href="https://github.com/g4ztop" target="_blank" rel="noopener noreferrer">GitHub</a>
+    <a href="https://www.instagram.com/murchellcruft/" target="_blank" rel="noopener noreferrer">Instagram</a>
     <a href="#top">Back to top ↑</a>
   </footer>
-  <script src="../script.js?v=cb04b30dd2"></script>
+  <script src="../script.js?v=15e5ad24b4"></script>
 </body>
 </html>

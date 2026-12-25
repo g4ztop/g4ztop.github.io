@@ -332,12 +332,19 @@
       });
     }, { rootMargin: '150px 0px 150px 0px', threshold: 0 }).observe(cardImgEl);
 
-    // Mobile only: activate when card scrolls into center of viewport
+    // Mobile only: pulse briefly when card scrolls into center of viewport,
+    // then settle so requestAnimationFrame does not spin indefinitely.
     if (isTouchDevice) {
+      let pulseTimer = null;
       const observer = new IntersectionObserver((entries) => {
         entries.forEach(e => {
-          if (e.isIntersecting) activate();
-          else                 deactivate();
+          clearTimeout(pulseTimer);
+          if (e.isIntersecting) {
+            activate();
+            pulseTimer = setTimeout(deactivate, 1600);
+          } else {
+            deactivate();
+          }
         });
       }, {
         rootMargin: '-35% 0px -35% 0px',

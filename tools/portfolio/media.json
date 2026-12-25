@@ -105,18 +105,18 @@
     "poster": "media/portfolio/posters/timeline-1-00000225.webp",
     "width": 1280,
     "height": 720,
-    "silent": false
+    "silent": true
   },
   "media/hometopia/video/Timeline-2_00000000.mp4": {
     "poster": "media/portfolio/posters/timeline-2-00000000.webp",
     "width": 1280,
     "height": 720,
-    "silent": false
+    "silent": true
   },
   "media/1000-deaths/MosnterSKin-1.mp4": {
     "poster": "media/portfolio/posters/mosnterskin-1.webp",
-    "width": 1280,
-    "height": 1280,
+    "width": 960,
+    "height": 960,
     "silent": true
   },
   "media/cecile-b-evans-reality-or-not/video/01-SC1SH5.mp4": {
@@ -145,14 +145,14 @@
   },
   "media/cecile-b-evans-reality-or-not/video/09-CoR-Scene-2-with-grain.mp4": {
     "poster": "media/portfolio/posters/09-cor-scene-2-with-grain.webp",
-    "width": 1600,
-    "height": 900,
+    "width": 1280,
+    "height": 720,
     "silent": false
   },
   "media/miu-miu-fall-winter-2024/video/01-GIWLyhMg3sR0yVgDAEq0fITiBB8DbpR1AAAF.mp4": {
     "poster": "media/portfolio/posters/01-giwlyhmg3sr0yvgdaeq0fitibb8dbpr1aaaf.webp",
-    "width": 1600,
-    "height": 900,
+    "width": 1280,
+    "height": 720,
     "silent": false
   },
   "media/miu-miu-fall-winter-2024/video/02-MAIN-SECTION.mp4": {
@@ -169,20 +169,20 @@
   },
   "media/miu-miu-fall-winter-2024/video/04-316617052_3616096215299665_4094932517025216200_n.mp4": {
     "poster": "media/portfolio/posters/04-316617052-3616096215299665-4094932517025216200-n.webp",
-    "width": 1080,
-    "height": 1920,
+    "width": 720,
+    "height": 1280,
     "silent": false
   },
   "media/elena-velez-yr-003-how-s-my-driving/video/01-ELENA_HERO.mp4": {
     "poster": "media/portfolio/posters/01-elena-hero.webp",
-    "width": 1600,
-    "height": 900,
+    "width": 1280,
+    "height": 720,
     "silent": false
   },
   "media/elena-velez-yr-003-how-s-my-driving/video/02-Elena_Cutdown_1_9x16.mp4": {
     "poster": "media/portfolio/posters/02-elena-cutdown-1-9x16.webp",
-    "width": 1080,
-    "height": 1920,
+    "width": 720,
+    "height": 1280,
     "silent": false
   },
   "media/elena-velez-yr-003-how-s-my-driving/video/03-Elena_Cutdown_6_9x16.mp4": {
@@ -205,8 +205,8 @@
   },
   "media/procedural-works/video/01-incworks-procedural-fog-forest-16_9_scrap.mp4": {
     "poster": "media/portfolio/posters/01-incworks-procedural-fog-forest-16-9-scrap.webp",
-    "width": 1600,
-    "height": 900,
+    "width": 1280,
+    "height": 720,
     "silent": true
   },
   "media/procedural-works/video/03-incworks-procedural-woods60001-0250.mp4": {
@@ -229,32 +229,32 @@
   },
   "media/bring-me-the-horizon-amen/video/01-Daryl1.mp4": {
     "poster": "media/portfolio/posters/01-daryl1.webp",
-    "width": 1600,
-    "height": 900,
+    "width": 1280,
+    "height": 720,
     "silent": false
   },
   "media/bring-me-the-horizon-amen/video/02-Uzi-Clip.mp4": {
     "poster": "media/portfolio/posters/02-uzi-clip.webp",
-    "width": 1600,
-    "height": 900,
+    "width": 1280,
+    "height": 720,
     "silent": false
   },
   "media/pitstop-album-promos/video/01-incworks-Missing-One-2-optimized.mp4": {
     "poster": "media/portfolio/posters/01-incworks-missing-one-2-optimized.webp",
-    "width": 1280,
-    "height": 1280,
+    "width": 960,
+    "height": 960,
     "silent": false
   },
   "media/pitstop-album-promos/video/02-incworks-Frame-3-optimized.mp4": {
     "poster": "media/portfolio/posters/02-incworks-frame-3-optimized.webp",
-    "width": 1280,
-    "height": 1280,
+    "width": 960,
+    "height": 960,
     "silent": false
   },
   "media/pitstop-album-promos/video/03-incworks-Analogue-Remote-3-1-optimized.mp4": {
     "poster": "media/portfolio/posters/03-incworks-analogue-remote-3-1-optimized.webp",
-    "width": 1280,
-    "height": 1280,
+    "width": 960,
+    "height": 960,
     "silent": false
   },
   "media/effect-maker/images/maxresdefault.webp": {

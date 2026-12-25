@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Security Contract &amp; Architecture — Archivolt</title>
-<meta name="description" content="An honest breakdown of Archivolt's encryption: AES-256-GCM chunked streaming, HKDF per-file keys, Keychain protection, P-256 share inbox, portable backups — and its known limits.">
+<meta name="description" content="Archivolt's encryption breakdown: AES-256-GCM chunked streaming, HKDF per-file keys, Keychain domains, P-256 share inbox, backups, and limits.">
 <meta name="theme-color" content="#111111">
 <link rel="canonical" href="https://mitchellcraft.net/archivolt/security/">
 <meta property="og:type" content="website">
@@ -18,9 +18,7 @@
 <meta name="twitter:image" content="https://mitchellcraft.net/archivolt/og-icon.png">
 <link rel="icon" href="/archivolt/icon-64.png" type="image/png">
 <link rel="apple-touch-icon" href="/archivolt/og-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&display=swap">
+<link rel="preload" href="/media/flower-field/fonts/SpaceGrotesk-Variable.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="/archivolt/styles.css">
 </head>
 <body>
@@ -30,10 +28,10 @@
     <a class="brand" href="/archivolt/"><img src="/archivolt/icon-64.png" alt="" width="28" height="28">Archivolt</a>
     <nav aria-label="Primary">
       <ul>
-        <li class="hide-sm"><a href="/archivolt/security/" aria-current="page">Security</a></li>
-        <li class="hide-sm"><a href="/archivolt/privacy/">Privacy</a></li>
+        <li><a href="/archivolt/security/" aria-current="page">Security</a></li>
+        <li><a href="/archivolt/privacy/">Privacy</a></li>
         <li><a href="/archivolt/support/">Support</a></li>
-        <li><a class="btn primary small" href="/archivolt/#download">Download</a></li>
+        <li><a class="btn primary small" href="/archivolt/#availability">Status</a></li>
       </ul>
     </nav>
   </div>
@@ -131,7 +129,7 @@
 
         <section id="backup">
           <h2>Portable backups with <code>.stillroombackup</code> recovery</h2>
-          <p>Backups are single-file archives containing only ciphertext. An authenticated, credential-encrypted manifest holds the keys, folder structure, tags and per-file descriptors with SHA-256 hashes. Your recovery key unlocks the manifest, so a backup can be restored on a new device without any account.</p>
+          <p>Backups are single-file archives (using the <code>.stillroombackup</code> extension from Archivolt’s original development title, Stillroom) containing only ciphertext. An authenticated, credential-encrypted manifest holds the keys, folder structure, tags and per-file descriptors with SHA-256 hashes. Your recovery key unlocks the manifest, so a backup can be restored on a new device without any account.</p>
           <ul>
             <li>Archives are verified during creation and reopened and checked again before being offered for saving.</li>
             <li>Restore authenticates the manifest before trusting anything in it, validates exact sizes and rejects trailing data. Archive contents never choose a file path.</li>

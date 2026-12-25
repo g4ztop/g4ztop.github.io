@@ -6,6 +6,7 @@ const media = require('./tools/portfolio/media.json');
 
 const base = 'https://mitchellcraft.net/';
 const email = 'mitchell.a.craft@gmail.com';
+const lastMod = '2026-12-24';
 const read = file => fs.readFileSync(path.join(__dirname, file), 'utf8');
 const write = (file, data) => fs.writeFileSync(path.join(__dirname, file), data.replace(/[ \t]+$/gm, '').trimEnd() + '\n');
 const assetVersion = crypto.createHash('sha256').update(read('style.css')).update(read('script.js'))
@@ -82,13 +83,14 @@ function imgDimAttrs(relSrc) {
 function escapeHtml(value) { return String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 
 const html = escapeHtml;
-function shell({ route, title, description, image, schema, body }) {
+function shell({ route, title, description, image, imageAlt, schema, body }) {
   const work = route === 'work.html';
   const links = `<ul>
       <li><a href="/work.html"${work ? ' class="nav-active" aria-current="page"' : ''}>Work</a></li>
       <li><a href="/archive">Archive</a></li>
       <li><a href="/about.html">About</a></li>
     </ul>`;
+  const ogDims = readImageDimensions(path.join(__dirname, image));
   const document = `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -102,7 +104,7 @@ function shell({ route, title, description, image, schema, body }) {
   <meta property="og:description" content="${html(description)}">
   <meta property="og:type" content="website">
   <meta property="og:url" content="${base + route}">
-  <meta property="og:image" content="${base + image}">
+  <meta property="og:image" content="${base + image}">${ogDims ? `\n  <meta property="og:image:width" content="${ogDims.width}">\n  <meta property="og:image:height" content="${ogDims.height}">` : ''}${imageAlt ? `\n  <meta property="og:image:alt" content="${html(imageAlt)}">` : ''}
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
@@ -131,9 +133,9 @@ ${body}
   </main>
   <footer class="site-footer" id="contact">
     <a href="mailto:${email}">${email}</a>
-    <a href="https://www.linkedin.com/in/mitchell-c-1a5757141/">LinkedIn</a>
-    <a href="https://github.com/g4ztop">GitHub</a>
-    <a href="https://www.instagram.com/murchellcruft/">Instagram</a>
+    <a href="https://www.linkedin.com/in/mitchell-c-1a5757141/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    <a href="https://github.com/g4ztop" target="_blank" rel="noopener noreferrer">GitHub</a>
+    <a href="https://www.instagram.com/murchellcruft/" target="_blank" rel="noopener noreferrer">Instagram</a>
     <a href="#top">Back to top ↑</a>
   </footer>
   <script src="/script.js?v=${assetVersion}"></script>${work ? `\n  <script src="/webgl-fx.js?v=${assetVersion}"></script>` : ''}
@@ -142,19 +144,21 @@ ${body}
   // Keep assets relative for the local review workshop and static mirrors.
   return document.replace(/(src|poster|href)="\/(media\/|style\.css|script\.js|webgl-fx\.js|work\.html|about\.html)/g,
     (_, attr, file) => attr + '="' + (work ? '' : '../') + file);
-
 }
 
 function card(project, index) {
   const { small, large, width, height } = media[project.card];
   const size = index < 2 ? '50vw' : index < 6 ? '25vw' : '33vw';
-  return `      <article class="card" data-review-id="card-${project.slug}">
+  const tracks = (project.tracks || []).join(' ');
+  const altText = `${project.title} preview`;
+  return `      <article class="card" data-review-id="card-${project.slug}" data-tracks="${html(tracks)}">
         <a href="projects/${project.slug}.html">
           <div class="card-img">
             <img src="${small}" srcset="${small} 640w, ${large} 1280w" sizes="(max-width:600px) 100vw, (max-width:900px) 50vw, ${size}"
-              width="${width}" height="${height}" alt="" ${index === 0 ? 'fetchpriority="high"' : 'loading="lazy"'}>
+              width="${width}" height="${height}" alt="${html(altText)}" ${index === 0 ? 'fetchpriority="high"' : 'loading="lazy"'}>
           </div>
           <div class="card-info">
+            <p class="card-meta">${html(project.role)} · ${html(project.year)}</p>
             <h3>${html(project.title)} <span aria-hidden="true">↗</span></h3>
             <p>${html(project.cardSub)}</p>
           </div>
@@ -164,32 +168,39 @@ function card(project, index) {
 
 function workPage() {
   const cards = projects.map(card);
-  const title = 'Mitchell Craft — Creative Technologist in New York';
-  const description = 'Selected work by Mitchell Craft, from YouTube Effect Maker and game development tools to 3D animation and visual effects for fashion, music and film.';
+  const title = 'Selected Work — Mitchell Craft';
+  const description = 'Selected work by Mitchell Craft: YouTube Effect Maker, AI art direction (TopoForm, Provenance), game tools, real-time 3D, and commercial VFX.';
   return shell({
     route: 'work.html', title, description, image: 'media/portfolio/work-social.jpg',
+    imageAlt: 'Selected work collage from Mitchell Craft’s portfolio',
     schema: { '@type':'CollectionPage', name:title, description, url:base + 'work.html', author:person,
       mainEntity: { '@type':'ItemList', numberOfItems: projects.length, itemListElement: projects.map((p,i) =>
         ({ '@type':'ListItem', position:i+1, name:p.title, url:base+'projects/'+p.slug+'.html' })) } },
     body: `    <header class="work-intro" data-review-id="home-hero">
       <div>
-        <p class="index-label">Creative technologist <span> / </span> New York City</p>
+        <p class="index-label">Creative Technologist <span> / </span> AI + 3D Production <span> / </span> NYC</p>
         <h1>Mitchell Craft</h1>
       </div>
       <div class="work-bio">
-        <p>I build creative tools at Google for YouTube and make 3D worlds for games, film and fashion.</p>
+        <p>I build creative tools at Google for YouTube and ship real-time 3D worlds, AI pipelines, and commercial VFX for games, film, and fashion.</p>
         <a href="mailto:${email}">Email me ↗</a>
         <a href="/about.html">About &amp; résumé →</a>
       </div>
     </header>
+    <div class="work-filters" role="group" aria-label="Filter projects by discipline" hidden>
+      <button type="button" class="work-filter-btn" data-track="all" aria-pressed="true">All (${projects.length})</button>
+      <button type="button" class="work-filter-btn" data-track="ai" aria-pressed="false">AI &amp; Tools</button>
+      <button type="button" class="work-filter-btn" data-track="games" aria-pressed="false">Games &amp; Real-Time</button>
+      <button type="button" class="work-filter-btn" data-track="vfx" aria-pressed="false">VFX &amp; Fashion</button>
+    </div>
     <section class="collection" id="media" aria-labelledby="selected-work-title" data-review-id="selected-work">
-      <div class="section-heading"><h2 id="selected-work-title">Selected work</h2><span>01 — 06</span></div>
+      <div class="section-heading"><h2 id="selected-work-title">Selected work</h2><span class="section-count">01 — 06</span></div>
       <div class="work-grid">
 ${cards.slice(0,6).join('\n')}
       </div>
     </section>
     <section class="collection" data-review-id="more-work" aria-labelledby="more-work-title">
-      <div class="section-heading"><h2 id="more-work-title">More work</h2><span>07 — ${number(cards.length)}</span></div>
+      <div class="section-heading"><h2 id="more-work-title">More work</h2><span class="section-count">07 — ${number(cards.length)}</span></div>
       <div class="work-grid more">
 ${cards.slice(6).join('\n')}
       </div>
@@ -197,9 +208,9 @@ ${cards.slice(6).join('\n')}
     <section class="practice" data-review-id="current-practice" aria-labelledby="practice-title">
       <div class="section-heading"><h2 id="practice-title">Current practice</h2><a href="/about.html">Full bio →</a></div>
       <div class="practice-grid">
-        <div><h3>Tools for creators</h3><p>I design camera effects, games and starting points that other people can open, take apart and make their own.</p></div>
-        <div><h3>AI art direction</h3><p>I train character styles and test how a face, a material or a gesture holds up as the setting changes.</p></div>
-        <div><h3>Real-time 3D</h3><p>I write Blender tools and build scenes in Unity and Unreal Engine, from a single modeled prop to an entire broadcast set.</p></div>
+        <div><h3>Tools for creators</h3><p>I design camera effects, playable templates, and starting points on YouTube Effect Maker that creators can open, inspect, and make their own.</p></div>
+        <div><h3>AI art direction &amp; Provenance</h3><p>I train consistent character LoRAs, build deterministic Python-to-3D tools like TopoForm, and co-founded Provenance to add verification checks into AI workflows.</p></div>
+        <div><h3>Real-time 3D</h3><p>I author Blender, Unity, and Unreal Engine 5 tools and scenes—from stylized rigged characters and procedural levels to live-rendered broadcast sets.</p></div>
       </div>
     </section>`
   });
@@ -213,24 +224,36 @@ function references(links) {
   }).join('\n      ')}</div>`;
 }
 
-function figure({src, caption, category}, hero = false) {
+function figure({src, caption, category, alt}, hero = false) {
   const video = /\.(webm|mp4)$/i.test(src);
   const info = media[src];
   let tag;
+  let badgeClass = 'tpl-cat';
   if (video) {
     if (!info?.poster) throw Error('Missing poster for ' + src);
     const { poster, width, height, silent } = info;
     const track = poster.replace('/posters/', '/captions/').replace('.webp','.vtt');
-    const cc = fs.existsSync(path.join(__dirname, track))
-      ? `<track kind="captions" srclang="en" label="English" src="/${track}">` : '';
-    tag = `<video src="/${src}" poster="/${poster}" width="${width}" height="${height}" aria-label="${html(caption)}" playsinline muted controls preload="none">${cc}</video>`;
-    if (silent) category = 'Silent';
+    const hasVtt = fs.existsSync(path.join(__dirname, track));
+    const cc = hasVtt
+      ? `<track kind="captions" srclang="en" label="English" src="/${track}" default>` : '';
+    const aria = `Video: ${caption}`;
+    tag = `<video src="/${src}" poster="/${poster}" width="${width}" height="${height}" aria-label="${html(aria)}" playsinline muted controls preload="none">${cc}</video>`;
+    if (silent) {
+      category = 'Silent';
+    } else if (hasVtt) {
+      category = category || 'Audio · CC';
+      badgeClass = 'tpl-cat audio-badge';
+    } else {
+      category = category || 'Sound';
+      badgeClass = 'tpl-cat audio-badge';
+    }
   } else {
-    tag = `<img src="/${src}" alt="${html(caption)}"${imgDimAttrs(src)} ${hero ? 'fetchpriority="high"' : 'loading="lazy"'}>`;
+    const imgAlt = alt || (caption.includes(' · ') ? caption.split(' · ').slice(1).join(' · ') : caption);
+    tag = `<img src="/${src}" alt="${html(imgAlt)}"${imgDimAttrs(src)} ${hero ? 'fetchpriority="high"' : 'loading="lazy"'}>`;
   }
   return `<figure class="${hero ? 'proj-hero' : 'gallery-item'}">
         <div class="${hero ? 'hero-frame' : 'media-frame'}">${tag}</div>
-        <figcaption class="media-caption">${html(caption)}${category ? `<span class="tpl-cat">${html(category)}</span>` : ''}</figcaption>
+        <figcaption class="media-caption">${html(caption)}${category ? `<span class="${badgeClass}">${html(category)}</span>` : ''}</figcaption>
       </figure>`;
 }
 
@@ -239,9 +262,9 @@ function gallery({id, title, detail, layout, items}, p) {
   const note = layout === 'templates'
     ? `<details><summary>All ${p.otherTemplates.split(' · ').length} additional templates</summary><p>${html(p.otherTemplates)}</p></details>` : '';
   const compare = layout === 'compare' ? `<div class="compare-control" hidden>
-        <label for="wind-slider">Compare grass studies</label>
+        <label for="wind-slider">Compare studies</label>
         <button type="button">01 ⤢</button>
-        <input id="wind-slider" type="range" min="0" max="100" value="50" aria-label="Reveal the second grass study">
+        <input id="wind-slider" type="range" min="0" max="100" value="50" aria-label="Reveal the second study">
         <button type="button">02 ⤢</button>
       </div>` : '';
   return `<section id="${id}" class="study ${layout || ''}" aria-labelledby="${id}-title">
@@ -259,11 +282,13 @@ function films(p) {
       <header><h2 id="film-title">${p.youtube.length > 1 ? 'Films' : 'Watch the film'}</h2></header>
       <div class="proj-gallery count-${p.youtube.length}">
         ${p.youtube.map(id => {
-          const label = p.links.find(l => l.url.includes(id)).label;
+          const match = p.links.find(l => l.url.includes(id));
+          const label = match ? match.label : p.title;
+          const watchUrl = match ? match.url : `https://www.youtube.com/watch?v=${id}`;
           const src = `https://www.youtube.com/embed/${id}?playsinline=1&amp;rel=0&amp;enablejsapi=1&amp;origin=${encodeURIComponent(new URL(base).origin)}${p.youtubeStart ? '&amp;start=' + p.youtubeStart : ''}`;
           return `<figure class="gallery-item"><div class="media-frame film">
             <iframe src="${src}" title="${html(p.title + ' · ' + label)}" allow="fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>
-          </div><figcaption class="media-caption">${html(label)}</figcaption></figure>`;
+          </div><figcaption class="media-caption">${html(label)}<a class="film-fallback" href="${html(watchUrl)}" target="_blank" rel="noopener noreferrer">YouTube ↗</a></figcaption></figure>`;
         }).join('\n        ')}
       </div>
     </section>`;
@@ -271,18 +296,36 @@ function films(p) {
 
 function projectPage(p, index) {
   const route = 'projects/' + p.slug + '.html';
-  const image = media[p.card].large;
-  const name = [p.title,p.subtitle].filter(Boolean).join(' — ');
+  const cardLarge = media[p.card].large;
+  const jpgCandidate = cardLarge.replace(/\.webp$/i, '.jpg');
+  const image = fs.existsSync(path.join(__dirname, jpgCandidate)) ? jpgCandidate : cardLarge;
+  const name = [p.title, p.subtitle].filter(Boolean).join(' — ');
+  const docTitle = (p.pageTitle || name) + ' — Mitchell Craft';
   const sections = [...p.sections];
   if (p.templates) sections.unshift({id:'templates', layout:'templates', title:'Starter templates',
     detail:'I built the full catalog. Here are 20 examples spanning wearables, games and AI transformations.', items:p.templates});
-  const jump = p.slug === 'effectmaker' ? ['Templates','Editor','Community'] : [];
+  const jump = p.jump || [];
   const previous = projects.at(index-1);
   const next = projects[(index+1) % projects.length];
-  const credits = {Role:p.role, Client:p.client, Director:p.director, Studio:p.studio};
-  return shell({route, title: name+' — Mitchell Craft', description:p.metaDescription, image,
+  const credits = {
+    Role: p.role,
+    Client: p.client,
+    Production: p.production,
+    Collaborator: p.collaborator,
+    Director: p.director,
+    Studio: p.studio,
+    Venue: p.venue,
+    Exhibition: p.exhibition,
+    Recognition: p.recognition
+  };
+  const dateCreated = p.schemaDate || (/^\d{4}$/.test(p.year) ? p.year : undefined);
+  const pairedHtml = p.pairedHero
+    ? `<a href="${html(p.pairedHero.href)}"><img src="/${p.pairedHero.src}" alt="${html(p.pairedHero.alt)}"${imgDimAttrs(p.pairedHero.src)} fetchpriority="high"><span>${html(p.pairedHero.label)}</span></a>`
+    : '';
+  return shell({route, title: docTitle, description: p.metaDescription, image,
+    imageAlt: `${p.title} — ${p.cardSub}`,
     schema: { '@type':'CreativeWork', name, url:base+route, description:p.metaDescription, image:base+image,
-      creator:person, dateCreated:/^\d{4}$/.test(p.year) ? p.year : undefined, keywords:p.tags.join(', ') },
+      creator:person, dateCreated, keywords:p.tags.join(', ') },
     body: `    <header class="project-head" data-review-id="case-overview">
       <div class="project-line"><a href="/work.html#media">← Work</a><span>${number(index+1)} / ${number(projects.length)}</span></div>
       <div class="project-titles">
@@ -292,9 +335,9 @@ function projectPage(p, index) {
       </div>
       ${jump.length ? `<nav class="jump-links" aria-label="In this project">${jump.map(label=>`<a href="#${label.toLowerCase()}">${label} ↓</a>`).join('')}</nav>` : ''}
     </header>
-    <div id="media" class="feature${p.slug==='ai-art-control'?' paired':''}">
+    <div id="media" class="feature${pairedHtml ? ' paired' : ''}">
       ${figure(p.hero, true)}
-      ${p.slug==='ai-art-control' ? `<a href="#topoform"><img src="/${p.sections[0].items[1].src}" alt="Wireframe of a cordless drill"><span>Explore the TopoForm model ↓</span></a>` : ''}
+      ${pairedHtml}
     </div>
     ${p.samples ? `<div class="quick-sample"><span>Try a community effect</span>${references([{ ...p.samples[0], label: p.samples[0].label + ' on YouTube' }])}</div>` : ''}
     <div class="project-notes">
@@ -315,16 +358,16 @@ function projectPage(p, index) {
 for (const [i,p] of projects.entries()) write('projects/'+p.slug+'.html', projectPage(p,i));
 write('work.html', workPage());
 
-// A hash keeps untouched pages stable across builds. Omit guessed lastmod dates.
-for (const file of ['about.html','404.html']) {
+// Sync shared asset version across static pages.
+for (const file of ['about.html','404.html','archive.html']) {
   const before = read(file);
   const after = before.replace(/(href|src)="(\/?(?:style\.css|script\.js))(\?v=[^"]*)?"/g,
     (_, attr, asset) => `${attr}="${asset}?v=${assetVersion}"`);
   if (after !== before) write(file, after);
 }
-const routes = ['', 'work.html', 'about.html', 'archive', 'archivolt/', ...projects.map(p=>'projects/'+p.slug+'.html')];
+const routes = ['', 'work.html', 'about.html', 'archive', ...projects.map(p=>'projects/'+p.slug+'.html')];
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${routes.map(r=>`  <url><loc>${base+r}</loc></url>`).join('\n')}
+${routes.map(r=>`  <url><loc>${base+r}</loc><lastmod>${lastMod}</lastmod></url>`).join('\n')}
 </urlset>`);
-console.log('Generated Work and '+projects.length+' case studies.');
+console.log('Generated Work and '+projects.length+' case studies (v=' + assetVersion + ').');

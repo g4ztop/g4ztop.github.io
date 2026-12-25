@@ -3,11 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
   <title>404 — Mitchell Craft</title>
+  <meta name="description" content="Page not found on Mitchell Craft’s creative technology and 3D/VFX portfolio.">
   <meta name="robots" content="noindex">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
-  <link rel="stylesheet" href="/style.css?v=cb04b30dd2">
+  <link rel="stylesheet" href="/style.css?v=15e5ad24b4">
   <style>
     .not-found {
       min-height: calc(100vh - 140px);
@@ -72,7 +74,7 @@
     .not-found-links .recover-work:hover { color: #0b0b0b; background: #efb9c4; }
   </style>
 </head>
-<body>
+<body id="top">
 
   <!-- Desktop Navigation -->
   <nav class="nav-desktop" aria-label="Main">
@@ -87,7 +89,7 @@
   <!-- Mobile Header -->
   <header class="mobile-header">
     <a href="/" class="mobile-site-name">Mitchell Craft</a>
-    <button class="burger" id="burger" aria-label="Toggle menu">
+    <button class="burger" id="burger" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobileMenu">
       <span></span><span></span><span></span>
     </button>
   </header>
@@ -104,22 +106,24 @@
   <main class="not-found">
     <p class="not-found-code">404 / Page Not Found</p>
     <h1>This page isn’t here.</h1>
-    <p>That link may be out of date. Explore my selected work or browse the archive.</p>
+    <p>That link may be out of date. Explore selected work, read the résumé, or browse the archive.</p>
     <nav class="not-found-links" aria-label="Site links">
       <a class="recover-work" href="/work.html">View work <span aria-hidden="true">→</span></a>
       <a href="/">Home</a>
       <a href="/about.html">About</a>
       <a href="/archive">Archive</a>
+      <a href="mailto:mitchell.a.craft@gmail.com">Email ↗</a>
     </nav>
   </main>
 
   <!-- Footer -->
-  <footer class="site-footer">
+  <footer class="site-footer" id="contact">
     <a href="mailto:mitchell.a.craft@gmail.com">mitchell.a.craft@gmail.com</a>
-    <span class="footer-sep">·</span>
-    <a href="https://www.instagram.com/murchellcruft/" target="_blank" rel="noopener noreferrer">@murchellcruft</a>
+    <a href="https://www.linkedin.com/in/mitchell-c-1a5757141/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    <a href="https://github.com/g4ztop" target="_blank" rel="noopener noreferrer">GitHub</a>
+    <a href="https://www.instagram.com/murchellcruft/" target="_blank" rel="noopener noreferrer">Instagram</a>
   </footer>
 
-  <script src="/script.js?v=cb04b30dd2"></script>
+  <script src="/script.js?v=15e5ad24b4"></script>
 </body>
 </html>

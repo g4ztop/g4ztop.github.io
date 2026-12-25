@@ -11,12 +11,15 @@
   <meta property="og:description" content="Procedural level generation in Blender and Python for FuturePerfect Studio&#39;s 2025 Steam roguelike platformer Void Climber across four visual epochs.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://mitchellcraft.net/projects/voidclimber.html">
-  <meta property="og:image" content="https://mitchellcraft.net/media/portfolio/cards/voidclimber-1280.webp">
+  <meta property="og:image" content="https://mitchellcraft.net/media/portfolio/cards/voidclimber-1280.jpg">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="720">
+  <meta property="og:image:alt" content="Void Climber — Procedural level design in Blender and Python">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="preload" href="../media/flower-field/fonts/SpaceGrotesk-Variable.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="../style.css?v=cb04b30dd2">
+  <link rel="stylesheet" href="../style.css?v=15e5ad24b4">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -24,7 +27,7 @@
   "name": "Void Climber",
   "url": "https://mitchellcraft.net/projects/voidclimber.html",
   "description": "Procedural level generation in Blender and Python for FuturePerfect Studio's 2025 Steam roguelike platformer Void Climber across four visual epochs.",
-  "image": "https://mitchellcraft.net/media/portfolio/cards/voidclimber-1280.webp",
+  "image": "https://mitchellcraft.net/media/portfolio/cards/voidclimber-1280.jpg",
   "creator": {
     "@type": "Person",
     "@id": "https://mitchellcraft.net/#person",
@@ -32,7 +35,7 @@
     "url": "https://mitchellcraft.net/"
   },
   "dateCreated": "2025",
-  "keywords": "Game Development, Technical Art, Procedural"
+  "keywords": "Game Development, Technical Art, Procedural, Blender Python"
 }
   </script>
 </head>
@@ -62,11 +65,11 @@
     <header class="project-head" data-review-id="case-overview">
       <div class="project-line"><a href="../work.html#media">← Work</a><span>05 / 15</span></div>
       <div class="project-titles">
-        <div><p class="index-label">2025 <span> / </span> Technical Artist</p>
+        <div><p class="index-label">2024–2025 <span> / </span> Technical Artist</p>
         <h1>Void Climber</h1></div>
-        <p class="case-deck">I built modular systems for a climb that changes on every run.</p>
+        <p class="case-deck">I built modular Blender and Python level-generation systems for a climb that changes on every run.</p>
       </div>
-
+      <nav class="jump-links" aria-label="In this project"><a href="#climb">Climb ↓</a><a href="#kits">Kits ↓</a><a href="#resources">Resources ↓</a><a href="#sky">Sky ↓</a><a href="#detail">Detail ↓</a></nav>
     </header>
     <div id="media" class="feature">
       <figure class="proj-hero">
@@ -77,13 +80,13 @@
     </div>
 
     <div class="project-notes">
-      <dl><div><dt>Role</dt><dd>Technical Artist</dd></div><div><dt>Client</dt><dd>FuturePerfect Studio</dd></div><div><dt>Studio</dt><dd>INCworks</dd></div></dl>
-      <div><p>Four periods of history share the same basic problem. The player has to read the next jump while the world falls away below. I used Blender and Python to assemble clusters of platforms, place resources and vary the sky without losing the rhythm of the climb.</p>
+      <dl><div><dt>Role</dt><dd>Technical Artist</dd></div><div><dt>Client</dt><dd>FuturePerfect Studio</dd></div><div><dt>Studio</dt><dd>INCworks (Co-Founder)</dd></div></dl>
+      <div><p>Four periods of history share one gameplay constraint: the player has to read the next jump at high speed while the void collapses below. Working through INCworks Studio ahead of FuturePerfect Studio’s February 2025 Steam 1.0 launch, I built Blender and Python generators that assemble modular platform clusters under jump-distance reachability rules, swap epoch kits per seed, scatter collectible resources, and reshuffle procedural skyboxes for engine handoff.</p>
       <div class="proj-links"><a href="https://store.steampowered.com/app/2568730/Void_Climber/" target="_blank" rel="noopener noreferrer">View on Steam ↗</a>
       <a href="https://futureperfect.studio" target="_blank" rel="noopener noreferrer">FuturePerfect Studio ↗</a></div></div>
     </div>
     <section id="climb" class="study " aria-labelledby="climb-title">
-      <header><h2 id="climb-title">From kit to climb</h2><p>A branch or slab can change shape, but the next landing still has to stay within jumping distance. Compare the loose prehistoric pieces with the route through the finished world.</p></header>
+      <header><h2 id="climb-title">From kit to climb</h2><p>A branch or slab can change shape, but the next landing still has to stay within jumping distance. Compare the modular kits with the vertical route through the finished world.</p></header>
 
       <div class="proj-gallery count-4">
       <figure class="gallery-item">
@@ -119,7 +122,7 @@
       </div>
     </section>
     <section id="resources" class="study " aria-labelledby="resources-title">
-      <header><h2 id="resources-title">Pickups and platforms</h2><p>Minerals, biomatter and platforms a player can place.</p></header>
+      <header><h2 id="resources-title">Pickups and platforms</h2><p>Minerals, biomatter, and spawnable traversal platforms placed along valid climb paths.</p></header>
 
       <div class="proj-gallery count-3">
       <figure class="gallery-item">
@@ -137,7 +140,7 @@
       </div>
     </section>
     <section id="sky" class="study " aria-labelledby="sky-title">
-      <header><h2 id="sky-title">Sky and depth</h2><p>The sky changes the sense of scale above the player. The collapsing void signals what is happening underneath.</p></header>
+      <header><h2 id="sky-title">Sky and depth</h2><p>Procedural skyboxes shift vertical scale above the player while the collapsing void signals danger underneath.</p></header>
 
       <div class="proj-gallery count-4">
       <figure class="gallery-item">
@@ -153,30 +156,30 @@
         <figcaption class="media-caption">Collapsing void abyss skybox backdrop.</figcaption>
       </figure>
       <figure class="gallery-item">
-        <div class="media-frame"><img src="../media/void-climber/images/31-VC_1.0_screenshots-4.webp" alt="Shipped Steam 1.0 gameplay capture." width="1874" height="883" loading="lazy"></div>
-        <figcaption class="media-caption">Shipped Steam 1.0 gameplay capture.</figcaption>
+        <div class="media-frame"><img src="../media/void-climber/images/41-HighresScreenshot00072.webp" alt="High-resolution environment depth and atmosphere composition." width="1606" height="903" loading="lazy"></div>
+        <figcaption class="media-caption">High-resolution environment depth and atmosphere composition.</figcaption>
       </figure>
       </div>
     </section>
     <section id="detail" class="study " aria-labelledby="detail-title">
-      <header><h2 id="detail-title">Character and world</h2><p>The silhouette from different angles, followed by the character in the wider environment.</p></header>
+      <header><h2 id="detail-title">Character and shipped gameplay</h2><p>High-contrast character turnaround passes paired with shipped Steam 1.0 ultrawide captures.</p></header>
 
       <div class="proj-gallery count-4">
       <figure class="gallery-item">
-        <div class="media-frame"><img src="../media/void-climber/images/02-Character_full.webp" alt="Player character turnaround &amp; readable high-speed silhouette." width="2400" height="1350" loading="lazy"></div>
-        <figcaption class="media-caption">Player character turnaround &amp; readable high-speed silhouette.</figcaption>
+        <div class="media-frame"><img src="../media/void-climber/images/02-Character_full.webp" alt="Player character turnaround tuned for high-speed silhouette readability." width="2400" height="1350" loading="lazy"></div>
+        <figcaption class="media-caption">Player character turnaround tuned for high-speed silhouette readability.</figcaption>
       </figure>
       <figure class="gallery-item">
         <div class="media-frame"><img src="../media/void-climber/images/03-Character_detail_1.webp" alt="Character material and prop detail pass." width="2400" height="1350" loading="lazy"></div>
         <figcaption class="media-caption">Character material and prop detail pass.</figcaption>
       </figure>
       <figure class="gallery-item">
-        <div class="media-frame"><img src="../media/void-climber/images/34-VC_1.0_screenshots-6.webp" alt="Shipped Steam 1.0 lighting &amp; platforming readability." width="1874" height="883" loading="lazy"></div>
-        <figcaption class="media-caption">Shipped Steam 1.0 lighting &amp; platforming readability.</figcaption>
+        <div class="media-frame"><img src="../media/void-climber/images/31-VC_1.0_screenshots-4.webp" alt="Shipped Steam 1.0 capture — vertical platforming readability against the void." width="1874" height="883" loading="lazy"></div>
+        <figcaption class="media-caption">Shipped Steam 1.0 capture — vertical platforming readability against the void.</figcaption>
       </figure>
       <figure class="gallery-item">
-        <div class="media-frame"><img src="../media/void-climber/images/41-HighresScreenshot00072.webp" alt="High-res environment composition pass." width="1606" height="903" loading="lazy"></div>
-        <figcaption class="media-caption">High-res environment composition pass.</figcaption>
+        <div class="media-frame"><img src="../media/void-climber/images/34-VC_1.0_screenshots-6.webp" alt="Shipped Steam 1.0 capture — traversal lighting and jump-target clarity." width="1874" height="883" loading="lazy"></div>
+        <figcaption class="media-caption">Shipped Steam 1.0 capture — traversal lighting and jump-target clarity.</figcaption>
       </figure>
       </div>
     </section>
@@ -189,11 +192,11 @@
   </main>
   <footer class="site-footer" id="contact">
     <a href="mailto:mitchell.a.craft@gmail.com">mitchell.a.craft@gmail.com</a>
-    <a href="https://www.linkedin.com/in/mitchell-c-1a5757141/">LinkedIn</a>
-    <a href="https://github.com/g4ztop">GitHub</a>
-    <a href="https://www.instagram.com/murchellcruft/">Instagram</a>
+    <a href="https://www.linkedin.com/in/mitchell-c-1a5757141/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    <a href="https://github.com/g4ztop" target="_blank" rel="noopener noreferrer">GitHub</a>
+    <a href="https://www.instagram.com/murchellcruft/" target="_blank" rel="noopener noreferrer">Instagram</a>
     <a href="#top">Back to top ↑</a>
   </footer>
-  <script src="../script.js?v=cb04b30dd2"></script>
+  <script src="../script.js?v=15e5ad24b4"></script>
 </body>
 </html>
