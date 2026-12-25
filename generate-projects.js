@@ -20,16 +20,23 @@ const projects = [
     role: 'Creative Technologist',
     client: 'Google (YouTube)',
     tags: ['YouTube', 'Product Design', 'GenAI', 'AR Effects', 'Mini-Games'],
-    metaDescription: 'Creative Technologist on YouTube Effect Maker (effects.youtube.com), building AR effects, mini-games, templates, and Make with AI art-direction guardrails.',
+    metaDescription: 'Creative Technologist on YouTube Effect Maker (effects.youtube.com): authored all 41 official starter templates and shaped Make with AI style direction and quality guardrails.',
     youtube: ['tgtT9IaCOmU'],
-    description: `YouTube Effect Maker (effects.youtube.com) is YouTube's free, browser-based creation studio that lets creators design, preview, and publish custom AR effects, face filters, and playable mini-games for YouTube Shorts. Sitting directly between UX design, product, and engineering as a Creative Technologist, I turn creative concepts into working interactive prototypes that help shape how millions of everyday creators make visual experiences.
+    exclude: [
+      'channel_page_preview_poster.webp',
+      'desktop_preview_poster.webp',
+      'shorts_preview_poster.webp',
+      'landing_footer_image.webp',
+      'maxresdefault.webp',
+    ],
+    description: `YouTube Effect Maker (effects.youtube.com) is YouTube's free, browser-based creation studio that lets creators design, preview, and publish custom AR effects, face filters, and playable mini-games for YouTube Shorts. Sitting directly between UX design, product, and engineering as a Creative Technologist, I turn creative concepts into working interactive prototypes and help shape how everyday creators make visual experiences.
 
-I author and stress-test interactive AR effects, node-based mini-games, and starter templates across face tracking, 3D wearables, body and background segmentation, color grading, and tap/gesture triggers—pushing the authoring tools and real-time performance budgets before features reach creators.
+I designed and built all 41 official Effect Maker starter templates—spanning playable all-ages mini-games (3D Stacking Game, World Defender, Block Smash, Farm Card Match, Mountain Climber, Horse Race, Ice Cream Game, Trivia, Maze Runner), 3D face wearables and AR toys (Astronaut Helmet, Character Builder, UFO, Fossil Finder), and generative AI starter templates—stress-testing visual node scripting, face/body segmentation, and real-time mobile performance budgets.
 
-Alongside hands-on effect authoring, I help shape and evaluate the creative output, prompts, and art-direction guardrails for Make with AI, Effect Maker's conversational prompt-to-effect workflow, so creators can generate polished, expressive effects from simple descriptions. Recognized with the YouTube North Star Award and Google AI Award (2026).`,
+Alongside hands-on template authoring, I shaped the visual style direction, creative evaluation criteria, prompts, and art-direction guardrails behind Make with AI and Effect Maker's generative AI features so creators can generate polished, expressive effects from simple descriptions. Recognized with the YouTube North Star Award and Google AI Award (2026).`,
     mediaDir: 'effect-maker',
     cardImage: 'media/effect-maker/images/maxresdefault.webp',
-    cardSub: 'AR effects, mini-games, templates & Make with AI',
+    cardSub: '41 official templates, mini-games & Make with AI',
     links: [
       { label: 'Launch Effect Maker', url: 'https://effects.youtube.com' },
       { label: 'Official Showcase Video', url: 'https://www.youtube.com/watch?v=tgtT9IaCOmU' },
@@ -37,11 +44,11 @@ Alongside hands-on effect authoring, I help shape and evaluate the creative outp
       { label: 'Make with AI Guide', url: 'https://support.google.com/youtube/answer/16524177' },
     ],
     customOverviewHtml: `<section class="case-overview" data-review-id="case-overview" aria-label="Effect Maker overview, role pillars, and live samples">
-      <p class="case-deck">AR effects, playable mini-games, reusable templates, and Make with AI art-direction guardrails for YouTube Shorts.</p>
+      <p class="case-deck">Authored all 41 official starter templates and shaped the visual style direction, prompts, and art-direction guardrails for YouTube Effect Maker’s generative AI creation tools.</p>
       <dl class="case-facts">
-        <div><dt>Design → Eng Bridge</dt><dd>Translates UX and product concepts into working browser prototypes across AR, shaders, and UI.</dd></div>
-        <div><dt>Mini-Games &amp; Templates</dt><dd>Authors and stress-tests node scripting, gesture triggers, randomizers, and starter templates under real-time budgets.</dd></div>
-        <div><dt>Make with AI Quality</dt><dd>Shapes prompts, creative evaluations, and art-direction guardrails for conversational prompt-to-effect creation.</dd></div>
+        <div><dt>41 Official Templates</dt><dd>Designed and built playable AR mini-games, 3D wearables, particle toys, and GenAI starter templates shipped on effects.youtube.com.</dd></div>
+        <div><dt>Make with AI Art Direction</dt><dd>Shaped the creative output quality, style direction, prompts, and art-direction guardrails powering conversational prompt-to-effect creation.</dd></div>
+        <div><dt>Design → Eng Bridge</dt><dd>Turns UX and product concepts into working browser prototypes, stress-testing node scripting and real-time Shorts performance budgets.</dd></div>
       </dl>
       <div class="proj-links" style="margin-top:18px;flex-wrap:wrap;gap:8px;">
         <a href="https://www.youtube.com/effect/678b0596-0000-271f-bc5b-582429c9e25c" target="_blank" rel="noopener noreferrer">Try Sample 01 ↗</a>
@@ -54,13 +61,41 @@ Alongside hands-on effect authoring, I help shape and evaluate the creative outp
     // Creator sample clips are vertical Shorts footage; the promo previews
     // (channel_page_preview, desktop_preview, shorts_preview) stay 16:9.
     portraitVideos: f => f.endsWith('_labeled_v2.webm'),
-    heroCaption: 'Platform reel — interactive AR effects, face filters, and Shorts camera experiences on YouTube Effect Maker.',
+    heroCaption: 'Platform reel — interactive AR effects, playable mini-games, and Shorts camera experiences on YouTube Effect Maker.',
     captions: {
+      'studio-01-make-with-ai': 'Make with AI — conversational prompt-to-effect studio where I shaped the visual style direction, prompts, and art-direction guardrails for creator-friendly generation.',
+      'studio-02-3d-stacking-viewport': 'Live Effect Maker 3D editor — my "3D stacking game" official template showing scene hierarchy (face-tracked plate, falling pancakes/eggs, win particles), 3D viewport, live Shorts preview, and node graph.',
+      'studio-03-visual-node-graph': 'No-code Visual Scripting system — triggers, logic, control flow, and modular subgraphs powering playable mini-games under real-time mobile budgets.',
       'desktop_preview': 'Browser-based Effect Maker authoring studio — live scene preview, assets, and node scripting.',
       'channel_page_preview': 'Published creator effects surfaced directly on YouTube channel pages for instant Shorts try-on.',
       'shorts_preview': 'Real-time mobile Shorts camera preview — validating shader budgets and interactive triggers.',
-      'maxresdefault': 'YouTube Effect Maker official creator launch keynote.',
-      'landing_footer_image': 'Public Effect Maker landing visual — real-time face-tracking and makeup pipeline.',
+    },
+    templateShowcase: {
+      heading: 'Official Effect Maker Templates — Authored by Mitchell Craft (20 of 41 Featured)',
+      note: 'Playable all-ages AR mini-games, 3D wearables, and generative AI starter templates shipped live in YouTube Effect Maker.',
+      moreNote: 'Additional official templates authored on effects.youtube.com: Light switch · Foggy mirror · Redrawer · Versatile particles · Ski goggle sparkle · Planet aura · Seashell crown · AI photoreal image · AI timeline · Glossy makeup · Makeup switcher · 3D accessory switcher · Random item ranking · This or that · Drawing · Fairy looks · Notebook doodle art · Future reveal · Fast food meal · Old soul vs. new gen · AI video transformation.',
+      items: [
+        { file: '01-astronaut-helmet.webp', title: 'Astronaut helmet', category: '3D Face Wearable' },
+        { file: '02-fossil-finder.webp', title: 'Fossil finder', category: 'Interactive AR Toy' },
+        { file: '03-trivia.webp', title: 'Trivia', category: 'Playable Quiz Game' },
+        { file: '04-farm-card-match.webp', title: 'Farm card match', category: 'Memory Mini-Game' },
+        { file: '05-mountain-climber.webp', title: 'Mountain climber', category: 'Arcade Mini-Game' },
+        { file: '06-horse-race.webp', title: 'Horse race', category: 'Playable Mini-Game' },
+        { file: '07-spin-match.webp', title: 'Spin match', category: 'Slot Mini-Game' },
+        { file: '08-world-defender.webp', title: 'World defender', category: 'Arcade Shooter' },
+        { file: '09-block-smash.webp', title: 'Block smash', category: 'Puzzle Mini-Game' },
+        { file: '10-donut-clear.webp', title: 'Donut clear', category: 'Head-Tracked Game' },
+        { file: '11-character-builder.webp', title: 'Character builder', category: 'Stylized AR Avatar' },
+        { file: '12-ufo.webp', title: 'UFO', category: '3D Head Accessory' },
+        { file: '13-maze-runner.webp', title: 'Maze runner', category: '3D Maze Game' },
+        { file: '14-3d-stacking-game.webp', title: '3D stacking game', category: '3D Physics Game' },
+        { file: '15-ice-cream-game.webp', title: 'Ice cream game', category: 'Catch Mini-Game' },
+        { file: '16-ai-scene-transformation.webp', title: 'AI scene transformation', category: 'GenAI Style · Scene' },
+        { file: '17-ai-stylized-video.webp', title: 'AI stylized video', category: 'GenAI Style · Clay' },
+        { file: '18-ai-transformation.webp', title: 'AI transformation', category: 'GenAI Style · 3D' },
+        { file: '19-ai-randomizer.webp', title: 'AI randomizer', category: 'GenAI Randomizer' },
+        { file: '20-ai-head-gesture-quiz.webp', title: 'AI head gesture quiz', category: 'GenAI Hero Maker' },
+      ],
     },
     splitCommunityClips: {
       heading: 'Creator Ecosystem — Community Effects Built on Effect Maker',
@@ -779,10 +814,10 @@ function renderHero(project, hero) {
     : '';
   if (hero.type === 'video') {
     const poster = hero.poster ? ` poster="${imgPath(project, hero.poster)}"` : '';
-    return `<video src="${vidPath(project, hero.file)}" data-loop-preview muted loop playsinline controls preload="metadata"${poster}></video>${cap}`;
+    return `<div class="hero-frame"><video src="${vidPath(project, hero.file)}" data-loop-preview muted loop playsinline controls preload="metadata"${poster}></video></div>${cap}`;
   }
   const src = imgPath(project, hero.file);
-  return `<img src="${src}" alt="${escapeHtml(project.heroCaption || project.title)}"${imgDimAttrs(src)} loading="lazy">${cap}`;
+  return `<div class="hero-frame"><img src="${src}" alt="${escapeHtml(project.heroCaption || project.title)}"${imgDimAttrs(src)} loading="lazy"></div>${cap}`;
 }
 
 function renderEmbeds(project) {
@@ -802,7 +837,11 @@ function renderEmbeds(project) {
 function renderStills(project, gallery) {
   return gallery.map((item, i) => {
     const portrait = item.type === 'video' && project.portraitVideos && project.portraitVideos(item.file);
-    const wideOverride = item.type === 'image' && (item.file.includes('contact-sheet') || item.file.includes('4panel-showcase'));
+    const wideOverride = item.type === 'image' && (
+      item.file.includes('contact-sheet') ||
+      item.file.includes('4panel-showcase') ||
+      item.file.startsWith('studio-')
+    );
     const cls = portrait
       ? 'gallery-item video-item portrait'
       : (wideOverride
@@ -852,6 +891,34 @@ function buildPage(project, index, media) {
 
   const embeds = renderEmbeds(project);
   let primaryGallery = media.gallery;
+  let templatesBlock = '';
+  if (project.templateShowcase && project.templateShowcase.items.length) {
+    const { heading, note, moreNote, items } = project.templateShowcase;
+    const tplCards = items.map(t => {
+      const src = `../media/${project.mediaDir}/templates/${t.file}`;
+      return `
+        <figure class="gallery-item">
+          <div class="media-frame">
+            <img src="${src}" alt="${escapeHtml(t.title + ' — ' + t.category)}"${imgDimAttrs(src)} loading="lazy">
+          </div>
+          <figcaption class="media-caption">
+            <span class="tpl-name">${escapeHtml(t.title)}</span>
+            <span class="tpl-cat">${escapeHtml(t.category)}</span>
+          </figcaption>
+        </figure>`;
+    }).join('');
+    templatesBlock = `<!-- Official Templates Showcase -->
+    <section class="templates-showcase" aria-label="${escapeHtml(heading)}" style="margin-top:44px;padding-top:28px;border-top:1px solid #242424;">
+      <div class="section-heading" style="margin-bottom:18px;">
+        <h2 style="font-size:15px;letter-spacing:0.04em;text-transform:uppercase;">${escapeHtml(heading)}</h2>
+        <span style="color:#888;font-size:13px;">${escapeHtml(note)}</span>
+      </div>
+      <div class="proj-gallery">${tplCards}
+      </div>
+      ${moreNote ? `<p class="templates-catalog-note">${escapeHtml(moreNote)}</p>` : ''}
+    </section>`;
+  }
+
   let communityBlock = '';
   if (project.splitCommunityClips) {
     const { heading, note, match } = project.splitCommunityClips;
@@ -882,8 +949,8 @@ function buildPage(project, index, media) {
   // videoFirst leads with the video, then the copy, then the hero still, then
   // whatever else is in the gallery
   const blocks = (project.videoFirst
-    ? [galleryWrap(embeds), textBlock, heroBlock, galleryWrap(stills), communityBlock]
-    : [heroBlock, textBlock, galleryWrap(embeds + stills), communityBlock]
+    ? [galleryWrap(embeds), textBlock, heroBlock, galleryWrap(stills), templatesBlock, communityBlock]
+    : [heroBlock, textBlock, templatesBlock, galleryWrap(embeds + stills), communityBlock]
   ).filter(Boolean).join('\n\n    ');
 
   const pageDesc = project.metaDescription || caseNotes[project.slug]?.[0] || project.cardSub || project.title;
