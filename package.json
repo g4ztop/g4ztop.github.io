@@ -3,7 +3,9 @@
   "private": true,
   "scripts": {
     "review": "node tools/review/server.mjs",
-    "generate": "node generate-projects.js",
-    "test:review": "node --test tools/review/server.test.mjs"
+    "generate": "node build-instagram.js && node generate-projects.js",
+    "test:review": "node --test tools/review/server.test.mjs",
+    "test:portfolio": "node tools/portfolio/check.cjs",
+    "check:links": "node tools/portfolio/check.cjs --external"
   }
 }

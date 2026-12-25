@@ -7,7 +7,7 @@
   <meta name="robots" content="noindex">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
-  <link rel="stylesheet" href="/style.css?v=my28ze09">
+  <link rel="stylesheet" href="/style.css?v=cb04b30dd2">
   <style>
     .not-found {
       min-height: calc(100vh - 140px);
@@ -18,11 +18,11 @@
       margin: 0 auto;
       padding: 80px 28px;
     }
-    .not-found-code {
+    .not-found .not-found-code {
       font-size: 11px;
       letter-spacing: 0.16em;
       text-transform: uppercase;
-      color: #666;
+      color: #b8c5b1;
       margin-bottom: 16px;
     }
     .not-found h1 {
@@ -36,17 +36,20 @@
     .not-found p {
       font-size: 14px;
       line-height: 1.7;
-      color: #888;
+      color: #b6b6b6;
       margin-bottom: 36px;
     }
     .not-found-links {
       display: flex;
       flex-wrap: wrap;
-      gap: 24px;
+      gap: 8px 22px;
       padding-top: 24px;
       border-top: 1px solid #1a1a1a;
     }
     .not-found-links a {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
       font-size: 13px;
       color: #ccc;
       text-decoration: underline;
@@ -58,44 +61,55 @@
       color: #fff;
       text-decoration-color: rgba(255, 255, 255, 0.85);
     }
+    .not-found-links .recover-work {
+      padding: 0 18px;
+      gap: 12px;
+      background: #f5f2e8;
+      border-radius: 999px;
+      color: #0b0b0b;
+      text-decoration: none;
+    }
+    .not-found-links .recover-work:hover { color: #0b0b0b; background: #efb9c4; }
   </style>
 </head>
 <body>
 
   <!-- Desktop Navigation -->
-  <nav class="nav-desktop">
+  <nav class="nav-desktop" aria-label="Main">
+    <a class="wordmark" href="/">Mitchell Craft</a>
     <ul>
-      <li><a href="/">Work</a></li>
-      <li><a href="/instagram.html">Archive</a></li>
+      <li><a href="/work.html">Work</a></li>
+      <li><a href="/archive">Archive</a></li>
       <li><a href="/about.html">About</a></li>
     </ul>
   </nav>
 
   <!-- Mobile Header -->
-  <div class="mobile-header">
-    <span class="mobile-site-name">Mitchell Craft</span>
+  <header class="mobile-header">
+    <a href="/" class="mobile-site-name">Mitchell Craft</a>
     <button class="burger" id="burger" aria-label="Toggle menu">
       <span></span><span></span><span></span>
     </button>
-  </div>
+  </header>
 
   <!-- Mobile Menu -->
-  <div class="mobile-menu" id="mobileMenu">
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile">
     <ul>
-      <li><a href="/">Work</a></li>
-      <li><a href="/instagram.html">Archive</a></li>
+      <li><a href="/work.html">Work</a></li>
+      <li><a href="/archive">Archive</a></li>
       <li><a href="/about.html">About</a></li>
     </ul>
-  </div>
+  </nav>
 
   <main class="not-found">
     <p class="not-found-code">404 / Page Not Found</p>
     <h1>This page isn’t here.</h1>
-    <p>The link may be outdated or the page may have moved. Head back to the portfolio, read the bio, or browse the visual archive.</p>
+    <p>That link may be out of date. Explore my selected work or browse the archive.</p>
     <nav class="not-found-links" aria-label="Site links">
+      <a class="recover-work" href="/work.html">View work <span aria-hidden="true">→</span></a>
       <a href="/">Home</a>
       <a href="/about.html">About</a>
-      <a href="/instagram.html">Archive</a>
+      <a href="/archive">Archive</a>
     </nav>
   </main>
 
@@ -103,9 +117,9 @@
   <footer class="site-footer">
     <a href="mailto:mitchell.a.craft@gmail.com">mitchell.a.craft@gmail.com</a>
     <span class="footer-sep">·</span>
-    <a href="https://instagram.com/murchellcruft" target="_blank" rel="noopener noreferrer">@murchellcruft</a>
+    <a href="https://www.instagram.com/murchellcruft/" target="_blank" rel="noopener noreferrer">@murchellcruft</a>
   </footer>
 
-  <script src="/script.js?v=my28ze09"></script>
+  <script src="/script.js?v=cb04b30dd2"></script>
 </body>
 </html>

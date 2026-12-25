@@ -247,7 +247,7 @@ export async function startField({canvas,button,context,onFatal,playOnStart=true
   frameId=requestAnimationFrame(tick);
  }
  function schedule(){cancelAnimationFrame(frameId);frameId=0;lastTick=lastDraw=0;profiler.reset();quality.reset(performance.now());if(ready&&!disposed&&!lost&&!paused&&!document.hidden)frameId=requestAnimationFrame(tick);}
- function updateButton(){button.hidden=cleanUi&&!paused;button.textContent=paused?'Play motion':'Pause motion';button.setAttribute('aria-pressed',String(paused));hud.paused(paused);}
+ function updateButton(){button.hidden=false;button.textContent=paused?'Play motion':'Pause motion';button.dataset.paused=String(paused);hud.paused(paused);}
  let viewportKey="";
  function onResize(){
   if(!ready||disposed)return;const nextKey=`${canvas.clientWidth}:${canvas.clientHeight}:${devicePixelRatio}`;if(nextKey===viewportKey)return;viewportKey=nextKey;resizeBuffers();clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{void applyQuality(quality.snapshot('viewport resize'),{layout:true});},150);

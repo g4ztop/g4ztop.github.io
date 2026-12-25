@@ -1,23 +1,61 @@
 document.addEventListener('DOMContentLoaded', () => {
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const videoObserver = new IntersectionObserver(entries => {
-    entries.forEach(({ target: video, isIntersecting }) => {
-      if (isIntersecting && video.dataset.src) {
-        video.src = video.dataset.src;
-        delete video.dataset.src;
-        video.load();
-      }
-      if (!isIntersecting || reducedMotion.matches || document.hidden || document.body.classList.contains('lightbox-open')) video.pause();
-      else video.play().catch(() => {});
+  // Start with native poster controls. Playing, scrolling or leaving a clip
+  // never opts a visitor into another video, even after closing the viewer.
+  const players = [...document.querySelectorAll('main video')];
+  const films = document.querySelectorAll('main iframe[src^="https://www.youtube.com/embed/"]');
+  function pauseVideos(except) {
+    // Send the command only to the embedded players, never the new lightbox.
+    for (const film of films) {
+      film.contentWindow?.postMessage(JSON.stringify({event: 'command', func: 'pauseVideo', args: []}), 'https://www.youtube.com');
+    }
+    for (const video of players) if (video !== except && !video.paused) video.pause();
+  }
+  for (const video of players) {
+    // Avoid showing an empty timeline over the still while preload is off.
+    const play = document.createElement('button');
+    play.className = 'play-clip';
+    play.type = 'button';
+    play.setAttribute('aria-label', 'Play ' + video.getAttribute('aria-label'));
+    play.innerHTML = '<span aria-hidden="true">▶</span>';
+    video.controls = false;
+    video.after(play);
+    play.addEventListener('click', () => {
+      video.controls = true;
+      play.hidden = true;
+      video.focus({preventScroll: true});
+      video.play().catch(() => { video.controls = true; });
     });
-  }, { threshold: 0.15 });
-  document.querySelectorAll('video[data-loop-preview]').forEach(video => videoObserver.observe(video));
-  const pausePreviews = () => document.querySelectorAll('video[data-loop-preview]').forEach(video => {
-    if (document.hidden || reducedMotion.matches) video.pause();
+    video.addEventListener('play', () => {
+      play.hidden = true;
+      video.controls = true;
+      pauseVideos(video);
+    });
+  }
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) document.querySelectorAll('video').forEach(video => video.pause());
   });
-  document.addEventListener('visibilitychange', pausePreviews);
-  reducedMotion.addEventListener('change', pausePreviews);
+  if ('IntersectionObserver' in window) {
+    const visible = new IntersectionObserver(entries => {
+      for (const entry of entries) if (!entry.isIntersecting) entry.target.pause();
+    });
+    players.forEach(video => visible.observe(video));
+  }
+
+  // Without scripting both images remain fully visible.
+  const range = document.querySelector('#wind-slider');
+  if (range) {
+    const section = range.closest('.compare');
+    range.parentElement.hidden = false;
+    section.classList.add('interactive');
+    const update = () => {
+      section.style.setProperty('--reveal', range.value + '%');
+      range.setAttribute('aria-valuetext', range.value + '% of the second study');
+    };
+    range.addEventListener('input', update);
+    update();
+  }
 
   // ─── Lazy-load images ───────────────────────────────────────────
   const images = document.querySelectorAll('.card-img img, .proj-hero img, .proj-gallery img, .ig-item img');
@@ -41,13 +79,14 @@ document.addEventListener('DOMContentLoaded', () => {
   images.forEach(img => imgObserver.observe(img));
 
   // ─── Gallery lightbox ───────────────────────────────────────────
-  const galleryMedia = Array.from(
+  const allMedia = Array.from(
     document.querySelectorAll(
-      '.proj-gallery img, .proj-gallery video, .proj-gallery iframe, .ig-item img'
+      '.proj-hero img, .proj-hero video, .proj-gallery img, .proj-gallery video, .proj-gallery iframe, .ig-item img'
     )
   );
 
-  if (galleryMedia.length) {
+  if (allMedia.length) {
+    let galleryMedia = allMedia;
     const overlay = document.createElement('div');
     overlay.className = 'lightbox';
     overlay.setAttribute('role', 'dialog');
@@ -66,17 +105,14 @@ document.addEventListener('DOMContentLoaded', () => {
     const stage  = overlay.querySelector('.lightbox-stage');
     const count  = overlay.querySelector('.lightbox-count');
     const link   = overlay.querySelector('.lightbox-link');
-    const single = galleryMedia.length < 2;
+    let single;
     let current  = 0;
     let lastFocus = null;
 
-    overlay.querySelectorAll('.lightbox-nav').forEach(btn => { btn.hidden = single; });
-
-    // Embeds autoplay with sound in the lightbox — the click is the user gesture
-    // that permits it — and keep any start time the inline embed was given.
+    // Preserve the selected shot without playing audio during gallery navigation.
     const embedSrc = src => {
       const url = new URL(src, location.href);
-      url.searchParams.set('autoplay', '1');
+      url.searchParams.set('autoplay', '0');
       url.searchParams.set('rel', '0');
       url.searchParams.delete('mute');
       return url.toString();
@@ -86,11 +122,12 @@ document.addEventListener('DOMContentLoaded', () => {
       const tag = source.tagName.toLowerCase();
 
       if (tag === 'video') {
-        const video = document.createElement('video');
-        video.src = source.currentSrc || source.src || source.dataset.src;
+        const video = source.cloneNode(true);
+        video.muted = source.muted;
+        video.preload = 'none';
         video.controls = true;
-        video.autoplay = true;
-        video.loop = true;
+        video.autoplay = false;
+        video.loop = false;
         video.playsInline = true;
         return video;
       }
@@ -111,10 +148,13 @@ document.addEventListener('DOMContentLoaded', () => {
       if (source.dataset.video) {
         const video = document.createElement('video');
         video.src = source.dataset.video;
+        video.setAttribute('aria-label', source.alt);
+        video.autoplay = !reducedMotion.matches && !navigator.connection?.saveData;
+        video.preload = 'none';
+        video.muted = true;
         video.poster = source.currentSrc || source.src;
         video.controls = true;
-        video.autoplay = true;
-        video.loop = true;
+        video.loop = false;
         video.playsInline = true;
         return video;
       }
@@ -129,6 +169,7 @@ document.addEventListener('DOMContentLoaded', () => {
       current = (i + galleryMedia.length) % galleryMedia.length;
       const source = galleryMedia[current];
       stage.replaceChildren(buildMedia(source));
+      overlay.setAttribute('aria-label', source.alt || source.title || source.getAttribute('aria-label') || 'Media viewer');
       count.textContent = single ? '' : `${current + 1} / ${galleryMedia.length}`;
 
       // Archive items carry the post they came from
@@ -137,41 +178,47 @@ document.addEventListener('DOMContentLoaded', () => {
       if (post) link.href = post;
     };
 
-    // Inline loops would keep moving behind the blurred backdrop
-    const inlineVideos = galleryMedia.filter(el => el.tagName.toLowerCase() === 'video');
-
-    const open = i => {
-      lastFocus = document.activeElement;
-      show(i);
+    // Build the navigation list from the current filter.
+    const open = (source, trigger) => {
+      galleryMedia = allMedia.filter(el => !el.closest('[hidden]'));
+      single = galleryMedia.length < 2;
+      overlay.querySelectorAll('.lightbox-nav').forEach(btn => { btn.hidden = single; });
+      lastFocus = trigger;
+      pauseVideos();
+      show(galleryMedia.indexOf(source));
       overlay.hidden = false;
       document.body.classList.add('lightbox-open');
-      document.querySelectorAll('body > nav, body > main, body > footer, body > .mobile-header').forEach(el => { el.inert = true; });
-      inlineVideos.forEach(v => v.pause());
+      document.querySelectorAll('body > nav:not(.mobile-menu), body > main, body > footer, body > .mobile-header, body > .skip-work').forEach(el => { el.inert = true; });
       overlay.querySelector('.lightbox-close').focus();
     };
 
     const close = () => {
       overlay.hidden = true;
       document.body.classList.remove('lightbox-open');
-      document.querySelectorAll('body > nav, body > main, body > footer, body > .mobile-header').forEach(el => { el.inert = false; });
+      document.querySelectorAll('body > nav:not(.mobile-menu), body > main, body > footer, body > .mobile-header, body > .skip-work').forEach(el => { el.inert = false; });
       stage.replaceChildren();
-      inlineVideos.forEach(v => {
-        const rect = v.getBoundingClientRect();
-        if (!reducedMotion.matches && !document.hidden && rect.bottom > 0 && rect.top < innerHeight) v.play().catch(() => {});
-      });
-      if (lastFocus) lastFocus.focus();
+      if (lastFocus) lastFocus.focus({preventScroll:true});
     };
 
-    galleryMedia.forEach((el, i) => {
+    allMedia.forEach(el => {
+      // A clipped figure may be entirely invisible. Keep both controls outside it.
+      if (el.closest('.compare.interactive')) {
+        const section = el.closest('.compare');
+        const index = [...section.querySelectorAll('.proj-gallery img')].indexOf(el);
+        const button = section.querySelectorAll('.compare-control button')[index];
+        button.setAttribute('aria-label', 'Expand ' + button.textContent.trim() + ' ' + el.alt);
+        button.addEventListener('click', () => open(el, button));
+        return;
+      }
       if (['iframe', 'video'].includes(el.tagName.toLowerCase())) {
         // An iframe swallows its own clicks, so give embeds an expand button
         const button = document.createElement('button');
         button.className = 'expand-media';
         button.type = 'button';
-        button.setAttribute('aria-label', 'Expand video');
+        button.setAttribute('aria-label', 'Expand ' + (el.title || el.getAttribute('aria-label') || 'video'));
         button.innerHTML = '&#10530;';
-        button.addEventListener('click', () => open(i));
-        (el.closest('.gallery-item') || el.parentNode).appendChild(button);
+        button.addEventListener('click', () => open(el, button));
+        (el.closest('figure') || el.parentNode).appendChild(button);
         return;
       }
       el.classList.add('zoomable');
@@ -179,9 +226,9 @@ document.addEventListener('DOMContentLoaded', () => {
       el.setAttribute('role', 'button');
       el.setAttribute('aria-label', `Expand ${el.alt || 'media'}`);
       el.addEventListener('keydown', event => {
-        if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); open(i); }
+        if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); open(el, el); }
       });
-      el.addEventListener('click', () => open(i));
+      el.addEventListener('click', () => open(el, el));
     });
 
     overlay.addEventListener('click', e => {
@@ -199,6 +246,7 @@ document.addEventListener('DOMContentLoaded', () => {
         else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
       }
       if (e.key === 'Escape') close();
+      else if (e.target.matches('video')) return;
       else if (e.key === 'ArrowRight' && !single) show(current + 1);
       else if (e.key === 'ArrowLeft' && !single) show(current - 1);
     });
@@ -218,6 +266,7 @@ document.addEventListener('DOMContentLoaded', () => {
       mobileMenu.setAttribute('aria-hidden', String(!isOpen));
     };
     setMenu(false);
+    document.body.classList.add('menu-ready');
     burger.addEventListener('click', () => {
       setMenu(!burger.classList.contains('open'));
     });

@@ -1,4 +1,6 @@
-// Builds archive.html (served at /archive) — a 3-column archive grid — from an Instaloader export.
+// node build-instagram.js rebuilds /archive from the public items and labels in content/archive-items.json.
+// Set IG_ARCHIVE to an Instaloader posts directory to generate fresh derivatives and refresh that index.
+// Add alt text for new images before publishing. The full Instaloader export stays outside the repository.
 //
 // Source media is far too heavy to publish as-is (1.2 GB, mostly video), so
 // every item gets a web-sized derivative in media/instagram/:
@@ -12,7 +14,8 @@ const path = require('path');
 const os = require('os');
 const { execFile } = require('child_process');
 
-const ARCHIVE  = process.env.IG_ARCHIVE || '/Users/mitchellcraft/Projects/instagram-archive/posts';
+const ARCHIVE  = process.env.IG_ARCHIVE;
+const ITEMS = path.join(__dirname, 'content', 'archive-items.json');
 const OUT_DIR  = path.join(__dirname, 'media', 'instagram');
 const MANIFEST = path.join(OUT_DIR, 'manifest.json');
 
@@ -126,13 +129,23 @@ async function buildItem(slot) {
 
   return {
     base: slot.base,
-    date: slot.date,
-    shortcode: slot.shortcode,
-    isVideo: slot.isVideo,
     width: dims.width,
     height: dims.height,
-    poster: `${MEDIA_BASE}/${slot.base}.webp`,
-    video: slot.isVideo && VIDEO_MODE === 'host' ? `${MEDIA_BASE}/${slot.base}.mp4` : null,
+    isVideo: slot.isVideo,
+  };
+}
+
+function publicItem(item) {
+  const { base, isVideo } = item;
+  const code = base.replace(/^\d{4}-\d{2}-\d{2}_\d{2}-\d{2}-\d{2}_/, '');
+  return {
+    ...item,
+    bucket: bucketOf(item),
+    date: base.slice(0, 10),
+    shortcode: code.replace(/_\d+$/, ''),
+    slide: code.match(/_(\d+)$/)?.[1],
+    poster: `${MEDIA_BASE}/${base}.webp`,
+    video: isVideo && VIDEO_MODE === 'host' ? `${MEDIA_BASE}/${base}.mp4` : null,
   };
 }
 
@@ -190,16 +203,18 @@ function rowRatio(row) {
 }
 
 // ─── HTML ─────────────────────────────────────────────────────────────────────
-const assetVersion = ['style.css', 'script.js']
-  .map(f => Math.floor(fs.statSync(path.join(__dirname, f)).mtimeMs))
-  .reduce((a, b) => Math.max(a, b), 0)
-  .toString(36);
+const assetVersion = require('node:crypto').createHash('sha256')
+  .update(['style.css', 'script.js', 'media/archive/archive.js', 'media/archive/archive.css']
+    .map(f => fs.readFileSync(path.join(__dirname, f),'utf8')).join('\n'))
+  .digest('hex').slice(0,10);
 
 function renderItem(item) {
   const url = `https://www.instagram.com/p/${item.shortcode}/`;
-  const label = item.isVideo ? `Instagram video, ${item.date}` : `Instagram post, ${item.date}`;
+  const slide = item.slide ? `, slide ${item.slide}` : '';
+  const label = `${item.alt} (${item.isVideo ? 'video' : 'image'}${slide}, ${item.date})`
+    .replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');
   const badge = item.isVideo ? '\n          <span class="ig-play" aria-hidden="true"></span>' : '';
-  const media = `<img src="${item.poster}" alt="${label}" loading="lazy" data-base="${item.base}" data-post="${url}"` +
+  const media = `<img src="${item.poster}" alt="${label}" width="${item.width}" height="${item.height}" decoding="async" loading="lazy" data-base="${item.base}" data-post="${url}"` +
     (item.video ? ` data-video="${item.video}">` : '>');
 
   // Without a hosted clip there is nothing to open, so the poster links out
@@ -213,24 +228,33 @@ function renderItem(item) {
   return `
         <div class="ig-item">
           ${media}${badge}
+          <noscript><a href="${url}" aria-label="Open on Instagram — ${label}"></a></noscript>
         </div>`;
 }
 
-function buildPage(rows, items) {
-  const years = items.map(i => i.date.slice(0, 4));
+function buildPage(items) {
+  const years = [...new Set(items.map(i => i.date.slice(0, 4)))];
+  const posts = new Set(items.map(item => item.shortcode)).size;
   const span = `${Math.min(...years)}–${Math.max(...years)}`;
   const videos = items.filter(i => i.isVideo).length;
-  const description = `Visual archive of ${items.length} posts and ${videos} videos (${span}) from Mitchell Craft (@murchellcruft) — 3D, VFX, procedural experiments and generative work.`;
+  const description = `Mitchell Craft’s visual archive of 3D, VFX and procedural studies from ${span}. Explore ${items.length} items from ${posts} Instagram posts, including ${videos} videos.`;
   const ogImage = (items[0] && items[0].poster) || 'https://mitchellcraft.net/media/moncler-x-salehe-bembury/images/bg-01-Moncler_SaleheBembury_FW23_0660_VFX_Retouched.webp';
 
-  const grid = rows.map(row => {
-    // A trailing row with fewer than three items stretches to fill the width
-    // rather than leaving empty cells.
-    const cols = row.length < 3 ? `;--cols:${row.length}` : '';
+  const grid = years.map(year => {
+    const subset = items.filter(item => item.date.startsWith(year));
+    const count = subset.filter(item => item.isVideo).length;
+    const rows = packRows(subset).map(row => `
+      <div class="ig-row" style="--ratio:${rowRatio(row)}">${row.map(renderItem).join('')}
+      </div>`).join('');
     return `
-      <div class="ig-row" style="--ratio:${rowRatio(row)}${cols}">${row.map(renderItem).join('')}
-      </div>`;
+    <section class="archive-year" aria-labelledby="year-${year}">
+      <h2 id="year-${year}" tabindex="-1">${year}<span>${subset.length} items · ${count} videos</span></h2>
+      <div class="ig-grid">${rows}
+      </div>
+    </section>`;
   }).join('');
+  const jumpLinks = years.map(year => `<a href="#year-${year}">${year}</a>`).join('');
+  const options = years.map(year => `<option value="year-${year}">${year}</option>`).join('');
 
   return `<!DOCTYPE html>
 <html lang="en">
@@ -249,27 +273,29 @@ function buildPage(rows, items) {
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="stylesheet" href="style.css?v=${assetVersion}">
+  <link rel="stylesheet" href="media/archive/archive.css?v=${assetVersion}">
 </head>
-<body>
+<body id="archive-top" class="archive-page">
 
   <!-- Desktop Navigation -->
-  <nav class="nav-desktop">
+  <nav class="nav-desktop" aria-label="Main">
+    <a class="wordmark" href="/">Mitchell Craft</a>
     <ul>
       <li><a href="work.html">Work</a></li>
-      <li><a href="/archive" class="nav-active">Archive</a></li>
+      <li><a href="/archive" class="nav-active" aria-current="page">Archive</a></li>
       <li><a href="about.html">About</a></li>
     </ul>
   </nav>
 
   <!-- Mobile Header -->
-  <div class="mobile-header">
-    <span class="mobile-site-name">Mitchell Craft</span>
+  <header class="mobile-header">
+    <a href="/" class="mobile-site-name">Mitchell Craft</a>
     <button class="burger" id="burger" aria-label="Toggle menu">
       <span></span>
       <span></span>
       <span></span>
     </button>
-  </div>
+  </header>
 
   <!-- Mobile Menu -->
   <div class="mobile-menu" id="mobileMenu">
@@ -281,18 +307,26 @@ function buildPage(rows, items) {
   </div>
 
   <main>
-
-    <header class="site-header">
-      <div class="header-name">
-        <h1>Instagram Archive</h1>
-        <p class="tagline">${items.length} posts · ${videos} videos · ${span}</p>
-        <p class="tagline-sub">Everything posted to <a href="https://instagram.com/murchellcruft" target="_blank" rel="noopener noreferrer">@murchellcruft</a></p>
-      </div>
+    <header class="archive-intro">
+      <p>${span} <span aria-hidden="true">/</span> <a href="https://www.instagram.com/murchellcruft/" target="_blank" rel="noopener noreferrer">@murchellcruft ↗</a></p>
+      <h1>Instagram Archive</h1>
+      <p>${items.length} items from ${posts} posts, including ${videos} videos</p>
     </header>
 
-    <section class="ig-grid">${grid}
-    </section>
-
+    <div class="archive-tools">
+      <div class="archive-filter" role="group" aria-label="Show media" hidden>
+        <button type="button" aria-pressed="true" data-show="all">All</button>
+        <button type="button" aria-pressed="false" data-show="videos">Videos</button>
+      </div>
+      <nav class="archive-years" aria-label="Jump to year">${jumpLinks}</nav>
+      <select class="archive-jump" aria-label="Jump to year" hidden>
+        ${options}
+      </select>
+      <a class="archive-top" href="#archive-top" aria-label="Back to top">Top ↑</a>
+    </div>
+    <a class="archive-skip" href="#archive-end">Skip the gallery</a>
+${grid}
+    <a id="archive-end" href="#archive-top">Back to top ↑</a>
   </main>
 
   <!-- Footer -->
@@ -302,6 +336,7 @@ function buildPage(rows, items) {
     <a href="https://instagram.com/murchellcruft" target="_blank" rel="noopener noreferrer">@murchellcruft</a>
   </footer>
 
+  <script src="media/archive/archive.js?v=${assetVersion}"></script>
   <script src="script.js?v=${assetVersion}"></script>
 </body>
 </html>
@@ -309,7 +344,7 @@ function buildPage(rows, items) {
 }
 
 // ─── Main ─────────────────────────────────────────────────────────────────────
-(async () => {
+async function refreshIndex(existing) {
   if (!fs.existsSync(ARCHIVE)) {
     console.error(`Archive not found: ${ARCHIVE}`);
     process.exit(1);
@@ -343,14 +378,19 @@ function buildPage(rows, items) {
   });
 
   items.sort((a, b) => b.base.localeCompare(a.base));
-  items.forEach(i => { i.bucket = bucketOf(i); });
+  const labels = new Map(existing.map(({ base, alt }) => [base, alt]));
+  const updated = items.map(item => ({ ...item, alt: labels.get(item.base) || '' }));
+  if (!updated.length) throw new Error('No items to publish');
+  fs.writeFileSync(MANIFEST, JSON.stringify(updated.map(publicItem), null, 2), 'utf8');
+  fs.writeFileSync(ITEMS, '[\n  ' + updated.map(item => JSON.stringify(item)).join(',\n  ') + '\n]\n');
+  return updated;
+}
 
-  fs.writeFileSync(MANIFEST, JSON.stringify(items, null, 2), 'utf8');
-
-  const rows = packRows(items);
-  fs.writeFileSync(path.join(__dirname, 'archive.html'), buildPage(rows, items), 'utf8');
-
-  const full = rows.filter(r => r.length === 3).length;
-  const buckets = [...new Set(items.map(i => i.bucket))].sort();
-  console.log(`\n✓  archive.html — ${rows.length} rows (${full} full), ratios: ${buckets.join(', ')}`);
+(async () => {
+  const existing = JSON.parse(fs.readFileSync(ITEMS, 'utf8'));
+  const items = ARCHIVE ? await refreshIndex(existing) : existing;
+  const missing = items.filter(item => !item.alt.trim());
+  if (missing.length) throw new Error(`Add descriptions for ${missing.length} new items to ${ITEMS} and rerun without IG_ARCHIVE.`);
+  fs.writeFileSync(path.join(__dirname, 'archive.html'), buildPage(items.map(publicItem)), 'utf8');
+  console.log(`✓  archive.html — ${items.length} labeled items`);
 })();

@@ -9,23 +9,22 @@ async function load(play){
   if(!context)throw Error('WebGL 2 is unavailable');
   const {startField}=await import('./engine.js');
   active=await startField({canvas,button,context,playOnStart:play,onFatal:fallback});
-  if(play&&document.body.dataset.fieldUi==='off'&&new URLSearchParams(location.search).get('ui')!=='1')button.hidden=true;
   void arrival.reveal();
  }catch(error){fallback(error);}
  finally{loading=false;button.disabled=false;}
 }
 function fallback(error){
  active?.dispose();active=null;canvas.classList.remove('ready');canvas.dataset.state='fallback';
- button.hidden=false;button.textContent='Retry motion';button.removeAttribute('aria-pressed');
+ button.hidden=false;button.textContent='Retry motion';delete button.dataset.paused;
  const status=document.querySelector('#qa-status');if(status)status.textContent='Fallback: '+error.message;
  void arrival.reveal();
  console.warn('Showing the flower still:',error.message);
 }
 button.addEventListener('click',()=>{if(!active)void load(true);});
-if(preference.matches&&!document.querySelector('#study-time')){
+if((preference.matches||navigator.connection?.saveData)&&!document.querySelector('#study-time')){
  canvas.dataset.state='still';
  button.hidden=false;
- button.textContent='Play motion';
+ button.textContent='Play motion';button.dataset.paused='true';
  void arrival.reveal();
 }else{
  button.hidden=true;

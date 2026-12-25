@@ -22,6 +22,12 @@ The server binds to 127.0.0.1 only. `/__preview/` serves allowlisted portfolio a
 
 ## Site edits
 
-`generate-projects.js` is the source for the portfolio homepage and `projects/*.html`. Edit the generator, then run `npm run generate`. While `coming-soon.html` exists, the generator copies it to the public `index.html` and retains the portfolio homepage in the ignored `.review/portfolio-homepage.html`. The workshop's **Work / homepage** still previews that draft with its existing notes; choose **Coming soon / temporary homepage** to review the public landing page. Remove `coming-soon.html` and regenerate when the full homepage is ready to launch. `about.html` is maintained by hand. Regeneration updates its asset version. Refresh the workshop preview after source edits.
+Maintain the flower homepage in `index.html` and `media/flower-field/`. Edit the copy and selections in `content/projects.json` and the layout in `generate-projects.js`. The generator renders `work.html` and all 15 project pages. Edit `about.html` and `404.html` by hand. Their shared asset versions refresh during generation.
+
+Use `content/archive-items.json` for the Archive. Leave `IG_ARCHIVE` unset for a normal build. To refresh the index from an export, follow the instructions in `build-instagram.js`. Review the new labels before publishing.
+
+1. For new source media only, update `tools/portfolio/shots.json` and run `node tools/portfolio/media.cjs` with FFmpeg, ffprobe and Sharp available. Check in the generated derivatives and media index.
+2. Run `npm run generate` and `npm run test:portfolio`. Review the generated pages, including mobile layouts, keyboard navigation and video captions.
+3. Run `npm run check:links` with network access. Inspect any blocked or unexpected destinations. Individual Archive post links are excluded from this check.
 
 Run `npm run test:review` for persistence, exports, file isolation and media-range checks. Browser QA should cover pin capture/save/jump, context autosave, navigation, mobile preview and private draft access.

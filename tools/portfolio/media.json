@@ -1,0 +1,350 @@
+{
+  "media/effect-maker/video/01-hero_with_handles.webm": {
+    "poster": "media/portfolio/posters/01-hero-with-handles.webp",
+    "width": 1449,
+    "height": 928,
+    "silent": true
+  },
+  "media/effect-maker/video/channel_page_preview.webm": {
+    "poster": "media/portfolio/posters/channel-page-preview.webp",
+    "width": 1314,
+    "height": 1346,
+    "silent": true
+  },
+  "media/effect-maker/video/desktop_preview.webm": {
+    "poster": "media/portfolio/posters/desktop-preview.webp",
+    "width": 546,
+    "height": 590,
+    "silent": true
+  },
+  "media/effect-maker/video/shorts_preview.webm": {
+    "poster": "media/portfolio/posters/shorts-preview.webp",
+    "width": 1314,
+    "height": 1346,
+    "silent": true
+  },
+  "media/effect-maker/video/GamePlus40_labeled_v2.webm": {
+    "poster": "media/portfolio/posters/gameplus40-labeled-v2.webp",
+    "width": 608,
+    "height": 1080,
+    "silent": false
+  },
+  "media/effect-maker/video/dbo-cc_labeled_v2.webm": {
+    "poster": "media/portfolio/posters/dbo-cc-labeled-v2.webp",
+    "width": 608,
+    "height": 1080,
+    "silent": false
+  },
+  "media/effect-maker/video/haleycatpawz_labeled_v2.webm": {
+    "poster": "media/portfolio/posters/haleycatpawz-labeled-v2.webp",
+    "width": 608,
+    "height": 1080,
+    "silent": false
+  },
+  "media/effect-maker/video/hirostudiocom_labeled_v2.webm": {
+    "poster": "media/portfolio/posters/hirostudiocom-labeled-v2.webp",
+    "width": 608,
+    "height": 1080,
+    "silent": false
+  },
+  "media/effect-maker/video/janmahavan_labeled_v2.webm": {
+    "poster": "media/portfolio/posters/janmahavan-labeled-v2.webp",
+    "width": 608,
+    "height": 1080,
+    "silent": false
+  },
+  "media/effect-maker/video/juliadudokk_labeled_v2.webm": {
+    "poster": "media/portfolio/posters/juliadudokk-labeled-v2.webp",
+    "width": 608,
+    "height": 1080,
+    "silent": false
+  },
+  "media/effect-maker/video/manuborrero_labeled_v2.webm": {
+    "poster": "media/portfolio/posters/manuborrero-labeled-v2.webp",
+    "width": 608,
+    "height": 1080,
+    "silent": true
+  },
+  "media/effect-maker/video/riandersonc_labeled_v2.webm": {
+    "poster": "media/portfolio/posters/riandersonc-labeled-v2.webp",
+    "width": 608,
+    "height": 1080,
+    "silent": true
+  },
+  "media/effect-maker/video/shcreation_labeled_v2.webm": {
+    "poster": "media/portfolio/posters/shcreation-labeled-v2.webp",
+    "width": 608,
+    "height": 1080,
+    "silent": true
+  },
+  "media/effect-maker/video/the.infotainer_labeled_v2.webm": {
+    "poster": "media/portfolio/posters/the-infotainer-labeled-v2.webp",
+    "width": 608,
+    "height": 1080,
+    "silent": false
+  },
+  "media/ai-art-control/video/01-velvet-second-wind.mp4": {
+    "poster": "media/portfolio/posters/01-velvet-second-wind.webp",
+    "width": 1080,
+    "height": 1920,
+    "silent": true
+  },
+  "media/ai-art-control/video/02-velvet-spin-cycle.mp4": {
+    "poster": "media/portfolio/posters/02-velvet-spin-cycle.webp",
+    "width": 1080,
+    "height": 1920,
+    "silent": true
+  },
+  "media/hometopia/video/01-hometopia-gameplay-trailer.mp4": {
+    "poster": "media/portfolio/posters/01-hometopia-gameplay-trailer.webp",
+    "width": 1280,
+    "height": 720,
+    "silent": false
+  },
+  "media/hometopia/video/Timeline-1_00000225.mp4": {
+    "poster": "media/portfolio/posters/timeline-1-00000225.webp",
+    "width": 1280,
+    "height": 720,
+    "silent": false
+  },
+  "media/hometopia/video/Timeline-2_00000000.mp4": {
+    "poster": "media/portfolio/posters/timeline-2-00000000.webp",
+    "width": 1280,
+    "height": 720,
+    "silent": false
+  },
+  "media/1000-deaths/MosnterSKin-1.mp4": {
+    "poster": "media/portfolio/posters/mosnterskin-1.webp",
+    "width": 1280,
+    "height": 1280,
+    "silent": true
+  },
+  "media/cecile-b-evans-reality-or-not/video/01-SC1SH5.mp4": {
+    "poster": "media/portfolio/posters/01-sc1sh5.webp",
+    "width": 1600,
+    "height": 900,
+    "silent": true
+  },
+  "media/cecile-b-evans-reality-or-not/video/03-MLSC2-SH6-Prores.mp4": {
+    "poster": "media/portfolio/posters/03-mlsc2-sh6-prores.webp",
+    "width": 1600,
+    "height": 900,
+    "silent": true
+  },
+  "media/cecile-b-evans-reality-or-not/video/05-AVF1_4k-prores.mp4": {
+    "poster": "media/portfolio/posters/05-avf1-4k-prores.webp",
+    "width": 1600,
+    "height": 900,
+    "silent": true
+  },
+  "media/cecile-b-evans-reality-or-not/video/06-AVF_flood.mp4": {
+    "poster": "media/portfolio/posters/06-avf-flood.webp",
+    "width": 1280,
+    "height": 720,
+    "silent": true
+  },
+  "media/cecile-b-evans-reality-or-not/video/09-CoR-Scene-2-with-grain.mp4": {
+    "poster": "media/portfolio/posters/09-cor-scene-2-with-grain.webp",
+    "width": 1600,
+    "height": 900,
+    "silent": false
+  },
+  "media/miu-miu-fall-winter-2024/video/01-GIWLyhMg3sR0yVgDAEq0fITiBB8DbpR1AAAF.mp4": {
+    "poster": "media/portfolio/posters/01-giwlyhmg3sr0yvgdaeq0fitibb8dbpr1aaaf.webp",
+    "width": 1600,
+    "height": 900,
+    "silent": false
+  },
+  "media/miu-miu-fall-winter-2024/video/02-MAIN-SECTION.mp4": {
+    "poster": "media/portfolio/posters/02-main-section.webp",
+    "width": 1034,
+    "height": 720,
+    "silent": true
+  },
+  "media/miu-miu-fall-winter-2024/video/03-52702927_1107548220373089_5220130859166115193_n.mp4": {
+    "poster": "media/portfolio/posters/03-52702927-1107548220373089-5220130859166115193-n.webp",
+    "width": 1080,
+    "height": 1920,
+    "silent": false
+  },
+  "media/miu-miu-fall-winter-2024/video/04-316617052_3616096215299665_4094932517025216200_n.mp4": {
+    "poster": "media/portfolio/posters/04-316617052-3616096215299665-4094932517025216200-n.webp",
+    "width": 1080,
+    "height": 1920,
+    "silent": false
+  },
+  "media/elena-velez-yr-003-how-s-my-driving/video/01-ELENA_HERO.mp4": {
+    "poster": "media/portfolio/posters/01-elena-hero.webp",
+    "width": 1600,
+    "height": 900,
+    "silent": false
+  },
+  "media/elena-velez-yr-003-how-s-my-driving/video/02-Elena_Cutdown_1_9x16.mp4": {
+    "poster": "media/portfolio/posters/02-elena-cutdown-1-9x16.webp",
+    "width": 1080,
+    "height": 1920,
+    "silent": false
+  },
+  "media/elena-velez-yr-003-how-s-my-driving/video/03-Elena_Cutdown_6_9x16.mp4": {
+    "poster": "media/portfolio/posters/03-elena-cutdown-6-9x16.webp",
+    "width": 1080,
+    "height": 1920,
+    "silent": false
+  },
+  "media/elena-velez-yr-003-how-s-my-driving/video/04-Elena_Cutdown_8_9x16.mp4": {
+    "poster": "media/portfolio/posters/04-elena-cutdown-8-9x16.webp",
+    "width": 1080,
+    "height": 1920,
+    "silent": false
+  },
+  "media/elena-velez-yr-003-how-s-my-driving/video/05-Elena_Cutdown_8.mp4": {
+    "poster": "media/portfolio/posters/05-elena-cutdown-8.webp",
+    "width": 1600,
+    "height": 900,
+    "silent": false
+  },
+  "media/procedural-works/video/01-incworks-procedural-fog-forest-16_9_scrap.mp4": {
+    "poster": "media/portfolio/posters/01-incworks-procedural-fog-forest-16-9-scrap.webp",
+    "width": 1600,
+    "height": 900,
+    "silent": true
+  },
+  "media/procedural-works/video/03-incworks-procedural-woods60001-0250.mp4": {
+    "poster": "media/portfolio/posters/03-incworks-procedural-woods60001-0250.webp",
+    "width": 1600,
+    "height": 1600,
+    "silent": true
+  },
+  "media/procedural-works/video/04-incworks-procedural-Kinetic_System-1.mp4": {
+    "poster": "media/portfolio/posters/04-incworks-procedural-kinetic-system-1.webp",
+    "width": 1080,
+    "height": 1080,
+    "silent": true
+  },
+  "media/la-kings-jumbotron/video/01-inc-lakings-Yoomxlakings-Gifcomp-2K-1-Compressed.mp4": {
+    "poster": "media/portfolio/posters/01-inc-lakings-yoomxlakings-gifcomp-2k-1-compressed.webp",
+    "width": 1600,
+    "height": 900,
+    "silent": false
+  },
+  "media/bring-me-the-horizon-amen/video/01-Daryl1.mp4": {
+    "poster": "media/portfolio/posters/01-daryl1.webp",
+    "width": 1600,
+    "height": 900,
+    "silent": false
+  },
+  "media/bring-me-the-horizon-amen/video/02-Uzi-Clip.mp4": {
+    "poster": "media/portfolio/posters/02-uzi-clip.webp",
+    "width": 1600,
+    "height": 900,
+    "silent": false
+  },
+  "media/pitstop-album-promos/video/01-incworks-Missing-One-2-optimized.mp4": {
+    "poster": "media/portfolio/posters/01-incworks-missing-one-2-optimized.webp",
+    "width": 1280,
+    "height": 1280,
+    "silent": false
+  },
+  "media/pitstop-album-promos/video/02-incworks-Frame-3-optimized.mp4": {
+    "poster": "media/portfolio/posters/02-incworks-frame-3-optimized.webp",
+    "width": 1280,
+    "height": 1280,
+    "silent": false
+  },
+  "media/pitstop-album-promos/video/03-incworks-Analogue-Remote-3-1-optimized.mp4": {
+    "poster": "media/portfolio/posters/03-incworks-analogue-remote-3-1-optimized.webp",
+    "width": 1280,
+    "height": 1280,
+    "silent": false
+  },
+  "media/effect-maker/images/maxresdefault.webp": {
+    "small": "media/portfolio/cards/effectmaker-640.webp",
+    "large": "media/portfolio/cards/effectmaker-1280.webp",
+    "width": 1280,
+    "height": 720
+  },
+  "media/ai-art-control/images/thumbs/bg-01-harlem-velvet-duo.webp": {
+    "small": "media/portfolio/cards/ai-art-control-640.webp",
+    "large": "media/portfolio/cards/ai-art-control-1280.webp",
+    "width": 1280,
+    "height": 720
+  },
+  "media/hometopia/images/thumbs/bg-01-hometopia.webp": {
+    "small": "media/portfolio/cards/hometopia-640.webp",
+    "large": "media/portfolio/cards/hometopia-1280.webp",
+    "width": 1280,
+    "height": 720
+  },
+  "images/1000deaths.jpg": {
+    "small": "media/portfolio/cards/1000deaths-640.webp",
+    "large": "media/portfolio/cards/1000deaths-1280.webp",
+    "width": 1280,
+    "height": 720
+  },
+  "media/void-climber/images/thumbs/01-Screenshot_-5.webp": {
+    "small": "media/portfolio/cards/voidclimber-640.webp",
+    "large": "media/portfolio/cards/voidclimber-1280.webp",
+    "width": 1280,
+    "height": 720
+  },
+  "media/moncler-x-salehe-bembury/images/bg-01-Moncler_SaleheBembury_FW23_0660_VFX_Retouched.webp": {
+    "small": "media/portfolio/cards/moncler-640.webp",
+    "large": "media/portfolio/cards/moncler-1280.webp",
+    "width": 1280,
+    "height": 720
+  },
+  "media/cecile-b-evans-reality-or-not/images/thumbs/bg-01-REALITY-OR-NOT-STILL-13-2.webp": {
+    "small": "media/portfolio/cards/realityornot-640.webp",
+    "large": "media/portfolio/cards/realityornot-1280.webp",
+    "width": 1280,
+    "height": 720
+  },
+  "media/miu-miu-fall-winter-2024/images/bg-01-429753658_18425388745049890_4814345837404597800_n-topaz-enhance-2x.webp": {
+    "small": "media/portfolio/cards/miumiu-640.webp",
+    "large": "media/portfolio/cards/miumiu-1280.webp",
+    "width": 1280,
+    "height": 720
+  },
+  "images/ultraman.jpg": {
+    "small": "media/portfolio/cards/ultraman-640.webp",
+    "large": "media/portfolio/cards/ultraman-1280.webp",
+    "width": 1280,
+    "height": 720
+  },
+  "media/elena-velez-yr-003-how-s-my-driving/images/bg-01-elena-hero-clean.webp": {
+    "small": "media/portfolio/cards/elena-640.webp",
+    "large": "media/portfolio/cards/elena-1280.webp",
+    "width": 1280,
+    "height": 720
+  },
+  "media/procedural-works/images/thumbs/01-inc-procedural-RainGrass4-optimized.webp": {
+    "small": "media/portfolio/cards/procedural-640.webp",
+    "large": "media/portfolio/cards/procedural-1280.webp",
+    "width": 1280,
+    "height": 720
+  },
+  "media/la-kings-jumbotron/images/thumbs/02-3.webp": {
+    "small": "media/portfolio/cards/lakings-640.webp",
+    "large": "media/portfolio/cards/lakings-1280.webp",
+    "width": 1280,
+    "height": 720
+  },
+  "media/megan-thee-stallion-cobra/images/thumbs/bg-01-megan-thee-stallion-cobra-tgj-1.webp": {
+    "small": "media/portfolio/cards/megan-640.webp",
+    "large": "media/portfolio/cards/megan-1280.webp",
+    "width": 1280,
+    "height": 720
+  },
+  "media/bring-me-the-horizon-amen/images/thumbs/bg-01-uzi_scoials1.webp": {
+    "small": "media/portfolio/cards/bmth-640.webp",
+    "large": "media/portfolio/cards/bmth-1280.webp",
+    "width": 1280,
+    "height": 720
+  },
+  "media/pitstop-album-promos/images/poster.jpg": {
+    "small": "media/portfolio/cards/pitstop-640.webp",
+    "large": "media/portfolio/cards/pitstop-1280.webp",
+    "width": 1280,
+    "height": 720
+  }
+}

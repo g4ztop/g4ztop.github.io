@@ -104,3 +104,123 @@ body[data-editing-intro] #scene-controls,body[data-editing-intro] #scene-control
 .identity nav span { color:#d0cdc1;font-size:14px; }
 .identity .site-status { margin-top:18px;font-size:12.5px;color:#d4d1c5; }
 @media(max-width:600px) { .identity .identity-bio { max-width:34ch;font-size:13px; } }
+
+/* The poster and navigation are ready before the optional WebGL scene. */
+.portfolio-home .page {
+  --gutter: clamp(20px, 4vw, 80px);
+  min-height: 100dvh;
+  padding: max(16px, 3svh) var(--gutter) max(14px, env(safe-area-inset-bottom), 2.5svh);
+  background: linear-gradient(180deg, #040304c9, #0403046b 30%, transparent 63%, transparent 74%, #030303ed),
+              radial-gradient(ellipse at 15% 28%, #040304a8, transparent 56%);
+}
+.field-header, .field-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  column-gap: 18px;
+}
+.portfolio-home a, .portfolio-home button { pointer-events: auto; }
+.portfolio-home nav { display: flex; align-items: center; gap: 0 clamp(18px, 2vw, 36px); flex-wrap: wrap; }
+.portfolio-home nav a, .location {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  text-decoration: none;
+  color: #fffaf0;
+  text-shadow: 0 1px 8px #000;
+}
+.portfolio-home nav a:hover { text-decoration: underline; }
+.location { gap: 12px; }
+.portfolio-home .identity {
+  margin: clamp(40px, 9svh, 148px) 0 0;
+  text-shadow: 0 2px 25px #10061180;
+}
+.portfolio-home .identity h1 {
+  font-size: clamp(38px, 10vw, 122px);
+  font-weight: 470;
+  line-height: 1;
+  letter-spacing: -.058em;
+  margin: 0 0 19px -.055em;
+  text-wrap: balance;
+}
+.portfolio-home .identity .identity-role {
+  font-size: clamp(16px, 1.45vw, 22px);
+  max-width: 42ch;
+  line-height: 1.42;
+  text-wrap: balance;
+  letter-spacing: -.015em;
+  color: #fffaf0;
+}
+.portfolio-home .identity nav { margin-top: 25px; row-gap: 5px; }
+.portfolio-home .identity a { font-size: 15px; font-weight: 500; }
+.portfolio-home .identity a span { font-size: 18px; color: inherit; }
+.portfolio-home a.enter-portfolio {
+  padding: 0 22px;
+  gap: 16px;
+  background: #f8f5eb;
+  color: #0e1010;
+  border-radius: 999px;
+  text-shadow: none;
+  transition: background-color .2s;
+}
+.portfolio-home a.enter-portfolio:hover { text-decoration: none; background: #efb9c4; }
+.portfolio-home a.featured-project { text-shadow: 0 1px 5px #000, 0 1px 20px #000; }
+.field-footer { margin-top: auto; padding-top: clamp(90px, 16svh, 200px); }
+.portfolio-home #motion.motion-toggle {
+  position: static;
+  min-height: 44px;
+  border-radius: 999px;
+  padding: 0 17px;
+  border-color: #f5f2e861;
+  background: #110c0e90;
+  font-size: 13px;
+}
+.portfolio-home #motion:hover { background: #080808; border-color: #f5f2e8; }
+.portfolio-home #motion[data-paused]::before {
+  content: "";
+  display: inline-block;
+  height: 10px;
+  margin-right: 9px;
+  vertical-align: -1px;
+  width: 3px;
+  border-inline: 2px solid;
+}
+.portfolio-home #motion[data-paused="true"]::before {
+  width: 0;
+  height: 0;
+  border: 5px solid transparent;
+  border-right: 0;
+  border-left: 8px solid;
+}
+@media (max-width: 640px) {
+  .portfolio-home .page {
+    background: linear-gradient(180deg, #040304d9, #04030499 38%, transparent 61%, #03030318 70%, #030303f5);
+  }
+  .field-header { column-gap: 8px; }
+  .location { gap: 8px; font-size: 13px; }
+  .flower-mark { width: 22px; height: 22px; }
+  .portfolio-home nav { column-gap: 15px; }
+  .portfolio-home nav a { font-size: 13px; }
+  .portfolio-home .identity { margin-top: 8svh; }
+  .portfolio-home .identity h1 { font-size: 14vw; }
+  .portfolio-home .identity nav { margin-top: 20px; }
+  .portfolio-home .identity a { font-size: 14px; }
+  .portfolio-home a.enter-portfolio { padding: 0 16px; gap: 10px; }
+  .field-footer { flex-direction: column-reverse; align-items: flex-start; gap: 8px; }
+  .field-footer nav { justify-content: space-between; width: 100%; }
+}
+@media (max-width: 370px) {
+  .portfolio-home nav { column-gap: 12px; }
+  .location .flower-mark { display: none; }
+  .field-footer nav { display: grid; grid-template-columns: 1fr 1fr; }
+  .field-footer { padding-top: 30px; }
+  .portfolio-home .identity nav { align-items: flex-start; flex-direction: column; }
+}
+@media (max-height: 520px) {
+  .portfolio-home .identity { margin-top: 14px; }
+  .portfolio-home .identity h1 { font-size: clamp(36px, 8vw, 56px); margin-bottom: 10px; }
+  .portfolio-home .identity nav { margin-top: 14px; }
+  .field-footer { padding-top: 20px; }
+}

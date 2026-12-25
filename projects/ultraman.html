@@ -1,27 +1,33 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ULTRAMAN CONNECTION — Mitchell Craft</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Ultraman Connection — Mitchell Craft</title>
   <meta name="description" content="Lead Unreal Artist Mitchell Craft architected the Blender-to-UE5 virtual production pipeline and environments for Tsuburaya&#39;s Ultraman Connection.">
   <link rel="canonical" href="https://mitchellcraft.net/projects/ultraman.html">
-  <meta property="og:title" content="ULTRAMAN CONNECTION — Mitchell Craft">
+  <meta property="og:title" content="Ultraman Connection — Mitchell Craft">
   <meta property="og:description" content="Lead Unreal Artist Mitchell Craft architected the Blender-to-UE5 virtual production pipeline and environments for Tsuburaya&#39;s Ultraman Connection.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://mitchellcraft.net/projects/ultraman.html">
-  <meta property="og:image" content="https://mitchellcraft.net/media/ultraman-connection/image13.webp">
+  <meta property="og:image" content="https://mitchellcraft.net/media/portfolio/cards/ultraman-1280.webp">
   <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="preload" href="../media/flower-field/fonts/SpaceGrotesk-Variable.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="../style.css?v=cb04b30dd2">
   <script type="application/ld+json">
-  {
+{
   "@context": "https://schema.org",
   "@type": "CreativeWork",
-  "name": "ULTRAMAN CONNECTION",
-  "description": "Lead Unreal Artist Mitchell Craft architected the Blender-to-UE5 virtual production pipeline and environments for Tsuburaya's Ultraman Connection.",
+  "name": "Ultraman Connection",
   "url": "https://mitchellcraft.net/projects/ultraman.html",
-  "image": "https://mitchellcraft.net/media/ultraman-connection/image13.webp",
+  "description": "Lead Unreal Artist Mitchell Craft architected the Blender-to-UE5 virtual production pipeline and environments for Tsuburaya's Ultraman Connection.",
+  "image": "https://mitchellcraft.net/media/portfolio/cards/ultraman-1280.webp",
   "creator": {
     "@type": "Person",
+    "@id": "https://mitchellcraft.net/#person",
     "name": "Mitchell Craft",
     "url": "https://mitchellcraft.net/"
   },
@@ -29,125 +35,80 @@
   "keywords": "Virtual Production, Unreal Engine 5, Blender Pipeline"
 }
   </script>
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="icon" href="/favicon.ico" sizes="32x32">
-  <link rel="stylesheet" href="../style.css?v=my28ze09">
 </head>
-<body class="project-page">
-
-  <!-- Desktop Navigation -->
-  <nav class="nav-desktop">
+<body id="top" class="project-page">
+  <a class="skip-work" href="#media">Skip to media</a>
+  <a class="skip-work" href="#contact">Skip to contact</a>
+  <nav class="nav-desktop" aria-label="Main">
+    <a class="wordmark" href="/">Mitchell Craft</a>
     <ul>
       <li><a href="../work.html">Work</a></li>
       <li><a href="/archive">Archive</a></li>
       <li><a href="../about.html">About</a></li>
     </ul>
   </nav>
-
-  <!-- Mobile Header -->
-  <div class="mobile-header">
-    <span class="mobile-site-name">Mitchell Craft</span>
-    <button class="burger" id="burger" aria-label="Toggle menu">
+  <header class="mobile-header">
+    <a class="mobile-site-name" href="/">Mitchell Craft</a>
+    <button class="burger" id="burger" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobileMenu">
       <span></span><span></span><span></span>
     </button>
-  </div>
-
-  <!-- Mobile Menu -->
-  <div class="mobile-menu" id="mobileMenu">
-    <ul>
+  </header>
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile"><ul>
       <li><a href="../work.html">Work</a></li>
       <li><a href="/archive">Archive</a></li>
       <li><a href="../about.html">About</a></li>
-    </ul>
-  </div>
-
+    </ul></nav>
   <main>
+    <header class="project-head" data-review-id="case-overview">
+      <div class="project-line"><a href="../work.html#media">← Work</a><span>09 / 15</span></div>
+      <div class="project-titles">
+        <div><p class="index-label">2022 <span> / </span> Lead Unreal Artist</p>
+        <h1>Ultraman Connection</h1></div>
+        <p class="case-deck">I built the Blender-to-Unreal pipeline for a live broadcast set.</p>
+      </div>
 
-    <a href="../work.html" class="back-link">Work</a>
+    </header>
+    <div id="media" class="feature">
+      <figure class="proj-hero">
+        <div class="hero-frame"><img src="../media/ultraman-connection/image13.webp" alt="Hangar detail · The red fighter seen through a set of narrow windows." width="1999" height="837" fetchpriority="high"></div>
+        <figcaption class="media-caption">Hangar detail · The red fighter seen through a set of narrow windows.</figcaption>
+      </figure>
 
-    <!-- Project Header -->
-    <div class="proj-header">
-      <h1>ULTRAMAN CONNECTION</h1>
+    </div>
 
-      <div class="tags">
-        <span>Virtual Production</span>
-              <span>Unreal Engine 5</span>
-              <span>Blender Pipeline</span>
+    <div class="project-notes">
+      <dl><div><dt>Role</dt><dd>Lead Unreal Artist</dd></div><div><dt>Client</dt><dd>Elevate Pictures / Iceberg Theory</dd></div></dl>
+      <div><p>As Lead Unreal Artist, I brought animation from Blender into Unreal Engine 5 and assembled modular hangars, displays and lighting rigs. The set had to render during the broadcast. Keeping the lighting and holographic displays adjustable in Unreal let the crew change the scene without waiting for a new offline render.</p>
       </div>
     </div>
+    <section id="sets" class="study " aria-labelledby="sets-title">
+      <header><h2 id="sets-title">Two live sets</h2><p>The hangar uses physical repetition to establish scale. In the command center, animated displays carry the movement.</p></header>
 
-    <!-- Meta -->
-    <div class="proj-meta">
-
-        <div class="meta-item">
-          <label>Year</label>
-          <span>2022</span>
-        </div>
-
-        <div class="meta-item">
-          <label>Role</label>
-          <span>Lead Unreal Artist</span>
-        </div>
-
-        <div class="meta-item">
-          <label>Client</label>
-          <span>Elevate Pictures / Iceberg Theory</span>
-        </div>
-
-
-    </div>
-
-    <section class="case-overview" data-review-id="case-overview" aria-label="Project overview">
-      <p class="case-deck">Blender-to-UE5 live virtual production pipeline.</p>
-      <dl class="case-facts"><div><dt>Brief</dt><dd>Real-time broadcast sets for Ultraman Connection</dd></div><div><dt>Approach</dt><dd>Modular UE5 hangars, holographic HUDs &amp; lighting</dd></div><div><dt>Delivery</dt><dd>Live-streamed global Ultraman events</dd></div></dl>
+      <div class="proj-gallery count-2">
+      <figure class="gallery-item">
+        <div class="media-frame"><img src="../media/ultraman-connection/image33.webp" alt="Hangar floor · Repeated fighter modules sit under the same overhead lighting rig." width="1999" height="837" loading="lazy"></div>
+        <figcaption class="media-caption">Hangar floor · Repeated fighter modules sit under the same overhead lighting rig.</figcaption>
+      </figure>
+      <figure class="gallery-item">
+        <div class="media-frame"><img src="../media/ultraman-connection/image38-e1681494273877.webp" alt="Command center · The planetary display and side panels are independent of the room geometry." width="1999" height="824" loading="lazy"></div>
+        <figcaption class="media-caption">Command center · The planetary display and side panels are independent of the room geometry.</figcaption>
+      </figure>
+      </div>
     </section>
 
-    <!-- Hero -->
-    <figure class="proj-hero" style="margin:0 0 36px;">
-      <div class="hero-frame"><img src="../media/ultraman-connection/image13.webp" alt="Real-time Unreal Engine 5 sci-fi hangar bay — built for live-rendered Ultraman Connection broadcasts." width="1999" height="837" loading="lazy"></div>
-      <figcaption class="media-caption">Real-time Unreal Engine 5 sci-fi hangar bay — built for live-rendered Ultraman Connection broadcasts.</figcaption>
-    </figure>
-
-    <!-- Description -->
-    <p class="proj-description">Ultraman Connection is the official global digital hub and live-streamed virtual event series for Tsuburaya Productions' Ultraman, produced by Iceberg Theory (a joint venture of Elevate Pictures, Starlight Runner, and New Rockstars).</p>
-    <p class="proj-description">As Lead Unreal Artist, I architected and operated the Blender-to-Unreal Engine 5 animation and virtual production pipeline—building real-time sci-fi hangar bays, command-center sets, holographic displays, lighting rigs, and performance optimizations for live-rendered broadcast delivery aligned with franchise art direction.</p>
-
-    <!-- Gallery -->
-    <div class="proj-gallery">
-
-        <figure class="gallery-item">
-          <div class="media-frame">
-            <img src="../media/ultraman-connection/image33.webp" alt="UE5 hangar bay with modular red fighter fleet and real-time volumetric lighting." width="1999" height="837" loading="lazy">
-          </div>
-          <figcaption class="media-caption">UE5 hangar bay with modular red fighter fleet and real-time volumetric lighting.</figcaption>
-        </figure>
-        <figure class="gallery-item">
-          <div class="media-frame">
-            <img src="../media/ultraman-connection/image38-e1681494273877.webp" alt="Real-time command center set featuring animated holographic planetary HUD displays." width="1999" height="824" loading="lazy">
-          </div>
-          <figcaption class="media-caption">Real-time command center set featuring animated holographic planetary HUD displays.</figcaption>
-        </figure>
-    </div>
-
-    <!-- Prev / Next -->
-    <div class="proj-nav">
-      <a href="miumiu.html" class="nav-prev">MIU MIU FALL/WINTER 2024</a>
-      <a href="elena.html" class="nav-next">ELENA VELEZ</a>
-    </div>
-
+    <nav class="proj-nav" aria-label="Other projects">
+      <a href="miumiu.html"><span>← Previous</span>Miu Miu</a>
+      <a href="mailto:mitchell.a.craft@gmail.com">Contact Mitchell ↗</a>
+      <a href="elena.html"><span>Next →</span>Elena Velez</a>
+    </nav>
   </main>
-
-  <!-- Footer -->
-  <footer class="site-footer">
+  <footer class="site-footer" id="contact">
     <a href="mailto:mitchell.a.craft@gmail.com">mitchell.a.craft@gmail.com</a>
-    <span class="footer-sep">·</span>
-    <a href="https://www.linkedin.com/in/mitchell-c-1a5757141/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-    <span class="footer-sep">·</span>
-    <a href="https://github.com/g4ztop" target="_blank" rel="noopener noreferrer">GitHub</a>
-    <span class="footer-sep">·</span>
-    <a href="https://instagram.com/murchellcruft" target="_blank" rel="noopener noreferrer">@murchellcruft</a>
+    <a href="https://www.linkedin.com/in/mitchell-c-1a5757141/">LinkedIn</a>
+    <a href="https://github.com/g4ztop">GitHub</a>
+    <a href="https://www.instagram.com/murchellcruft/">Instagram</a>
+    <a href="#top">Back to top ↑</a>
   </footer>
-
-  <script src="../script.js?v=my28ze09"></script>
+  <script src="../script.js?v=cb04b30dd2"></script>
 </body>
 </html>
