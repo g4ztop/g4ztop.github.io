@@ -23,140 +23,49 @@ RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
 END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
-UID:makephilia-beginner-soldering-workshop-electronics-101-5f7731fc@mitc
- hellcraft.net
-DTSTAMP:20261228T112715Z
-DTSTART;TZID=America/New_York:20261228T180000
-DTEND;TZID=America/New_York:20261228T210000
-SUMMARY:Beginner Soldering Workshop: Electronics 101 — MAKEPHILIA
-LOCATION:MAKEPHILIA\, 660 Washington Ave\, Apt 4R\, Brooklyn\, NY 11238
-DESCRIPTION:Hands-on soldering fundamentals workshop led by longtime NYC
-  Resistor instructor Olivia Barr covering iron handling\, through-hole 
- joints\, and desoldering.\n\nhttps://luma.com/go1mfh19
-URL:https://luma.com/go1mfh19
-END:VEVENT
-BEGIN:VEVENT
-UID:fat-cat-fab-lab-intro-to-electronics-soldering-4eddb820@mitchellcraf
- t.net
-DTSTAMP:20261228T112715Z
-DTSTART;TZID=America/New_York:20261228T183000
-DTEND;TZID=America/New_York:20261228T203000
-SUMMARY:Intro to Electronics — Soldering! — Fat Cat Fab Lab
-LOCATION:Fat Cat Fab Lab\, 224 W 4th St #250\, New York\, NY 10014
-DESCRIPTION:Introductory workshop at Fat Cat Fab Lab covering both throu
- gh-hole and surface-mount soldering techniques using shared bench lab e
- quipment.\n\nhttps://luma.com/d1qruf76
-URL:https://luma.com/d1qruf76
-END:VEVENT
-BEGIN:VEVENT
-UID:synth-cafe-synth-cafe-sample-lab-roland-alpha-juno-2-15288e4e@mitche
- llcraft.net
-DTSTAMP:20261228T112715Z
-DTSTART;TZID=America/New_York:20261228T183000
-DTEND;TZID=America/New_York:20261228T210000
-SUMMARY:Synth Cafe: Sample Lab — Roland Alpha JUNO-2 — Synth Cafe
-LOCATION:Synth Cafe\, 657 Meeker Ave\, Brooklyn\, NY 11222
-DESCRIPTION:Greenpoint hardware synthesizer session walking through the 
- Roland Alpha JUNO-2 architecture followed by open jamming and shared sa
- mple recording.\n\nhttps://luma.com/fhu26kui
-URL:https://luma.com/fhu26kui
-END:VEVENT
-BEGIN:VEVENT
-UID:21-spring-st-the-war-we-forgot-garden-of-memory-opening-recep-e4e822
- 33@mitchellcraft.net
-DTSTAMP:20261228T112715Z
-DTSTART;TZID=America/New_York:20261230T190000
-DTEND;TZID=America/New_York:20261230T210000
-SUMMARY:[OPENING] The War We Forgot: Garden of Memory — Opening Recept
- ion — 21 Spring St
-LOCATION:21 Spring St\, 21 Spring St\, New York\, NY 10012
-DESCRIPTION:Opening reception for a five-day installation of sculpture\,
-  textiles\, archival photographs\, and ritual objects rooted in Korean 
- haewon-gut traditions (on view Dec 30–Jan 3\, 1–7 PM).\n\nhttps://l
- uma.com/pzvw4pqv
-URL:https://luma.com/pzvw4pqv
-END:VEVENT
-BEGIN:VEVENT
-UID:anthology-film-archives-essential-cinema-marie-menken-2e42aab9@mitch
- ellcraft.net
-DTSTAMP:20261228T112715Z
-DTSTART;TZID=America/New_York:20270102T194500
-DTEND;TZID=America/New_York:20270102T205000
-SUMMARY:Essential Cinema: Marie Menken — Anthology Film Archives
-LOCATION:Anthology Film Archives\, 32 Second Ave\, New York\, NY 10003
-DESCRIPTION:Anthology-preserved 16mm avant-garde film program featuring 
- Marie Menken's handheld camera studies Glimpse of the Garden (1957)\, A
- rabesque for Kenneth Anger (1961)\, and Lights (1964–66).\n\nhttps://
- www.anthologyfilmarchives.org/film_screenings/calendar?view=list&month=
- 1&year=2027
-URL:https://www.anthologyfilmarchives.org/film_screenings/calendar?view=
- list&month=1&year=2027
-END:VEVENT
-BEGIN:VEVENT
 UID:fractal-tech-movie-screening-secret-knowledge-by-david-hockne-626769
  07@mitchellcraft.net
-DTSTAMP:20261228T112715Z
+DTSTAMP:20261231T112621Z
 DTSTART;TZID=America/New_York:20270103T190000
 DTEND;TZID=America/New_York:20270103T203000
 SUMMARY:Movie Screening: "Secret Knowledge\," by David Hockney — Fract
  al Tech
 LOCATION:Fractal Tech\, 111 Conselyea St Fl 2\, Brooklyn\, NY 11211
-DESCRIPTION:Williamsburg community loft screening of David Hockney's doc
- umentary on Renaissance mirror and lens optics\, followed by hands-on o
- ptical drawing experiments.\n\nhttps://luma.com/ajmqyy09
+DESCRIPTION:Williamsburg loft screening of David Hockney's documentary o
+ n Renaissance mirror and lens optics\, followed by hands-on optical dra
+ wing experiments.\n\nhttps://luma.com/ajmqyy09
 URL:https://luma.com/ajmqyy09
+END:VEVENT
+BEGIN:VEVENT
+UID:fat-cat-fab-lab-3d-printing-101-9c500d24@mitchellcraft.net
+DTSTAMP:20261231T112621Z
+DTSTART;TZID=America/New_York:20270104T183000
+DTEND;TZID=America/New_York:20270104T203000
+SUMMARY:3D Printing 101 — Fat Cat Fab Lab
+LOCATION:Fat Cat Fab Lab\, 224 West 4th St #250\, New York\, NY 10014
+DESCRIPTION:Hands-on workshop covering FDM printer mechanics\, Bambu Stu
+ dio slicing\, support structures\, brims\, and multi-material AMS workf
+ lows.\n\nhttps://luma.com/c4r93alz
+URL:https://luma.com/c4r93alz
 END:VEVENT
 BEGIN:VEVENT
 UID:cycol-gallery-cycol-presents-of-voices-closing-reception-artis-dbd1c
  c46@mitchellcraft.net
-DTSTAMP:20261228T112715Z
+DTSTAMP:20261231T112621Z
 DTSTART;TZID=America/New_York:20270105T180000
 DTEND;TZID=America/New_York:20270105T210000
 SUMMARY:[CLOSING] Cycol Presents: Of voices — Closing Reception & Arti
  st Talk — Cycol Gallery
 LOCATION:Cycol Gallery\, 91 Allen St\, New York\, NY 10002
 DESCRIPTION:Closing reception and artist talk with Danielle Mastrion and
-  director J.T. Liss for a three-artist exhibition featuring Danielle Ma
- strion\, Diane Lindo\, and Rebecca Rose.\n\nhttps://luma.com/x85hrcpt
+  director J.T. Liss for a three-artist exhibition with Diane Lindo and 
+ Rebecca Rose.\n\nhttps://luma.com/x85hrcpt
 URL:https://luma.com/x85hrcpt
-END:VEVENT
-BEGIN:VEVENT
-UID:anthology-film-archives-essential-cinema-sidney-peterson-94e16ffc@mi
- tchellcraft.net
-DTSTAMP:20261228T112715Z
-DTSTART;TZID=America/New_York:20270105T183000
-DTEND;TZID=America/New_York:20270105T195000
-SUMMARY:Essential Cinema: Sidney Peterson — Anthology Film Archives
-LOCATION:Anthology Film Archives\, 32 Second Ave\, New York\, NY 10003
-DESCRIPTION:16mm preservation program of Sidney Peterson's 1946–49 sur
- realist shorts shot with distorting anamorphic lenses\, including The P
- otted Psalm and The Lead Shoes.\n\nhttps://www.anthologyfilmarchives.or
- g/film_screenings/calendar?view=list&month=1&year=2027
-URL:https://www.anthologyfilmarchives.org/film_screenings/calendar?view=
- list&month=1&year=2027
-END:VEVENT
-BEGIN:VEVENT
-UID:cooper-hewitt-smithsonian-design-museum-at-the-hearth-50-years-of-co
- oper-hewitt-in-the-c-91ce1ccf@mitchellcraft.net
-DTSTAMP:20261228T112715Z
-DTSTART;TZID=America/New_York:20270106T170000
-DTEND;TZID=America/New_York:20270106T180000
-SUMMARY:At the Hearth: 50 Years of Cooper Hewitt in the Carnegie Mansion
-  — Cooper Hewitt\, Smithsonian Design Museum
-LOCATION:Cooper Hewitt\, Smithsonian Design Museum\, 2 East 91st St\, Ne
- w York\, NY 10128
-DESCRIPTION:Chief curator Michelle Millar Fisher leads a Carnegie Librar
- y fireplace talk inspecting decorative architectural fragments and wood
- -paneling references from the 1902 mansion.\n\nhttps://www.cooperhewitt
- .org/event/at-the-hearth-50-years-of-cooper-hewitt-in-the-carnegie-mans
- ion-01-06-2027/
-URL:https://www.cooperhewitt.org/event/at-the-hearth-50-years-of-cooper-
- hewitt-in-the-carnegie-mansion-01-06-2027/
 END:VEVENT
 BEGIN:VEVENT
 UID:museum-of-arts-and-design-mad-artist-talks-and-open-studios-esther-j
  ihye-cho-k-d506c9eb@mitchellcraft.net
-DTSTAMP:20261228T112715Z
+DTSTAMP:20261231T112621Z
 DTSTART;TZID=America/New_York:20270106T180000
 DTEND;TZID=America/New_York:20270106T200000
 SUMMARY:Artist Talks and Open Studios: Esther Jihye Cho & Karyn Lao — 
@@ -170,127 +79,85 @@ DESCRIPTION:Theater talks followed by sixth-floor open studios with resi
 URL:https://madmuseum.org/events/artist-talks-and-open-studios-6
 END:VEVENT
 BEGIN:VEVENT
-UID:open-book-club-open-book-club-vinyl-reading-rave-0d154294@mitchellcr
- aft.net
-DTSTAMP:20261228T112715Z
-DTSTART;TZID=America/New_York:20270106T190000
-DTEND;TZID=America/New_York:20270106T210000
-SUMMARY:Open Book Club Vinyl Reading Rave — Open Book Club
-LOCATION:Open Book Club\, 80 Bowery\, New York\, NY 10013
-DESCRIPTION:Chinatown studio gathering pairing an hour of silent reading
-  on floor cushions under mood lighting with an ambient vinyl DJ set and
-  book-swap conversation.\n\nhttps://luma.com/t0oxvejj
-URL:https://luma.com/t0oxvejj
-END:VEVENT
-BEGIN:VEVENT
 UID:yancey-richardson-gallery-omar-barquet-syllables-opening-reception-b
  7d6291d@mitchellcraft.net
-DTSTAMP:20261228T112715Z
+DTSTAMP:20261231T112621Z
 DTSTART;TZID=America/New_York:20270107T180000
 DTEND;TZID=America/New_York:20270107T200000
 SUMMARY:[OPENING] Omar Barquet: Syllables — Opening Reception — Yanc
  ey Richardson Gallery
 LOCATION:Yancey Richardson Gallery\, 525 West 22nd St\, New York\, NY 10
  011
-DESCRIPTION:Opening reception for recent architectural assemblages and r
- elief works by Omar Barquet drawing on pre-Columbian Mesoamerican geome
- try and coastal materials (on view Jan 7–Feb 27).\n\nhttps://www.gall
- eriesnow.net/shows/omar-barquet-syllables/
+DESCRIPTION:Opening reception for sculptural reliefs and assemblages by 
+ Omar Barquet constructed from driftwood\, shells\, and coastal material
+ s referencing Mesoamerican geometry.\n\nhttps://www.galleriesnow.net/sh
+ ows/omar-barquet-syllables/
 URL:https://www.galleriesnow.net/shows/omar-barquet-syllables/
 END:VEVENT
 BEGIN:VEVENT
 UID:kiki-and-bouba-craft-lab-soft-solder-jewelry-workshop-a99afde3@mitch
  ellcraft.net
-DTSTAMP:20261228T112715Z
+DTSTAMP:20261231T112621Z
 DTSTART;TZID=America/New_York:20270107T180000
 DTEND;TZID=America/New_York:20270107T213000
 SUMMARY:Soft Solder Jewelry Workshop — Kiki and Bouba Craft Lab
 LOCATION:Kiki and Bouba Craft Lab\, 1027 Grand St\, Brooklyn\, NY 11211
-DESCRIPTION:Hands-on liquid-metal jewelry workshop teaching lead-free so
- ft-soldering techniques to fabricate sculptural pendants and metal hard
- ware.\n\nhttps://luma.com/solder
+DESCRIPTION:Liquid-metal jewelry workshop covering copper foiling and le
+ ad-free soft-soldering techniques to fabricate pendants\, earrings\, an
+ d charms.\n\nhttps://luma.com/solder
 URL:https://luma.com/solder
-END:VEVENT
-BEGIN:VEVENT
-UID:queens-public-library-at-ridgewood-animation-nights-new-york-anny-sc
- reenings-a8e5a398@mitchellcraft.net
-DTSTAMP:20261228T112715Z
-DTSTART;TZID=America/New_York:20270107T200000
-DTEND;TZID=America/New_York:20270107T220000
-SUMMARY:Animation Nights New York (ANNY) Screenings — Queens Public Li
- brary at Ridgewood
-LOCATION:Queens Public Library at Ridgewood\, 20-12 Madison St\, Ridgewo
- od\, NY 11385
-DESCRIPTION:Monthly curated after-hours program of independent internati
- onal animated short films screened inside Ridgewood Library (18+).\n\nh
- ttps://luma.com/kl3mha31
-URL:https://luma.com/kl3mha31
 END:VEVENT
 BEGIN:VEVENT
 UID:david-zwirner-tribeca-james-welling-light-sources-opening-reception-
  3d96e11e@mitchellcraft.net
-DTSTAMP:20261228T112715Z
+DTSTAMP:20261231T112621Z
 DTSTART;TZID=America/New_York:20270108T180000
 DTEND;TZID=America/New_York:20270108T200000
 SUMMARY:[OPENING] James Welling: Light Sources — Opening Reception —
   David Zwirner Tribeca
 LOCATION:David Zwirner Tribeca\, 52 Walker St\, New York\, NY 10013
-DESCRIPTION:Opening reception for the first comprehensive presentation o
- f James Welling's 1991–2001 black-and-white optical and light-source 
- photographs (on view Jan 8–Feb 27).\n\nhttps://www.davidzwirner.com/e
- xhibitions/2027/james-welling-light-sources
+DESCRIPTION:Opening reception for a survey of James Welling's 1991–200
+ 1 Light Sources analog photographs selected by the artist (on view Jan 
+ 8–Feb 27).\n\nhttps://www.davidzwirner.com/exhibitions/2027/james-wel
+ ling-light-sources
 URL:https://www.davidzwirner.com/exhibitions/2027/james-welling-light-so
  urces
 END:VEVENT
 BEGIN:VEVENT
 UID:urbanglass-hot-glass-hangout-studio-sale-with-malcolm-krieg-7919a3fc
  @mitchellcraft.net
-DTSTAMP:20261228T112715Z
+DTSTAMP:20261231T112621Z
 DTSTART;TZID=America/New_York:20270108T180000
 DTEND;TZID=America/New_York:20270108T200000
 SUMMARY:Hot Glass Hangout & Studio Sale with Malcolm Kriegel — UrbanGl
  ass
 LOCATION:UrbanGlass\, 647 Fulton St\, Brooklyn\, NY 11217
 DESCRIPTION:First Friday evening hot-shop glassblowing demonstration pai
- red with a studio sale of handmade glass works by Malcolm Kriegel.\n\nh
- ttps://urbanglass.org/events/detail/hot-glass-hangout-studio-sale-janua
- ry
+ red with a studio sale of handmade glassware and glass jewelry.\n\nhttp
+ s://urbanglass.org/events/detail/hot-glass-hangout-studio-sale-january
 URL:https://urbanglass.org/events/detail/hot-glass-hangout-studio-sale-j
  anuary
 END:VEVENT
 BEGIN:VEVENT
-UID:reccreate-collective-lamp-that-thing-workshop-2523e8de@mitchellcraft
- .net
-DTSTAMP:20261228T112715Z
-DTSTART;TZID=America/New_York:20270108T183000
-DTEND;TZID=America/New_York:20270108T220000
-SUMMARY:Lamp That Thing Workshop — RecCreate Collective
-LOCATION:RecCreate Collective\, 20 Grand Ave\, Brooklyn\, NY 11205
-DESCRIPTION:Hands-on electrical wiring and assemblage lighting workshop 
- led by visiting artists Emilie and Kieran converting found objects into
-  functional lamps.\n\nhttps://luma.com/0cicp8nc
-URL:https://luma.com/0cicp8nc
-END:VEVENT
-BEGIN:VEVENT
 UID:anthology-film-archives-north-star-mark-di-suvero-philip-glass-on-fi
  lm-773b11ae@mitchellcraft.net
-DTSTAMP:20261228T112715Z
+DTSTAMP:20261231T112621Z
 DTSTART;TZID=America/New_York:20270109T161500
-DTEND;TZID=America/New_York:20270109T171500
+DTEND;TZID=America/New_York:20270109T171000
 SUMMARY:North Star: Mark di Suvero (Philip Glass on Film) — Anthology 
  Film Archives
 LOCATION:Anthology Film Archives\, 32 Second Ave\, New York\, NY 10003
-DESCRIPTION:Screening of François de Menil and Barbara Rose's 1977 docu
- mentary tracking the fabrication and installation of Mark di Suvero's s
- teel sculptures\, scored by Philip Glass.\n\nhttps://www.anthologyfilma
- rchives.org/film_screenings/calendar?view=list&month=1&year=2027
+DESCRIPTION:1977 documentary by François de Menil and Barbara Rose trac
+ king the fabrication and rigging of Mark di Suvero's steel sculptures\,
+  scored by Philip Glass.\n\nhttps://www.anthologyfilmarchives.org/film_
+ screenings/calendar?view=list&month=1&year=2027
 URL:https://www.anthologyfilmarchives.org/film_screenings/calendar?view=
  list&month=1&year=2027
 END:VEVENT
 BEGIN:VEVENT
 UID:open-note-labs-subspace-optical-computing-and-photonics-4fa2d0c5@mit
  chellcraft.net
-DTSTAMP:20261228T112715Z
+DTSTAMP:20261231T112621Z
 DTSTART;TZID=America/New_York:20270110T120000
 DTEND;TZID=America/New_York:20270110T140000
 SUMMARY:subspace_ : optical computing and photonics — Open Note Labs
@@ -303,7 +170,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:vera-list-center-the-new-school-teju-cole-borders-portals-and-the-im
  possible-ima-ce18eb29@mitchellcraft.net
-DTSTAMP:20261228T112715Z
+DTSTAMP:20261231T112621Z
 DTSTART;TZID=America/New_York:20270113T180000
 DTEND;TZID=America/New_York:20270113T193000
 SUMMARY:Teju Cole: Borders\, Portals\, and the Impossible Image — Vera
@@ -311,30 +178,117 @@ SUMMARY:Teju Cole: Borders\, Portals\, and the Impossible Image — Vera
 LOCATION:Vera List Center / The New School\, 63 Fifth Ave\, Tishman Audi
  torium\, New York\, NY 10003
 DESCRIPTION:Writer and photographer Teju Cole delivers the 20th annual A
- ICA-USA Kippy Stroud Distinguished Critic Lecture on border regimes\, s
- piritual transport\, and photography across thirteen locales.\n\nhttps:
- //veralistcenter.org/events/teju-cole-aica-usa-kippy-stroud-distinguish
- ed-critic-lecture
+ ICA-USA Kippy Stroud Distinguished Critic Lecture on border regimes and
+  documentary photography across thirteen locales.\n\nhttps://veralistce
+ nter.org/events/teju-cole-aica-usa-kippy-stroud-distinguished-critic-le
+ cture
 URL:https://veralistcenter.org/events/teju-cole-aica-usa-kippy-stroud-di
  stinguished-critic-lecture
 END:VEVENT
 BEGIN:VEVENT
 UID:cooper-hewitt-smithsonian-design-museum-jamaican-frequencies-a-dark-
  lab-sensorial-activa-c0f98c59@mitchellcraft.net
-DTSTAMP:20261228T112715Z
+DTSTAMP:20261231T112621Z
 DTSTART;TZID=America/New_York:20270113T183000
 DTEND;TZID=America/New_York:20270113T200000
 SUMMARY:Jamaican Frequencies: A Dark Lab Sensorial Activation — Cooper
   Hewitt\, Smithsonian Design Museum
 LOCATION:Cooper Hewitt\, Smithsonian Design Museum\, 2 East 91st St\, Ne
  w York\, NY 10128
-DESCRIPTION:Multi-disciplinary artist and Dark Laboratory founder Tao Le
- igh Goffe pairs a sonic activation and illustrated lecture on Caribbean
-  botanical histories\, geology\, and media technologies.\n\nhttps://www
- .cooperhewitt.org/event/jamaican-frequencies-a-dark-lab-sensorial-activ
- ation-of-frederic-churchs-botanical-sketches-of-jamaica-01-13-2027/
+DESCRIPTION:Dark Laboratory founder Tao Leigh Goffe pairs a sonic activa
+ tion and illustrated lecture on Caribbean botanical histories\, geology
+ \, and media technologies.\n\nhttps://www.cooperhewitt.org/event/jamaic
+ an-frequencies-a-dark-lab-sensorial-activation-of-frederic-churchs-bota
+ nical-sketches-of-jamaica-01-13-2027/
 URL:https://www.cooperhewitt.org/event/jamaican-frequencies-a-dark-lab-s
  ensorial-activation-of-frederic-churchs-botanical-sketches-of-jamaica-0
  1-13-2027/
+END:VEVENT
+BEGIN:VEVENT
+UID:david-zwirner-on-kawara-todays-opening-reception-f0931172@mitchellcr
+ aft.net
+DTSTAMP:20261231T112621Z
+DTSTART;TZID=America/New_York:20270114T180000
+DTEND;TZID=America/New_York:20270114T200000
+SUMMARY:[OPENING] On Kawara: Todays — Opening Reception — David Zwir
+ ner
+LOCATION:David Zwirner\, 537 West 20th St\, New York\, NY 10011
+DESCRIPTION:Opening reception presenting the first five years of On Kawa
+ ra's Journals alongside early Date Paintings from 1966 to 1970 (on view
+  Jan 14–Feb 27).\n\nhttps://www.davidzwirner.com/exhibitions/2027/on-
+ kawara-todays
+URL:https://www.davidzwirner.com/exhibitions/2027/on-kawara-todays
+END:VEVENT
+BEGIN:VEVENT
+UID:sean-kelly-gallery-brian-rochefort-backbone-of-the-night-opening-re-
+ a6acaa48@mitchellcraft.net
+DTSTAMP:20261231T112621Z
+DTSTART;TZID=America/New_York:20270114T180000
+DTEND;TZID=America/New_York:20270114T200000
+SUMMARY:[OPENING] Brian Rochefort: Backbone of the Night — Opening Rec
+ eption — Sean Kelly Gallery
+LOCATION:Sean Kelly Gallery\, 475 Tenth Ave\, New York\, NY 10018
+DESCRIPTION:Opening reception for Brian Rochefort's large-scale cratered
+  ceramic sculptures and encrusted wall reliefs (on view Jan 15–Feb 27
+ ).\n\nhttps://www.galleriesnow.net/shows/brian-rochefort-backbone-of-th
+ e-night/
+URL:https://www.galleriesnow.net/shows/brian-rochefort-backbone-of-the-n
+ ight/
+END:VEVENT
+BEGIN:VEVENT
+UID:van-alen-institute-opening-reception-black-forest-library-soup-kitc-
+ c9c60bd3@mitchellcraft.net
+DTSTAMP:20261231T112621Z
+DTSTART;TZID=America/New_York:20270114T180000
+DTEND;TZID=America/New_York:20270114T200000
+SUMMARY:[OPENING] Opening Reception — Black Forest Library: Soup Kitch
+ en — Van Alen Institute
+LOCATION:Van Alen Institute\, 303 Bond St\, Brooklyn\, NY 11231
+DESCRIPTION:Opening reception for Ekene Ijeoma's third Black Forest Libr
+ ary edition\, centered on a milk-crate communal reading and cooking tab
+ le with drawings and archival books.\n\nhttps://luma.com/vanalen-j3zo
+URL:https://luma.com/vanalen-j3zo
+END:VEVENT
+BEGIN:VEVENT
+UID:printed-matter-inc-on-imagining-otherwise-a-reading-and-panel-b025c5
+ 45@mitchellcraft.net
+DTSTAMP:20261231T112621Z
+DTSTART;TZID=America/New_York:20270114T180000
+DTEND;TZID=America/New_York:20270114T200000
+SUMMARY:On Imagining Otherwise: A Reading and Panel — Printed Matter\,
+  Inc.
+LOCATION:Printed Matter\, Inc.\, 231 Eleventh Ave\, New York\, NY 10001
+DESCRIPTION:Artist book reading and panel at Printed Matter with Kaye\, 
+ Regine Malibiran\, Dennis Madamba\, and Emmy Catedral around the two-si
+ ded publication This Is How I Hold You From Here.\n\nhttps://luma.com/1
+ 13mbhzy
+URL:https://luma.com/113mbhzy
+END:VEVENT
+BEGIN:VEVENT
+UID:reccreate-collective-lost-wax-casting-ring-design-workshop-1b062265@
+ mitchellcraft.net
+DTSTAMP:20261231T112621Z
+DTSTART;TZID=America/New_York:20270116T110000
+DTEND;TZID=America/New_York:20270116T160000
+SUMMARY:Lost Wax Casting: Ring Design Workshop — RecCreate Collective
+LOCATION:RecCreate Collective\, 20 Grand Ave\, Brooklyn\, NY 11205
+DESCRIPTION:Five-hour jewelry studio session led by Katherine Wu teachin
+ g lost-wax carving techniques to sculpt custom ring forms in jeweler's 
+ wax.\n\nhttps://luma.com/iyudewsd
+URL:https://luma.com/iyudewsd
+END:VEVENT
+BEGIN:VEVENT
+UID:desk-job-design-lab-intro-to-soldering-electronics-make-a-mini-piano
+ -50cfe39a@mitchellcraft.net
+DTSTAMP:20261231T112621Z
+DTSTART;TZID=America/New_York:20270116T140000
+DTEND;TZID=America/New_York:20270116T170000
+SUMMARY:Intro to Soldering & Electronics: Make a Mini Piano — Desk Job
+  Design Lab
+LOCATION:Desk Job Design Lab\, 67 35th St\, Brooklyn\, NY 11232
+DESCRIPTION:Industry City hardware workshop teaching through-hole solder
+ ing and circuit assembly by building a working playable mini piano.\n\n
+ https://luma.com/98b706qm
+URL:https://luma.com/98b706qm
 END:VEVENT
 END:VCALENDAR
