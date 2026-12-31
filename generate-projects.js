@@ -6,7 +6,7 @@ const media = require('./tools/portfolio/media.json');
 
 const base = 'https://mitchellcraft.net/';
 const email = 'mitchell.a.craft@gmail.com';
-const lastMod = '2026-12-24';
+const lastMod = '2026-12-31';
 const read = file => fs.readFileSync(path.join(__dirname, file), 'utf8');
 const write = (file, data) => fs.writeFileSync(path.join(__dirname, file), data.replace(/[ \t]+$/gm, '').trimEnd() + '\n');
 const assetVersion = crypto.createHash('sha256').update(read('style.css')).update(read('script.js'))
@@ -169,7 +169,7 @@ function card(project, index) {
 function workPage() {
   const cards = projects.map(card);
   const title = 'Selected Work — Mitchell Craft';
-  const description = 'Selected work by Mitchell Craft: YouTube Effect Maker, AI art direction (TopoForm, Provenance), game tools, real-time 3D, and commercial VFX.';
+  const description = 'Selected work by Mitchell Craft: YouTube Effect Maker, AI art direction (TopoForm), game tools, real-time 3D, and commercial VFX.';
   return shell({
     route: 'work.html', title, description, image: 'media/portfolio/work-social.jpg',
     imageAlt: 'Selected work collage from Mitchell Craft’s portfolio',
@@ -208,8 +208,8 @@ ${cards.slice(6).join('\n')}
     <section class="practice" data-review-id="current-practice" aria-labelledby="practice-title">
       <div class="section-heading"><h2 id="practice-title">Current practice</h2><a href="/about.html">Full bio →</a></div>
       <div class="practice-grid">
-        <div><h3>Tools for creators</h3><p>I design camera effects, playable templates, and starting points on YouTube Effect Maker that creators can open, inspect, and make their own.</p></div>
-        <div><h3>AI art direction &amp; Provenance</h3><p>I train consistent character LoRAs, build deterministic Python-to-3D tools like TopoForm, and co-founded Provenance to add verification checks into AI workflows.</p></div>
+        <div><h3>Tools for creators</h3><p>I design first-party effects, playable templates, and Make with AI skills on YouTube Effect Maker that creators can open, inspect, and make their own.</p></div>
+        <div><h3>AI art direction &amp; procedural 3D</h3><p>I train consistent character LoRAs, design controllable ComfyUI lookdev pipelines, and build deterministic Python-to-3D Blender tools like TopoForm.</p></div>
         <div><h3>Real-time 3D</h3><p>I author Blender, Unity, and Unreal Engine 5 tools and scenes—from stylized rigged characters and procedural levels to live-rendered broadcast sets.</p></div>
       </div>
     </section>`
@@ -322,6 +322,9 @@ function projectPage(p, index) {
   const pairedHtml = p.pairedHero
     ? `<a href="${html(p.pairedHero.href)}"><img src="/${p.pairedHero.src}" alt="${html(p.pairedHero.alt)}"${imgDimAttrs(p.pairedHero.src)} fetchpriority="high"><span>${html(p.pairedHero.label)}</span></a>`
     : '';
+  const embeddedIds = new Set(p.youtube || []);
+  const noteLinks = (p.links || []).filter(l => ![...embeddedIds].some(id => l.url.includes(id)));
+  const heroSquare = p.heroLayout === 'square' ? ' square-hero' : '';
   return shell({route, title: docTitle, description: p.metaDescription, image,
     imageAlt: `${p.title} — ${p.cardSub}`,
     schema: { '@type':'CreativeWork', name, url:base+route, description:p.metaDescription, image:base+image,
@@ -335,7 +338,7 @@ function projectPage(p, index) {
       </div>
       ${jump.length ? `<nav class="jump-links" aria-label="In this project">${jump.map(label=>`<a href="#${label.toLowerCase()}">${label} ↓</a>`).join('')}</nav>` : ''}
     </header>
-    <div id="media" class="feature${pairedHtml ? ' paired' : ''}">
+    <div id="media" class="feature${pairedHtml ? ' paired' : ''}${heroSquare}">
       ${figure(p.hero, true)}
       ${pairedHtml}
     </div>
@@ -343,7 +346,7 @@ function projectPage(p, index) {
     <div class="project-notes">
       <dl>${Object.entries(credits).filter(([,v])=>v).map(([key,value])=>`<div><dt>${key}</dt><dd>${html(value)}</dd></div>`).join('')}</dl>
       <div>${p.text.split('\n\n').map(t=>`<p>${html(t)}</p>`).join('\n      ')}
-      ${references(p.links)}</div>
+      ${references(noteLinks)}</div>
     </div>
     ${sections.map(s=>gallery(s,p)).join('\n    ')}
     ${films(p)}

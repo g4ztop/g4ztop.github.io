@@ -758,21 +758,23 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible, :is(input, summ
 .project-notes p+p { margin-top: 1em; }
 .study { border-top: 1px solid var(--line); padding: clamp(26px,3vw,54px) 0 clamp(48px,6vw,100px); }
 .study header { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 30px; }
+.study header:not(:has(p)) { grid-template-columns: 1fr; }
 .study header p { max-width: 62ch; }
 .study h2 { font-size: clamp(28px,2.9vw,50px); letter-spacing: -.04em; }
 .study .proj-links { margin: -12px 0 22px; }
 .proj-gallery { grid-template-columns: repeat(2,minmax(0,1fr)); }
-.proj-gallery.count-1 { grid-template-columns: minmax(0,1fr); }
+.proj-gallery.count-1, .stacked .proj-gallery { grid-template-columns: minmax(0,1fr); }
 .proj-gallery.count-3 > :first-child { grid-column: 1/-1; }
+.square .proj-gallery, .square-hero { max-width: min(100%, 78svh); margin-inline: auto; }
+.vertical .proj-gallery { max-width: 960px; margin-inline: auto; }
+.vertical .proj-gallery.count-1 { max-width: min(100%, 460px); }
 .formats .proj-gallery { grid-template-columns: 3fr 1fr; }
 .templates .proj-gallery, .community .proj-gallery { grid-template-columns: repeat(5,minmax(0,1fr)); gap: 24px 12px; }
 .templates .media-caption, .community .media-caption { display: grid; gap: 2px; color: var(--ink); overflow-wrap: anywhere; }
 .templates img { aspect-ratio: 354/638; }
 .study summary { cursor: pointer; padding: 16px 0; color: var(--accent); font-size: 15px; }
 .study details { margin-top: 24px; }
-.studio .proj-gallery { grid-template-columns: repeat(6,minmax(0,1fr)); }
-.studio figure { grid-column: span 2; }
-.studio figure:nth-child(-n+3) { grid-column: span 3; }
+.studio .proj-gallery { grid-template-columns: repeat(2,minmax(0,1fr)); }
 .studio figure:first-child { grid-column: 1/-1; }
 .film { aspect-ratio: 16/9; }
 .film iframe { width: 100%; height: 100%; display: block; border: none; }
@@ -805,9 +807,9 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible, :is(input, summ
   .work-bio { max-width: 52ch; }
   .work-grid, .work-grid.more { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .work-grid:not(.more) .card:nth-child(-n+2) { grid-column: span 1; }
-  .templates .proj-gallery, .community .proj-gallery { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .templates .proj-gallery { grid-template-columns: repeat(4,minmax(0,1fr)); }
+  .community .proj-gallery { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .studio .proj-gallery { grid-template-columns: repeat(2,minmax(0,1fr)); }
-  .studio figure, .studio figure:nth-child(-n+3) { grid-column: span 1; }
   .studio figure:first-child { grid-column: 1/-1; }
   .project-notes { gap: 24px; }
   .project-notes dl > div { grid-template-columns: 1fr; gap: 3px; }

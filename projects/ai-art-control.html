@@ -5,28 +5,28 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
   <title>AI Art Direction &amp; TopoForm — Mitchell Craft</title>
-  <meta name="description" content="Consistent AI character lookdev (FLUX, ComfyUI, LoRA), TopoForm procedural Python-to-3D Blender tooling (zero generative 3D), and Provenance checks.">
+  <meta name="description" content="Independent AI art direction and procedural 3D tooling: local character LoRAs in ComfyUI and TopoForm, a Python/bmesh Blender plugin.">
   <link rel="canonical" href="https://mitchellcraft.net/projects/ai-art-control.html">
   <meta property="og:title" content="AI Art Direction &amp; TopoForm — Mitchell Craft">
-  <meta property="og:description" content="Consistent AI character lookdev (FLUX, ComfyUI, LoRA), TopoForm procedural Python-to-3D Blender tooling (zero generative 3D), and Provenance checks.">
+  <meta property="og:description" content="Independent AI art direction and procedural 3D tooling: local character LoRAs in ComfyUI and TopoForm, a Python/bmesh Blender plugin.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://mitchellcraft.net/projects/ai-art-control.html">
   <meta property="og:image" content="https://mitchellcraft.net/media/portfolio/cards/ai-art-control-1280.jpg">
   <meta property="og:image:width" content="1280">
   <meta property="og:image:height" content="720">
-  <meta property="og:image:alt" content="AI Art Direction &amp; Control — Character LoRAs, TopoForm &amp; Provenance">
+  <meta property="og:image:alt" content="AI Art Direction &amp; Control — Character LoRAs &amp; procedural Blender 3D">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="preload" href="../media/flower-field/fonts/SpaceGrotesk-Variable.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="../style.css?v=15e5ad24b4">
+  <link rel="stylesheet" href="../style.css?v=dd7fae3407">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "CreativeWork",
-  "name": "AI Art Direction & Control — New York studies / TopoForm / Provenance",
+  "name": "AI Art Direction & Control — Character LoRAs / TopoForm",
   "url": "https://mitchellcraft.net/projects/ai-art-control.html",
-  "description": "Consistent AI character lookdev (FLUX, ComfyUI, LoRA), TopoForm procedural Python-to-3D Blender tooling (zero generative 3D), and Provenance checks.",
+  "description": "Independent AI art direction and procedural 3D tooling: local character LoRAs in ComfyUI and TopoForm, a Python/bmesh Blender plugin.",
   "image": "https://mitchellcraft.net/media/portfolio/cards/ai-art-control-1280.jpg",
   "creator": {
     "@type": "Person",
@@ -34,8 +34,8 @@
     "name": "Mitchell Craft",
     "url": "https://mitchellcraft.net/"
   },
-  "dateCreated": "2026",
-  "keywords": "GenAI, Art Direction, ComfyUI, LoRA, Blender Python, TopoForm, Provenance"
+  "dateCreated": "2025",
+  "keywords": "AI Art Direction, FLUX, Z-Image-Turbo, LoRA, ComfyUI, Blender Python"
 }
   </script>
 </head>
@@ -66,10 +66,10 @@
       <div class="project-line"><a href="../work.html#media">← Work</a><span>02 / 15</span></div>
       <div class="project-titles">
         <div><p class="index-label">2025–2026 <span> / </span> Creative Technologist &amp; Systems Architect</p>
-        <h1>AI Art Direction &amp; Control</h1><p class="subtitle">New York studies / TopoForm / Provenance</p></div>
+        <h1>AI Art Direction &amp; Control</h1><p class="subtitle">Character LoRAs / TopoForm</p></div>
         <p class="case-deck">How do you keep an AI-generated character recognizable across a city, or reconstruct hard-surface 3D geometry without generative mesh soup?</p>
       </div>
-      <nav class="jump-links" aria-label="In this project"><a href="#topoform">TopoForm ↓</a><a href="#characters">Characters ↓</a></nav>
+      <nav class="jump-links" aria-label="In this project"><a href="#topoform">TopoForm ↓</a><a href="#characters">Characters ↓</a><a href="#motion">Motion ↓</a></nav>
     </header>
     <div id="media" class="feature paired">
       <figure class="proj-hero">
@@ -80,9 +80,9 @@
     </div>
 
     <div class="project-notes">
-      <dl><div><dt>Role</dt><dd>Creative Technologist &amp; Systems Architect</dd></div></dl>
-      <div><p>I trained local character LoRAs with FLUX and Z-Image-Turbo and built controllable lookdev pipelines in ComfyUI. For the velvet characters, I tracked fabric nap direction, silhouette stability, and ground-contact shadows across shifting New York lighting.</p>
-      <p>In parallel, I co-founded Provenance, an AI platform pairing multi-step generative pipelines with a deterministic verification layer so creative output stays consistent and art-directable.</p>
+      <dl><div><dt>Role</dt><dd>Creative Technologist &amp; Systems Architect</dd></div><div><dt>Client</dt><dd>Independent R&amp;D</dd></div></dl>
+      <div><p>I train local character LoRAs with FLUX and Z-Image-Turbo and build controllable lookdev pipelines in ComfyUI. For the velvet character studies, I track fabric nap direction, silhouette stability, and ground-contact shadows across shifting New York lighting.</p>
+      <p>Where generative 3D falls short on clean topology, TopoForm reconstructs hard-surface meshes in Blender purely through deterministic Python and bmesh—checking silhouette IoU against the reference before UV layout.</p>
       <div class="proj-links"><a href="https://github.com/g4ztop" target="_blank" rel="noopener noreferrer">GitHub (g4ztop) ↗</a>
       <a href="procedural.html">Procedural Tools &amp; Systems →</a></div></div>
     </div>
@@ -107,22 +107,24 @@
     <section id="characters" class="study " aria-labelledby="characters-title">
       <header><h2 id="characters-title">One material, many streets</h2><p>The contact sheet makes it easier to spot drift in texture or proportion. The walk and laundromat studies test the same material and silhouette in motion.</p></header>
 
-      <div class="proj-gallery count-4">
+      <div class="proj-gallery count-2">
       <figure class="gallery-item">
         <div class="media-frame"><img src="../media/ai-art-control/images/01-velvet-nyc-contact-sheet.webp" alt="Shared velvet material and silhouette across changing daylight and storefronts." width="2200" height="1746" loading="lazy"></div>
         <figcaption class="media-caption">New York contact sheet · Shared velvet material and silhouette across changing daylight and storefronts.</figcaption>
       </figure>
       <figure class="gallery-item">
-        <div class="media-frame"><img src="../media/ai-art-control/images/02-velvet-dumbo-walk.webp" alt="Grounded foot contact, shadows, and asphalt grain." width="1920" height="1280" loading="lazy"></div>
-        <figcaption class="media-caption">DUMBO · Grounded foot contact, shadows, and asphalt grain.</figcaption>
+        <div class="media-frame"><img src="../media/ai-art-control/images/03-comfyui-style1-graph.webp" alt="Custom LoRA loader, sampling path, and decode graph." width="1920" height="1080" loading="lazy"></div>
+        <figcaption class="media-caption">ComfyUI · Custom LoRA loader, sampling path, and decode graph.</figcaption>
       </figure>
+      </div>
+    </section>
+    <section id="motion" class="study vertical" aria-labelledby="motion-title">
+      <header><h2 id="motion-title">Material in motion</h2><p>Vertical motion test checking comic timing, contact shadows, and velvet consistency under shifting practical light.</p></header>
+
+      <div class="proj-gallery count-1">
       <figure class="gallery-item">
         <div class="media-frame"><video src="../media/ai-art-control/video/02-velvet-spin-cycle.mp4" poster="../media/portfolio/posters/02-velvet-spin-cycle.webp" width="1080" height="1920" aria-label="Video: Spin Cycle · Testing comic timing and fabric consistency in a laundromat." playsinline muted controls preload="none"></video></div>
         <figcaption class="media-caption">Spin Cycle · Testing comic timing and fabric consistency in a laundromat.<span class="tpl-cat">Silent</span></figcaption>
-      </figure>
-      <figure class="gallery-item">
-        <div class="media-frame"><img src="../media/ai-art-control/images/03-comfyui-style1-graph.webp" alt="Custom LoRA loader, sampling path, and decode graph." width="1920" height="1080" loading="lazy"></div>
-        <figcaption class="media-caption">ComfyUI · Custom LoRA loader, sampling path, and decode graph.</figcaption>
       </figure>
       </div>
     </section>
@@ -140,6 +142,6 @@
     <a href="https://www.instagram.com/murchellcruft/" target="_blank" rel="noopener noreferrer">Instagram</a>
     <a href="#top">Back to top ↑</a>
   </footer>
-  <script src="../script.js?v=15e5ad24b4"></script>
+  <script src="../script.js?v=dd7fae3407"></script>
 </body>
 </html>
