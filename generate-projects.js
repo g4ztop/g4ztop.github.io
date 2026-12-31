@@ -182,7 +182,7 @@ function workPage() {
         <h1>Mitchell Craft</h1>
       </div>
       <div class="work-bio">
-        <p>I build creative tools at Google for YouTube and ship real-time 3D worlds, AI pipelines, and commercial VFX for games, film, and fashion.</p>
+        <p>I architect 3D tools and AI creation workflows at YouTube, and ship real-time worlds, controllable AI lookdev, and commercial VFX for games, film, and fashion.</p>
         <a href="mailto:${email}">Email me ↗</a>
         <a href="/about.html">About &amp; résumé →</a>
       </div>
