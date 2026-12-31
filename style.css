@@ -752,7 +752,7 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible, :is(input, summ
 .paired a { display: block; font-size: 14px; color: var(--accent); }
 .paired a span { display: block; margin-top: 10px; }
 .project-notes { display: grid; grid-template-columns: 1fr 2fr; gap: 8%; margin: clamp(32px,5vw,90px) 0; }
-.project-notes dl > div { display: grid; grid-template-columns: 86px 1fr; gap: 8px; align-items: baseline; border-bottom: 1px solid var(--line); padding: 10px 0; font-size: 15px; }
+.project-notes dl > div { display: grid; grid-template-columns: 118px 1fr; gap: 14px; align-items: baseline; border-bottom: 1px solid var(--line); padding: 10px 0; font-size: 15px; }
 .project-notes dl > div:first-child { padding-top: 0; }
 .project-notes p { max-width: 66ch; font: clamp(17px,1.32vw,21px)/1.6 Helvetica, Arial, sans-serif; color: #d4d7d0; letter-spacing: -.012em; }
 .project-notes p+p { margin-top: 1em; }
@@ -841,7 +841,7 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible, :is(input, summ
   .paired { grid-template-columns: 1fr; }
   .paired video { max-height: 62svh; }
   .project-notes dl { order: 2; }
-  .project-notes dl > div { grid-template-columns: 78px 1fr; }
+  .project-notes dl > div { grid-template-columns: 108px 1fr; }
   .project-notes p { font-size: 16px; }
   .study header { gap: 12px; margin-bottom: 22px; }
   .templates .proj-gallery, .community .proj-gallery { grid-template-columns: repeat(2,minmax(0,1fr)); }

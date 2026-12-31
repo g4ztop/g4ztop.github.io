@@ -6,6 +6,12 @@
     "generate": "node build-instagram.js && node generate-projects.js",
     "test:review": "node --test tools/review/server.test.mjs",
     "test:portfolio": "node tools/portfolio/check.cjs",
-    "check:links": "node tools/portfolio/check.cjs --external"
+    "check:links": "node tools/portfolio/check.cjs --external",
+    "audit:visual": "node tools/portfolio/visual-audit.mjs"
+  },
+  "devDependencies": {
+    "axe-core": "^4.14.1",
+    "lighthouse": "^13.9.1",
+    "playwright-core": "^1.66.1"
   }
 }
