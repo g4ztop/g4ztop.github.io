@@ -20,7 +20,7 @@
       "Mini-Games"
     ],
     "card": "media/effect-maker/images/maxresdefault.webp",
-    "cardSub": "Playable templates, first-party effects & Make with AI",
+    "cardSub": "YouTube’s browser-based platform for building AR filters, mini-games, and generative AI effects for Shorts.",
     "metaDescription": "Creative Technologist on YouTube Effect Maker: all 41 starter templates, first-party effects, and Make with AI skills and guardrails.",
     "jump": [
       "Templates",
@@ -280,7 +280,7 @@
       "Blender"
     ],
     "card": "media/miu-miu-fall-winter-2024/images/bg-01-429753658_18425388745049890_4814345837404597800_n-topaz-enhance-2x.webp",
-    "cardSub": "RECEPTION! · A runway installation in Paris",
+    "cardSub": "Multi-screen runway installation and film for Miu Miu Fall/Winter 2024 at Palais d’Iéna in Paris.",
     "metaDescription": "VFX and boids flocking simulation for Miu Miu Fall/Winter 2024 RECEPTION! at Palais d’Iéna in Paris, directed by Cécile B. Evans.",
     "links": [
       {
@@ -383,7 +383,7 @@
       "Blender Python"
     ],
     "card": "media/void-climber/images/thumbs/01-Screenshot_-5.webp",
-    "cardSub": "Procedural level design in Blender and Python",
+    "cardSub": "Vertical parkour roguelike spanning four architectural epochs, launched on Steam 1.0 in 2025.",
     "metaDescription": "Procedural level generation in Blender and Python for FuturePerfect Studio's 2025 Steam roguelike platformer Void Climber across four visual epochs.",
     "jump": [
       "Epochs",
@@ -492,7 +492,7 @@
       "Nuke"
     ],
     "card": "media/moncler-x-salehe-bembury/images/bg-01-Moncler_SaleheBembury_FW23_0660_VFX_Retouched.webp",
-    "cardSub": "A digital forest for print and film",
+    "cardSub": "Fall/Winter 2023 outdoor fashion campaign and billboard series set in a surreal digital forest.",
     "metaDescription": "Lead VFX by Mitchell Craft (INCworks) building CG forest environments in Blender, SpeedTree, and Nuke for Moncler × Salehe Bembury's 2023 campaign.",
     "links": [
       {
@@ -573,7 +573,7 @@
       "Unity"
     ],
     "card": "media/hometopia/images/thumbs/bg-01-hometopia.webp",
-    "cardSub": "Blender and Unity tools for a building game",
+    "cardSub": "Multiplayer home-building and interior design sandbox game built in Unity for Steam.",
     "metaDescription": "Lead Technical Artist on Hometopia (Steam Early Access 2023, Legacy 1.0 2025): Unity/Blender C# and Python artist tools, shaders, and LOD pipelines.",
     "jump": [
       "Tools",
@@ -662,7 +662,7 @@
       "VFX"
     ],
     "card": "media/cecile-b-evans-reality-or-not/images/thumbs/bg-01-REALITY-OR-NOT-STILL-13-2.webp",
-    "cardSub": "Cécile B. Evans · Animation and real-time VFX",
+    "cardSub": "Multi-channel film and real-time 3D art installation by Cécile B. Evans, premiered at Le Fresnoy.",
     "metaDescription": "AI-assisted character animation (ControlNet, EbSynth) and Unreal Engine 5 VFX by Mitchell Craft for Cécile B. Evans's 2023 film \"Reality or Not\".",
     "jump": [
       "Transfer",
@@ -755,7 +755,7 @@
       "Blender Python"
     ],
     "card": "media/ai-art-control/images/thumbs/bg-01-harlem-velvet-duo.webp",
-    "cardSub": "Character LoRAs & procedural Blender 3D",
+    "cardSub": "Independent R&D in consistent character LoRAs and TopoForm, a procedural Python-to-3D Blender plugin.",
     "metaDescription": "Independent AI art direction and procedural 3D tooling: local character LoRAs in ComfyUI and TopoForm, a Python/bmesh Blender plugin.",
     "jump": [
       "TopoForm",
@@ -851,7 +851,7 @@
       "Stylized 3D"
     ],
     "card": "images/1000deaths.jpg",
-    "cardSub": "Character art, rigging and shaders",
+    "cardSub": "Gravity-shifting stylized 3D platformer by Pariah Interactive where choices reshape the story.",
     "metaDescription": "Character modeling, rigging and an organic HLSL surface study by Mitchell Craft for Pariah Interactive’s 3D platformer 1000 Deaths.",
     "links": [
       {
@@ -898,7 +898,7 @@
       "Blender Pipeline"
     ],
     "card": "images/ultraman.jpg",
-    "cardSub": "Live virtual production in Unreal Engine",
+    "cardSub": "Live-rendered Unreal Engine 5 virtual production broadcast series for Tsuburaya Productions.",
     "metaDescription": "Lead Unreal Artist Mitchell Craft architected the Blender-to-UE5 virtual production pipeline and environments for Tsuburaya's Ultraman Connection.",
     "hero": {
       "src": "media/ultraman-connection/image13.webp",
@@ -945,7 +945,7 @@
       "NYFW"
     ],
     "card": "media/elena-velez-yr-003-how-s-my-driving/images/bg-01-elena-hero-clean.webp",
-    "cardSub": "Depth projection for New York Fashion Week",
+    "cardSub": "Eight-screen runway film and visual backdrops for Elena Velez’s AW23 New York Fashion Week show.",
     "metaDescription": "AI imagery, depth-map projection, and Blender 3D VFX by Mitchell Craft (INCworks) for Elena Velez’s 8-screen AW23 NYFW runway film.",
     "links": [
       {
@@ -1037,7 +1037,7 @@
       "Python"
     ],
     "card": "media/procedural-works/images/thumbs/01-inc-procedural-RainGrass4-optimized.webp",
-    "cardSub": "Artist controls for landscapes and motion",
+    "cardSub": "Parametric Blender and Houdini environments and motion systems built for live art direction.",
     "metaDescription": "Custom procedural 3D tools and animation systems in Blender Geometry Nodes, Python, and Houdini for controllable environments and motion.",
     "links": [
       {
@@ -1111,7 +1111,7 @@
       "Unreal Engine"
     ],
     "card": "media/la-kings-jumbotron/images/thumbs/02-3.webp",
-    "cardSub": "Volumetric capture for Crypto.com Arena",
+    "cardSub": "Volumetric player visuals for Crypto.com Arena and an anamorphic downtown LA jersey-retirement billboard.",
     "metaDescription": "Lead VFX Artist Mitchell Craft built Unreal Engine environments, Niagara sims, and volumetric LA Kings sequences with YOOM for Crypto.com Arena.",
     "links": [
       {
@@ -1200,7 +1200,7 @@
       "Blender"
     ],
     "card": "media/megan-thee-stallion-cobra/images/thumbs/bg-01-megan-thee-stallion-cobra-tgj-1.webp",
-    "cardSub": "Cobra · Environments and snake animation",
+    "cardSub": "Official music video for “Cobra” featuring dark CG forest environments and a 3D serpent sequence.",
     "metaDescription": "VFX, CG forest environments, and 3D serpent animation for Megan Thee Stallion’s Cobra music video, produced at INCworks Studio.",
     "links": [
       {
@@ -1248,7 +1248,7 @@
       "ZBrush"
     ],
     "card": "media/bring-me-the-horizon-amen/images/thumbs/bg-01-uzi_scoials1.webp",
-    "cardSub": "AmEN! · Character animation and compositing",
+    "cardSub": "Official music video for “AmEN!” featuring a custom 3D Lil Uzi Vert digital double and surreal VFX.",
     "metaDescription": "Character animation, VFX, and UV-projected mouth sequence for Bring Me The Horizon’s AmEN! music video at INCworks Studio.",
     "links": [
       {
@@ -1339,7 +1339,7 @@
       "Blender"
     ],
     "card": "media/pitstop-album-promos/images/poster.jpg",
-    "cardSub": "Three album teasers in motion",
+    "cardSub": "Series of three 3D kinetic-typography teasers for Pressure Fit and David Ben-Porat’s Pit Stop album.",
     "metaDescription": "Three animated 3D teasers for PITSTOP by Pressure Fit and David Ben-Porat. Creative direction, typography, and Blender animation by Mitchell Craft.",
     "links": [
       {
