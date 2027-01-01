@@ -5,29 +5,29 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
   <title>Hometopia — Mitchell Craft</title>
-  <meta name="description" content="Lead Technical Artist on Hometopia (Steam Early Access 2023, Legacy 1.0 2025): Unity/Blender C# and Python artist tools, shaders, and LOD pipelines.">
+  <meta name="description" content="Mitchell Craft built Blender and Unity production tools in Python and C# as Lead Technical Artist at Everyrealm on Hometopia.">
   <link rel="canonical" href="https://mitchellcraft.net/projects/hometopia.html">
   <meta property="og:title" content="Hometopia — Mitchell Craft">
-  <meta property="og:description" content="Lead Technical Artist on Hometopia (Steam Early Access 2023, Legacy 1.0 2025): Unity/Blender C# and Python artist tools, shaders, and LOD pipelines.">
+  <meta property="og:description" content="Mitchell Craft built Blender and Unity production tools in Python and C# as Lead Technical Artist at Everyrealm on Hometopia.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://mitchellcraft.net/projects/hometopia.html">
-  <meta property="og:image" content="https://mitchellcraft.net/media/portfolio/cards/hometopia-1280.jpg">
+  <meta property="og:image" content="https://mitchellcraft.net/media/portfolio/cards/hometopia-1280.jpg?v=3108953cac">
   <meta property="og:image:width" content="1280">
   <meta property="og:image:height" content="720">
-  <meta property="og:image:alt" content="Hometopia — Multiplayer home-building and interior design sandbox game built in Unity for Steam.">
+  <meta property="og:image:alt" content="Hometopia — A multiplayer game where friends build, furnish and landscape homes together.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="preload" href="../media/flower-field/fonts/SpaceGrotesk-Variable.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="../style.css?v=af7b806015">
+  <link rel="stylesheet" href="../style.css?v=b65d102b89">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "CreativeWork",
   "name": "Hometopia",
   "url": "https://mitchellcraft.net/projects/hometopia.html",
-  "description": "Lead Technical Artist on Hometopia (Steam Early Access 2023, Legacy 1.0 2025): Unity/Blender C# and Python artist tools, shaders, and LOD pipelines.",
-  "image": "https://mitchellcraft.net/media/portfolio/cards/hometopia-1280.jpg",
+  "description": "Mitchell Craft built Blender and Unity production tools in Python and C# as Lead Technical Artist at Everyrealm on Hometopia.",
+  "image": "https://mitchellcraft.net/media/portfolio/cards/hometopia-1280.jpg?v=3108953cac",
   "creator": {
     "@type": "Person",
     "@id": "https://mitchellcraft.net/#person",
@@ -46,8 +46,8 @@
     <a class="wordmark" href="/">Mitchell Craft</a>
     <ul>
       <li><a href="../work.html">Work</a></li>
-      <li><a href="/archive">Archive</a></li>
       <li><a href="../about.html">About</a></li>
+      <li><a href="/archive">Archive</a></li>
     </ul>
   </nav>
   <header class="mobile-header">
@@ -58,8 +58,8 @@
   </header>
   <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile"><ul>
       <li><a href="../work.html">Work</a></li>
-      <li><a href="/archive">Archive</a></li>
       <li><a href="../about.html">About</a></li>
+      <li><a href="/archive">Archive</a></li>
     </ul></nav>
   <main>
     <header class="project-head" data-review-id="case-overview">
@@ -69,7 +69,7 @@
         <h1>Hometopia</h1></div>
         <p class="case-deck">I built tools that took artists’ assets from Blender into a playable neighborhood in Unity.</p>
       </div>
-      <nav class="jump-links" aria-label="In this project"><a href="#tools">Tools ↓</a><a href="#game">Game ↓</a></nav>
+      <nav class="jump-links" aria-label="In this project"><a href="#tools">Tools ↓</a><a href="#building">Building in the game ↓</a><a href="#game">Game ↓</a></nav>
     </header>
     <div id="media" class="feature">
       <figure class="proj-hero">
@@ -78,16 +78,17 @@
       </figure>
 
     </div>
-
     <div class="project-notes">
-      <dl><div><dt>Role</dt><dd>Lead Technical Artist</dd></div><div><dt>Client</dt><dd>Hometopia Inc. / Everyrealm</dd></div></dl>
-      <div><p>At Everyrealm in 2024, I designed the art-to-development pipeline and shipped 5+ custom C# and Python production tools covering Blender-to-Unity asset export, automated material setup, batch LOD/collider generation, and pre-import validation. Every building asset had to hold up at street level while staying performant across multiplayer neighborhoods.</p>
-      <p>The game entered Early Access in 2023. Its 1.0 release followed in 2025.</p>
+      <dl><div><dt>Role</dt><dd>Lead Technical Artist</dd></div><div><dt>Company</dt><dd>Everyrealm</dd></div></dl>
+      <div><p>At Everyrealm, I designed the path from an artist’s Blender file to a working Unity asset. I shipped 5+ tools in Python and C# for export, validation, material setup and generating levels of detail and collision shapes.</p>
+      <p>A house has to look convincing from the front door and stay light enough to draw across a whole neighborhood.</p>
       <div class="proj-links"><a href="https://store.steampowered.com/app/1138640/Hometopia/" target="_blank" rel="noopener noreferrer">View on Steam ↗</a></div></div>
     </div>
-    <section id="tools" class="study " aria-labelledby="tools-title">
-      <header><h2 id="tools-title">From asset to level</h2><p>The development views show where terrain and foliage meet. The building controls show what a player sees when choosing a piece, placing it, and swapping finishes.</p></header>
-
+    <section id="tools" class="study" aria-labelledby="tools-title"><header><h2 id="tools-title">From Blender to Unity</h2><p>A diagram of the artist workflow. The screenshots below show the finished game.</p></header>
+      <ol class="handoff"><li><h3>Blender</h3>Prepare the model and export the asset.</li><li><h3>Validation</h3>Check the asset before it enters Unity.</li><li><h3>Unity</h3>Set up materials, collision shapes and versions for different viewing distances.</li></ol>
+    </section>
+    <section id="building" class="study " aria-labelledby="building-title">
+      <header><h2 id="building-title">Building in the game</h2><p>These are the player’s controls. The production tools run earlier, before the pieces appear in the building palette.</p></header>
       <div class="proj-gallery count-4">
       <figure class="gallery-item">
         <div class="media-frame"><img src="../media/hometopia/images/20-dev-capture.webp" alt="Modular building tools, terrain, and foliage placement." width="1920" height="1078" loading="lazy"></div>
@@ -106,10 +107,10 @@
         <figcaption class="media-caption">In-game Photo Mode · Color, contrast, and exposure controls inside a furnished kitchen.</figcaption>
       </figure>
       </div>
+
     </section>
     <section id="game" class="study " aria-labelledby="game-title">
       <header><h2 id="game-title">Inside the build</h2><p>A closer look at modular construction, surface finishes, and daylight across interiors.</p></header>
-
       <div class="proj-gallery count-4">
       <figure class="gallery-item">
         <div class="media-frame"><video src="../media/hometopia/video/Timeline-1_00000225.mp4" poster="../media/portfolio/posters/timeline-1-00000225.webp" width="1280" height="720" aria-label="Video: Building a house with modular pieces." playsinline muted controls preload="none"></video></div>
@@ -128,6 +129,7 @@
         <figcaption class="media-caption">Interior view · Window modules and daylight across the room.</figcaption>
       </figure>
       </div>
+
     </section>
 
     <nav class="proj-nav" aria-label="Other projects">
@@ -143,6 +145,6 @@
     <a href="https://www.instagram.com/murchellcruft/" target="_blank" rel="noopener noreferrer">Instagram</a>
     <a href="#top">Back to top ↑</a>
   </footer>
-  <script src="../script.js?v=af7b806015"></script>
+  <script src="../script.js?v=b65d102b89"></script>
 </body>
 </html>

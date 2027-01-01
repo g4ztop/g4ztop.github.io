@@ -5,7 +5,9 @@ const {execFileSync, spawnSync} = require('node:child_process');
 const fs = require('node:fs');
 const path = require('node:path');
 const sharp = require('sharp');
-const {posters, cards} = require('./shots.json');
+const cardVersion = require('./card-version.cjs');
+const {posters} = require('./shots.json');
+const cards = Object.fromEntries(require('../../content/projects.json').map(p => [p.slug, p.card]));
 const dir = 'media/portfolio';
 const index = {};
 
@@ -57,17 +59,23 @@ async function templateStrip() {
 
 async function card(slug, source) {
   const input = slug === 'effectmaker' ? await templateStrip()
-    : slug === '1000deaths' ? 'media/1000-deaths/Capture-1.webp'
     : slug === 'pitstop' ? index['media/pitstop-album-promos/video/03-incworks-Analogue-Remote-3-1-optimized.mp4'].poster
     : source.replace('/thumbs/', '/');
   const small = dir + '/cards/' + slug + '-640.webp';
   const large = dir + '/cards/' + slug + '-1280.webp';
   for (const [dest, width] of [[small, 640], [large, 1280]]) {
+    if (slug === 'hometopia' && width === 1280) {
+      fs.copyFileSync(input, dest);
+      continue;
+    }
     await sharp(input).resize(width, width * 9 / 16, {
       position: slug === 'ai-art-control' ? 'top' : 'centre',
     }).webp({quality: 80, effort: 5}).toFile(dest);
   }
-  index[source] = {small, large, width: 1280, height: 720};
+  const social = large.replace('.webp', '.jpg');
+  await sharp(large).jpeg({quality: 88, mozjpeg: true}).toFile(social);
+  const art = {small, large, social, width: 1280, height: 720};
+  index[source] = {...art, version: cardVersion(art)};
 }
 
 async function cover() {

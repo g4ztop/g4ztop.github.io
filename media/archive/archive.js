@@ -97,10 +97,23 @@
     setFilter(new URL(location.href).searchParams.get('media') === 'videos');
     updateYear();
   });
+  const revealStudy = () => {
+    const target = document.getElementById(location.hash.slice(1));
+    if (target?.id === 'field') target.open = true;
+    if (target?.classList.contains('ig-item') && target.hidden) {
+      setFilter(false);
+      const next = new URL(location.href);
+      next.searchParams.delete('media');
+      history.replaceState(history.state, '', next);
+    }
+    if (target?.id === 'field' || target?.classList.contains('ig-item')) target.scrollIntoView();
+  };
+  addEventListener('hashchange', revealStudy);
   setFilter(url.searchParams.get('media') === 'videos');
   jump.hidden = false;
   filter.hidden = false;
   tools.classList.add('ready');
+  revealStudy();
   updateYear();
   addEventListener('scroll', scheduleUpdate, { passive: true });
   addEventListener('resize', scheduleUpdate, { passive: true });

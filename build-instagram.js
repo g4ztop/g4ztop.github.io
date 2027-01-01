@@ -226,13 +226,13 @@ function renderItem(item) {
   // Without a hosted clip there is nothing to open, so the poster links out
   if (item.isVideo && !item.video) {
     return `
-        <div class="ig-item">
+        <div class="ig-item" id="study-${item.base}">
           <a href="${url}" target="_blank" rel="noopener noreferrer">${media}</a>${badge}
         </div>`;
   }
 
   return `
-        <div class="ig-item">
+        <div class="ig-item" id="study-${item.base}">
           ${media}${badge}
           <noscript><a href="${url}" aria-label="Open on Instagram — ${label}"></a></noscript>
         </div>`;
@@ -240,10 +240,10 @@ function renderItem(item) {
 
 function buildPage(items) {
   const years = [...new Set(items.map(i => i.date.slice(0, 4)))];
-  const posts = new Set(items.map(item => item.shortcode)).size;
+
   const span = `${Math.min(...years)}–${Math.max(...years)}`;
-  const videos = items.filter(i => i.isVideo).length;
-  const description = `Mitchell Craft’s visual archive of 3D, VFX and procedural studies from ${span}. Explore ${items.length} items from ${posts} Instagram posts, including ${videos} videos.`;
+
+  const description = `Small landscapes, oversized characters and flowers that move. Mitchell Craft’s personal studies in 3D, animation and type, collected from Instagram, ${span}.`;
   const ogImage = (items[0] && items[0].poster) || 'https://mitchellcraft.net/media/moncler-x-salehe-bembury/images/bg-01-Moncler_SaleheBembury_FW23_0660_VFX_Retouched.webp';
 
   const grid = years.map(year => {
@@ -265,11 +265,11 @@ function buildPage(items) {
   const archiveSchema = JSON.stringify({
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
-    name: 'Archive — Mitchell Craft',
+    name: 'Personal studies — Mitchell Craft',
     description,
     url: 'https://mitchellcraft.net/archive',
     author: { '@type': 'Person', '@id': 'https://mitchellcraft.net/#person', name: 'Mitchell Craft', url: 'https://mitchellcraft.net/' },
-    mainEntity: { '@type': 'ImageGallery', name: 'Instagram Archive', numberOfItems: items.length }
+    mainEntity: { '@type': 'ImageGallery', name: 'Personal studies', numberOfItems: items.length }
   }, null, 2).replace(/</g, '\\u003c');
 
   return `<!DOCTYPE html>
@@ -278,10 +278,10 @@ function buildPage(items) {
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="dark">
-  <title>Archive — Mitchell Craft</title>
+  <title>Personal studies — Mitchell Craft</title>
   <meta name="description" content="${description}">
   <link rel="canonical" href="https://mitchellcraft.net/archive">
-  <meta property="og:title" content="Archive — Mitchell Craft">
+  <meta property="og:title" content="Personal studies — Mitchell Craft">
   <meta property="og:description" content="${description}">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://mitchellcraft.net/archive">
@@ -302,8 +302,8 @@ ${archiveSchema}
     <a class="wordmark" href="/">Mitchell Craft</a>
     <ul>
       <li><a href="work.html">Work</a></li>
-      <li><a href="/archive" class="nav-active" aria-current="page">Archive</a></li>
       <li><a href="about.html">About</a></li>
+      <li><a href="/archive" class="nav-active" aria-current="page">Archive</a></li>
     </ul>
   </nav>
 
@@ -321,16 +321,30 @@ ${archiveSchema}
   <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile">
     <ul>
       <li><a href="work.html">Work</a></li>
-      <li><a href="/archive" aria-current="page">Archive</a></li>
       <li><a href="about.html">About</a></li>
+      <li><a href="/archive" aria-current="page">Archive</a></li>
     </ul>
   </nav>
 
   <main>
     <header class="archive-intro">
       <p>${span} <span aria-hidden="true">/</span> <a href="https://www.instagram.com/murchellcruft/" target="_blank" rel="noopener noreferrer">@murchellcruft ↗</a></p>
-      <h1>Instagram Archive</h1>
-      <p>${items.length} items from ${posts} posts, including ${videos} videos</p>
+      <h1>Personal studies</h1>
+      <p>Small landscapes, oversized characters and flowers that move. A decade of experiments in 3D, animation and type, collected from Instagram.</p>
+      ${require('./content/studies.cjs').strip(true)}
+      <details id="field">
+        <summary>How I built the flower field</summary>
+        <div class="field-study">
+          <figure><img src="media/flower-field/specimens.webp" alt="Eight flowers with different blooms, stems and side buds" width="2000" height="1000" loading="lazy">
+          <figcaption>Eight Blender models, each with a painted texture.</figcaption></figure>
+          <div>
+            <p>I started with the bend of a single stem. A bud leaning to one side changes the shape of a flower even at a distance. I made eight variations in Blender and repeated them across the field.</p>
+            <p>In the browser, Three.js draws the nearest flowers in detail and uses simpler meshes farther away. A moving focus plane passes through the field as the camera circles it.</p>
+            <p>The page starts with a still. If you prefer reduced motion, the field waits for you to press Play.</p>
+            <a href="/">Visit the field →</a>
+          </div>
+        </div>
+      </details>
     </header>
 
     <div class="archive-tools">

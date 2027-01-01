@@ -5,29 +5,29 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
   <title>Void Climber — Mitchell Craft</title>
-  <meta name="description" content="Procedural level generation in Blender and Python for FuturePerfect Studio&#39;s 2025 Steam roguelike platformer Void Climber across four visual epochs.">
+  <meta name="description" content="How Mitchell Craft built modular levels in Blender and Python for Void Climber, a parkour game by FuturePerfect Studio.">
   <link rel="canonical" href="https://mitchellcraft.net/projects/voidclimber.html">
   <meta property="og:title" content="Void Climber — Mitchell Craft">
-  <meta property="og:description" content="Procedural level generation in Blender and Python for FuturePerfect Studio&#39;s 2025 Steam roguelike platformer Void Climber across four visual epochs.">
+  <meta property="og:description" content="How Mitchell Craft built modular levels in Blender and Python for Void Climber, a parkour game by FuturePerfect Studio.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://mitchellcraft.net/projects/voidclimber.html">
-  <meta property="og:image" content="https://mitchellcraft.net/media/portfolio/cards/voidclimber-1280.jpg">
+  <meta property="og:image" content="https://mitchellcraft.net/media/portfolio/cards/voidclimber-1280.jpg?v=a087509c92">
   <meta property="og:image:width" content="1280">
   <meta property="og:image:height" content="720">
-  <meta property="og:image:alt" content="Void Climber — Vertical parkour roguelike spanning four architectural epochs, launched on Steam 1.0 in 2025.">
+  <meta property="og:image:alt" content="Void Climber — A parkour game where the route up through the ruins changes every time you fall.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="preload" href="../media/flower-field/fonts/SpaceGrotesk-Variable.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="../style.css?v=af7b806015">
+  <link rel="stylesheet" href="../style.css?v=b65d102b89">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "CreativeWork",
   "name": "Void Climber",
   "url": "https://mitchellcraft.net/projects/voidclimber.html",
-  "description": "Procedural level generation in Blender and Python for FuturePerfect Studio's 2025 Steam roguelike platformer Void Climber across four visual epochs.",
-  "image": "https://mitchellcraft.net/media/portfolio/cards/voidclimber-1280.jpg",
+  "description": "How Mitchell Craft built modular levels in Blender and Python for Void Climber, a parkour game by FuturePerfect Studio.",
+  "image": "https://mitchellcraft.net/media/portfolio/cards/voidclimber-1280.jpg?v=a087509c92",
   "creator": {
     "@type": "Person",
     "@id": "https://mitchellcraft.net/#person",
@@ -46,8 +46,8 @@
     <a class="wordmark" href="/">Mitchell Craft</a>
     <ul>
       <li><a href="../work.html">Work</a></li>
-      <li><a href="/archive">Archive</a></li>
       <li><a href="../about.html">About</a></li>
+      <li><a href="/archive">Archive</a></li>
     </ul>
   </nav>
   <header class="mobile-header">
@@ -58,8 +58,8 @@
   </header>
   <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile"><ul>
       <li><a href="../work.html">Work</a></li>
-      <li><a href="/archive">Archive</a></li>
       <li><a href="../about.html">About</a></li>
+      <li><a href="/archive">Archive</a></li>
     </ul></nav>
   <main>
     <header class="project-head" data-review-id="case-overview">
@@ -67,9 +67,9 @@
       <div class="project-titles">
         <div><p class="index-label">2024–2025 <span> / </span> Technical Artist</p>
         <h1>Void Climber</h1></div>
-        <p class="case-deck">I built modular Blender and Python level-generation systems for a climb that changes on every run.</p>
+        <p class="case-deck">I built a level generator for a climbing game where the route changes every run. Every new jump still had to be within reach.</p>
       </div>
-      <nav class="jump-links" aria-label="In this project"><a href="#epochs">Epochs ↓</a><a href="#world">World ↓</a><a href="#character">Character ↓</a></nav>
+      <nav class="jump-links" aria-label="In this project"><a href="#route">Route ↓</a><a href="#epochs">Epochs ↓</a><a href="#world">World ↓</a></nav>
     </header>
     <div id="media" class="feature">
       <figure class="proj-hero">
@@ -78,70 +78,70 @@
       </figure>
 
     </div>
-
     <div class="project-notes">
-      <dl><div><dt>Role</dt><dd>Technical Artist</dd></div><div><dt>Client</dt><dd>FuturePerfect Studio</dd></div><div><dt>Studio</dt><dd>INCworks (Co-Founder)</dd></div></dl>
-      <div><p>Four periods of history share one gameplay constraint: the player has to read the next jump at high speed while the void collapses below. Working through INCworks Studio ahead of FuturePerfect Studio’s February 2025 Steam 1.0 launch, I built Blender and Python generators that assemble modular platform clusters under jump-distance reachability rules, swap epoch kits per seed, scatter collectible resources, and reshuffle procedural skyboxes for engine handoff.</p>
+      <dl><div><dt>Role</dt><dd>Technical Artist</dd></div><div><dt>Client</dt><dd>FuturePerfect Studio</dd></div><div><dt>Studio</dt><dd>INCworks Studio</dd></div></dl>
+      <div><p>The world falls away beneath the player. At speed, they need to spot the next landing before they leave the current one.</p>
+      <p>I used Blender and Python to assemble platforms in clusters. The generator checks the gaps against the player’s jump range, swaps architectural kits and scatters resources before the level goes into the game.</p>
       <div class="proj-links"><a href="https://store.steampowered.com/app/2568730/Void_Climber/" target="_blank" rel="noopener noreferrer">View on Steam ↗</a>
       <a href="https://futureperfect.studio" target="_blank" rel="noopener noreferrer">FuturePerfect Studio ↗</a></div></div>
     </div>
-    <section id="epochs" class="study " aria-labelledby="epochs-title">
-      <header><h2 id="epochs-title">Four modular epochs</h2><p>Procedural cluster kits authored in Blender and Python across four architectural eras, constrained to player jump reach.</p></header>
-
-      <div class="proj-gallery count-4">
-      <figure class="gallery-item">
-        <div class="media-frame"><img src="../media/void-climber/images/06-Clusters_1_prehistory.webp" alt="Procedural modular cluster kit — Epoch 1: Prehistory." width="2400" height="1350" loading="lazy"></div>
-        <figcaption class="media-caption">Procedural modular cluster kit — Epoch 1: Prehistory.</figcaption>
-      </figure>
-      <figure class="gallery-item">
-        <div class="media-frame"><img src="../media/void-climber/images/07-Clusters_2_antiquity.webp" alt="Procedural modular cluster kit — Epoch 2: Antiquity." width="2400" height="1350" loading="lazy"></div>
-        <figcaption class="media-caption">Procedural modular cluster kit — Epoch 2: Antiquity.</figcaption>
-      </figure>
-      <figure class="gallery-item">
-        <div class="media-frame"><img src="../media/void-climber/images/08-Clusters_3_industrial.webp" alt="Procedural modular cluster kit — Epoch 3: Industrial." width="2400" height="1350" loading="lazy"></div>
-        <figcaption class="media-caption">Procedural modular cluster kit — Epoch 3: Industrial.</figcaption>
-      </figure>
-      <figure class="gallery-item">
-        <div class="media-frame"><img src="../media/void-climber/images/09-Clusters_4_contemporary.webp" alt="Procedural modular cluster kit — Epoch 4: Contemporary." width="2400" height="1350" loading="lazy"></div>
-        <figcaption class="media-caption">Procedural modular cluster kit — Epoch 4: Contemporary.</figcaption>
-      </figure>
-      </div>
-    </section>
-    <section id="world" class="study " aria-labelledby="world-title">
-      <header><h2 id="world-title">World &amp; traversal views</h2><p>Generated vertical runs, landmark scale, and Unreal Engine viewport checks verifying sightlines and landing readability.</p></header>
-
-      <div class="proj-gallery count-4">
-      <figure class="gallery-item">
-        <div class="media-frame"><img src="../media/void-climber/images/18-Epoch_prehistory-copy.webp" alt="In-game Prehistory epoch vertical climb." width="2400" height="1383" loading="lazy"></div>
-        <figcaption class="media-caption">In-game Prehistory epoch vertical climb.</figcaption>
-      </figure>
-      <figure class="gallery-item">
-        <div class="media-frame"><img src="../media/void-climber/images/29-Epoch_industrial-copy.webp" alt="In-game Industrial epoch traversal layout." width="2400" height="1383" loading="lazy"></div>
-        <figcaption class="media-caption">In-game Industrial epoch traversal layout.</figcaption>
-      </figure>
-      <figure class="gallery-item">
-        <div class="media-frame"><img src="../media/void-climber/images/41-HighresScreenshot00072.webp" alt="High-resolution environment depth and atmosphere composition." width="1606" height="903" loading="lazy"></div>
-        <figcaption class="media-caption">High-resolution environment depth and atmosphere composition.</figcaption>
-      </figure>
-      <figure class="gallery-item">
-        <div class="media-frame"><img src="../media/void-climber/images/34-VC_1.0_screenshots-6.webp" alt="Vertical traversal sightlines and modular ledge spacing." width="1874" height="883" loading="lazy"></div>
-        <figcaption class="media-caption">Unreal Engine viewport capture · Vertical traversal sightlines and modular ledge spacing.</figcaption>
-      </figure>
-      </div>
-    </section>
-    <section id="character" class="study " aria-labelledby="character-title">
-      <header><h2 id="character-title">Character design</h2><p>2D concept sketch translated into a stylized 3D climber with readable silhouette and floating collar details.</p></header>
-
+    <section id="route" class="study route" aria-labelledby="route-title">
+      <header><h2 id="route-title">Reading a jump</h2><p>Follow the route from the cog to the first circular platform. The markers illustrate the jump in this view. The generator checks distances in the 3D scene.</p></header>
       <div class="proj-gallery count-2">
       <figure class="gallery-item">
-        <div class="media-frame"><img src="../media/void-climber/images/02-Character_full.webp" alt="2D pencil concept translated into front and back stylized 3D character renders." width="2400" height="1350" loading="lazy"></div>
-        <figcaption class="media-caption">2D pencil concept translated into front and back stylized 3D character renders.</figcaption>
+        <div class="media-frame focus-jump"><img src="../media/void-climber/images/36-VC_1.0_screenshots-27.webp" alt="Take off from the cog.   2 · Land on the first disc." width="1907" height="903" loading="lazy"><span class="jump-marker takeoff" aria-hidden="true">1</span><span class="jump-marker landing" aria-hidden="true">2</span></div>
+        <figcaption class="media-caption">1 · Take off from the cog.   2 · Land on the first disc.</figcaption>
       </figure>
       <figure class="gallery-item">
-        <div class="media-frame"><img src="../media/void-climber/images/03-Character_detail_1.webp" alt="Character material and prop detail pass." width="2400" height="1350" loading="lazy"></div>
-        <figcaption class="media-caption">Character material and prop detail pass.</figcaption>
+        <div class="media-frame"><img src="../media/void-climber/images/32-VC_1.0_screenshots-12.webp" alt="The same problem in another layout. Lit surfaces pick out the landings." width="1874" height="883" loading="lazy"></div>
+        <figcaption class="media-caption">The same problem in another layout. Lit surfaces pick out the landings.</figcaption>
       </figure>
       </div>
+
+    </section>
+    <section id="epochs" class="study " aria-labelledby="epochs-title">
+      <header><h2 id="epochs-title">Four eras, one rule</h2><p>The building pieces change with the era. The distance a player can jump stays the same.</p></header>
+      <div class="proj-gallery count-4">
+      <figure class="gallery-item">
+        <div class="media-frame"><img src="../media/void-climber/images/06-Clusters_1_prehistory.webp" alt="Roots and stone" width="2400" height="1350" loading="lazy"></div>
+        <figcaption class="media-caption">Prehistory · Roots and stone</figcaption>
+      </figure>
+      <figure class="gallery-item">
+        <div class="media-frame"><img src="../media/void-climber/images/07-Clusters_2_antiquity.webp" alt="Ruins and columns" width="2400" height="1350" loading="lazy"></div>
+        <figcaption class="media-caption">Antiquity · Ruins and columns</figcaption>
+      </figure>
+      <figure class="gallery-item">
+        <div class="media-frame"><img src="../media/void-climber/images/08-Clusters_3_industrial.webp" alt="Machinery and gears" width="2400" height="1350" loading="lazy"></div>
+        <figcaption class="media-caption">Industrial · Machinery and gears</figcaption>
+      </figure>
+      <figure class="gallery-item">
+        <div class="media-frame"><img src="../media/void-climber/images/09-Clusters_4_contemporary.webp" alt="Fragments of buildings" width="2400" height="1350" loading="lazy"></div>
+        <figcaption class="media-caption">Contemporary · Fragments of buildings</figcaption>
+      </figure>
+      </div>
+
+    </section>
+    <section id="world" class="study " aria-labelledby="world-title">
+      <header><h2 id="world-title">The climb</h2><p>A large landmark gives players a point of reference when the platforms change.</p></header>
+      <div class="proj-gallery count-4">
+      <figure class="gallery-item">
+        <div class="media-frame"><img src="../media/void-climber/images/18-Epoch_prehistory-copy.webp" alt="Branches frame the climb." width="2400" height="1383" loading="lazy"></div>
+        <figcaption class="media-caption">Prehistory · Branches frame the climb.</figcaption>
+      </figure>
+      <figure class="gallery-item">
+        <div class="media-frame"><img src="../media/void-climber/images/29-Epoch_industrial-copy.webp" alt="A ring of machinery marks the route." width="2400" height="1383" loading="lazy"></div>
+        <figcaption class="media-caption">Industrial · A ring of machinery marks the route.</figcaption>
+      </figure>
+      <figure class="gallery-item">
+        <div class="media-frame"><img src="../media/void-climber/images/41-HighresScreenshot00072.webp" alt="Light separates the distant figures from the mountain." width="1606" height="903" loading="lazy"></div>
+        <figcaption class="media-caption">Light separates the distant figures from the mountain.</figcaption>
+      </figure>
+      <figure class="gallery-item">
+        <div class="media-frame"><img src="../media/void-climber/images/34-VC_1.0_screenshots-6.webp" alt="Looking up through the ledges." width="1874" height="883" loading="lazy"></div>
+        <figcaption class="media-caption">Unreal Engine viewport · Looking up through the ledges.</figcaption>
+      </figure>
+      </div>
+
     </section>
 
     <nav class="proj-nav" aria-label="Other projects">
@@ -157,6 +157,6 @@
     <a href="https://www.instagram.com/murchellcruft/" target="_blank" rel="noopener noreferrer">Instagram</a>
     <a href="#top">Back to top ↑</a>
   </footer>
-  <script src="../script.js?v=af7b806015"></script>
+  <script src="../script.js?v=b65d102b89"></script>
 </body>
 </html>

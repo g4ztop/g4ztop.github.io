@@ -3,6 +3,7 @@ const fs = require('node:fs');
 const assert = require('node:assert/strict');
 const projects = require('../../content/projects.json');
 const media = require('./media.json');
+const cardVersion = require('./card-version.cjs');
 const base = 'https://mitchellcraft.net/';
 const text = file => fs.readFileSync(file, 'utf8');
 const external = new Set();
@@ -58,7 +59,15 @@ assert(archive.every(row=>row.alt?.trim()) && unique(archive.map(row=>row.base))
 assert.equal((text('archive.html').match(/data-post="/g) || []).length, archive.length);
 for (const p of projects) {
   assert(text('work.html').includes('href="projects/'+p.slug+'.html"'), p.title);
-  for (const {url} of [...(p.links || []), ...(p.samples || [])]) if (url.startsWith('https://')) external.add(new URL(url).href);
+  const art = media[p.card];
+  const detail = text('projects/' + p.slug + '.html');
+  const preview = detail.match(/property="og:image" content="([^"]+)"/)[1];
+  assert.equal(new URL(preview).pathname, '/' + art.social);
+  assert(detail.includes('"image": "' + preview + '"'), 'Outdated schema image for ' + p.slug);
+  assert.equal(art.version, cardVersion(art), 'Rebuild responsive and social images together for ' + p.slug);
+  assert(text('work.html').includes(art.small + '?v=' + art.version + ' 640w, ' +
+    art.large + '?v=' + art.version + ' 1280w'), 'Missing work images for ' + p.slug);
+  for (const {url} of p.links || []) if (url.startsWith('https://')) external.add(new URL(url).href);
 }
 console.log(urls.length, 'portfolio pages,', videos.size, 'videos,', archive.length, 'archive items checked.');
 
@@ -85,8 +94,9 @@ const titles = {
   'ophelia.company': /elena velez/i,
   '800748537': /elena velez/i,
 };
-for (const {url,label} of projects.find(p=>p.slug==='effectmaker').samples)
-  titles[url] = new RegExp(label,'i');
+const community = projects.find(p=>p.slug==='effectmaker').sections.find(s=>s.id==='community');
+for (const {url,label} of [...community.links,...community.items.flatMap(item=>item.link || [])])
+  titles[url] = new RegExp(label.replace(/^Try /, ''),'i');
 async function checkLink(url) {
   try {
     const res = await fetch(url,{signal:AbortSignal.timeout(18000)});

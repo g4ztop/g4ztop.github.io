@@ -8,29 +8,28 @@ document.addEventListener('DOMContentLoaded', () => {
     filterBar.hidden = false;
     const buttons = [...filterBar.querySelectorAll('button[data-track]')];
     const cards = [...document.querySelectorAll('.collection .card')];
-    const collections = [...document.querySelectorAll('.collection')];
-
+    const [primary, more] = document.querySelectorAll('.collection .work-grid');
+    const originalGrid = new Map(cards.map(card => [card, card.parentElement]));
+    const leads = {ai: ['effectmaker', 'ai-art-control', 'procedural'], games: ['voidclimber', 'hometopia', '1000deaths'], vfx: ['miumiu', 'moncler', 'megan']};
     const applyTrack = (track, updateUrl = false) => {
-      for (const btn of buttons) {
-        btn.setAttribute('aria-pressed', String(btn.dataset.track === track));
+      const filtered = track !== 'all';
+      for (const btn of buttons) btn.setAttribute('aria-pressed', String(btn.dataset.track === track));
+      primary.classList.toggle('filtered', filtered);
+      more.closest('.collection').hidden = filtered;
+      // Reorder the actual links so keyboard and screen reader order match the grid.
+      const priority = (leads[track] || []).map(slug => cards.find(c => c.dataset.reviewId === 'card-' + slug));
+      for (const card of new Set([...priority.filter(Boolean), ...cards])) {
+        card.hidden = filtered && !card.dataset.tracks.split(' ').includes(track);
+        const anchor = card.querySelector('a');
+        anchor.search = filtered ? '?track=' + track : '';
+        (filtered ? primary : originalGrid.get(card)).append(card);
       }
-      for (const card of cards) {
-        const list = (card.dataset.tracks || '').split(/\s+/).filter(Boolean);
-        card.hidden = track !== 'all' && !list.includes(track);
-      }
-      for (const section of collections) {
-        const visible = section.querySelectorAll('.card:not([hidden])').length;
-        section.hidden = visible === 0;
-        const badge = section.querySelector('.section-count');
-        if (badge) {
-          if (!badge.dataset.defaultText) badge.dataset.defaultText = badge.textContent;
-          badge.textContent = track === 'all' ? badge.dataset.defaultText : `${visible} ${visible === 1 ? 'project' : 'projects'}`;
-        }
-      }
+      document.querySelector('.filter-count').textContent = cards.filter(c => !c.hidden).length + ' projects';
       if (updateUrl && location.protocol !== 'file:') {
         const next = new URL(location.href);
-        if (track === 'all') next.searchParams.delete('track');
-        else next.searchParams.set('track', track);
+        if (filtered) next.searchParams.set('track', track);
+        else next.searchParams.delete('track');
+        next.hash = '';
         history.replaceState(history.state, '', next);
       }
     };
@@ -45,6 +44,17 @@ document.addEventListener('DOMContentLoaded', () => {
     if (initial && buttons.some(b => b.dataset.track === initial)) {
       applyTrack(initial, false);
     }
+  }
+
+  const track = new URL(location.href).searchParams.get('track');
+  if (document.body.classList.contains('project-page') && ['games', 'ai', 'vfx'].includes(track)) {
+    document.querySelectorAll('a[href$="work.html"], .project-line a').forEach(link => {
+      link.search = '?track=' + track;
+    });
+  }
+  // Preserve old deep links after moving the drill study.
+  if (location.pathname.endsWith('/ai-art-control.html') && location.hash === '#topoform') {
+    location.replace('procedural.html' + location.search + '#topoform');
   }
 
   // ─── YouTube origin sync for localhost/staging previews ─────────
@@ -277,7 +287,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Build the navigation list from the current filter.
     const open = (source, trigger) => {
       closeMobileMenu();
-      galleryMedia = allMedia.filter(el => !el.closest('[hidden]'));
+      galleryMedia = allMedia.filter(el => !el.closest('[hidden], details:not([open])'));
       single = galleryMedia.length < 2;
       overlay.querySelectorAll('.lightbox-nav').forEach(btn => { btn.hidden = single; });
       lastFocus = trigger;

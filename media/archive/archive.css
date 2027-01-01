@@ -111,3 +111,13 @@
   .archive-year h2 { padding: 20px 0 10px; }
   .archive-tools { font-size: 13px; }
 }
+
+.archive-intro > p { max-width: 60ch; }
+.archive-intro .study-strip { margin: 32px 0 14px; }
+#field { scroll-margin-top: 84px; }
+#field summary { cursor: pointer; color: var(--archive-ink); padding: 16px 0; }
+.field-study { display: grid; grid-template-columns: 1.4fr 1fr; align-items: center; gap: 28px; }
+.field-study img { width: 100%; height: auto; }
+.field-study figcaption { margin-top: 8px; color: var(--archive-muted); font-size: 14px; }
+.field-study p { margin: 0 0 16px; max-width: 54ch; font-size: 16px; }
+@media(max-width: 800px) { .field-study { grid-template-columns: minmax(0,1fr); } }

@@ -111,7 +111,7 @@ body[data-editing-intro] #scene-controls,body[data-editing-intro] #scene-control
   min-height: 100dvh;
   padding: max(16px, 3svh) var(--gutter) max(14px, env(safe-area-inset-bottom), 2.5svh);
   background: linear-gradient(180deg, #040304c9, #0403046b 30%, transparent 63%, transparent 74%, #030303ed),
-              radial-gradient(ellipse at 15% 28%, #040304a8, transparent 56%);
+              linear-gradient(95deg, #04030499, #04030470 min(425px, 48vw), transparent min(850px, 95vw));
 }
 .field-header, .field-footer {
   display: flex;
@@ -251,9 +251,10 @@ body[data-editing-intro] #scene-controls,body[data-editing-intro] #scene-control
   .flower-mark { width: 22px; height: 22px; }
   .portfolio-home nav { column-gap: 15px; }
   .portfolio-home nav a { font-size: 13px; }
+  .portfolio-home .page { background: linear-gradient(#040304cc, #04030496 52%, transparent 73%, #040304dd); }
   .portfolio-home .identity { margin-top: 8svh; }
   .portfolio-home .identity h1 { font-size: 14vw; }
-  .portfolio-home .identity nav { margin-top: 20px; }
+  .portfolio-home .identity nav { margin-top: 20px; column-gap: 14px; }
   .portfolio-home .identity a { font-size: 14px; }
   .portfolio-home a.enter-portfolio { padding: 0 16px; gap: 10px; }
   .field-footer { flex-direction: column-reverse; align-items: flex-start; gap: 8px; }

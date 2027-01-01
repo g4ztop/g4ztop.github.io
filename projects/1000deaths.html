@@ -5,29 +5,29 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
   <title>1000 Deaths — Mitchell Craft</title>
-  <meta name="description" content="Character modeling, rigging and an organic HLSL surface study by Mitchell Craft for Pariah Interactive’s 3D platformer 1000 Deaths.">
+  <meta name="description" content="Character modeling, rigging and real-time integration by Mitchell Craft for 1000 Deaths, a gravity-shifting platformer from Pariah Interactive.">
   <link rel="canonical" href="https://mitchellcraft.net/projects/1000deaths.html">
   <meta property="og:title" content="1000 Deaths — Mitchell Craft">
-  <meta property="og:description" content="Character modeling, rigging and an organic HLSL surface study by Mitchell Craft for Pariah Interactive’s 3D platformer 1000 Deaths.">
+  <meta property="og:description" content="Character modeling, rigging and real-time integration by Mitchell Craft for 1000 Deaths, a gravity-shifting platformer from Pariah Interactive.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://mitchellcraft.net/projects/1000deaths.html">
-  <meta property="og:image" content="https://mitchellcraft.net/media/portfolio/cards/1000deaths-1280.jpg">
+  <meta property="og:image" content="https://mitchellcraft.net/media/portfolio/cards/1000deaths-1280.jpg?v=12ce13b76f">
   <meta property="og:image:width" content="1280">
   <meta property="og:image:height" content="720">
-  <meta property="og:image:alt" content="1000 Deaths — Gravity-shifting stylized 3D platformer by Pariah Interactive where choices reshape the story.">
+  <meta property="og:image:alt" content="1000 Deaths — A platform game where gravity shifts and your choices change the story.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="preload" href="../media/flower-field/fonts/SpaceGrotesk-Variable.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="../style.css?v=af7b806015">
+  <link rel="stylesheet" href="../style.css?v=b65d102b89">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "CreativeWork",
   "name": "1000 Deaths",
   "url": "https://mitchellcraft.net/projects/1000deaths.html",
-  "description": "Character modeling, rigging and an organic HLSL surface study by Mitchell Craft for Pariah Interactive’s 3D platformer 1000 Deaths.",
-  "image": "https://mitchellcraft.net/media/portfolio/cards/1000deaths-1280.jpg",
+  "description": "Character modeling, rigging and real-time integration by Mitchell Craft for 1000 Deaths, a gravity-shifting platformer from Pariah Interactive.",
+  "image": "https://mitchellcraft.net/media/portfolio/cards/1000deaths-1280.jpg?v=12ce13b76f",
   "creator": {
     "@type": "Person",
     "@id": "https://mitchellcraft.net/#person",
@@ -46,8 +46,8 @@
     <a class="wordmark" href="/">Mitchell Craft</a>
     <ul>
       <li><a href="../work.html">Work</a></li>
-      <li><a href="/archive">Archive</a></li>
       <li><a href="../about.html">About</a></li>
+      <li><a href="/archive">Archive</a></li>
     </ul>
   </nav>
   <header class="mobile-header">
@@ -58,8 +58,8 @@
   </header>
   <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile"><ul>
       <li><a href="../work.html">Work</a></li>
-      <li><a href="/archive">Archive</a></li>
       <li><a href="../about.html">About</a></li>
+      <li><a href="/archive">Archive</a></li>
     </ul></nav>
   <main>
     <header class="project-head" data-review-id="case-overview">
@@ -73,30 +73,27 @@
     </header>
     <div id="media" class="feature">
       <figure class="proj-hero">
-        <div class="hero-frame"><img src="../media/1000-deaths/1000deaths-hero.webp" alt="Stylized TV-head character and gravity-shifting platformer environment in 1000 Deaths." width="1920" height="1080" fetchpriority="high"></div>
-        <figcaption class="media-caption">In-game capture · Stylized TV-head character and gravity-shifting platformer environment in 1000 Deaths.</figcaption>
+        <div class="hero-frame"><img src="../media/1000-deaths/1000deaths-hero.webp" alt="A TV-headed character faces the next jump." width="1920" height="1080" fetchpriority="high"></div>
+        <figcaption class="media-caption">Gameplay · A TV-headed character faces the next jump.</figcaption>
       </figure>
 
     </div>
-
     <div class="project-notes">
-      <dl><div><dt>Role</dt><dd>3D Artist</dd></div><div><dt>Client</dt><dd>Pariah Interactive</dd></div></dl>
-      <div><p>When gravity rotates mid-jump, every character silhouette has to stay readable from shifting camera angles. From 2021 to 2022, I modeled, UV-unwrapped, weighted, and rigged stylized 3D characters in Blender for real-time engine integration, alongside organic HLSL surface deformation studies. The game launched on Steam in August 2025.</p>
+      <dl><div><dt>Role</dt><dd>3D Artist</dd></div><div><dt>Company</dt><dd>Pariah Interactive</dd></div></dl>
+      <div><p>When gravity turns mid-jump, a character has to read from a new angle. I modeled the characters in Blender, laid out their UVs and weighted the meshes so the shapes would hold as the rigs moved.</p>
+      <p>I worked on the game in 2021 and 2022. Pariah Interactive released it in 2025.</p>
       <div class="proj-links"><a href="https://store.steampowered.com/app/1141260/" target="_blank" rel="noopener noreferrer">1000 Deaths on Steam ↗</a></div></div>
     </div>
-    <section id="shader" class="study square" aria-labelledby="shader-title">
-      <header><h2 id="shader-title">Surface study</h2><p>This standalone HLSL experiment explores how an organic surface can flex while preserving the shape of its opening.</p></header>
-
-      <div class="proj-gallery count-1">
+    <details class="study disclosure square" id="shader"><summary>Separate study · Surface deformation</summary>
+      <p>In this standalone HLSL experiment, the surface flexes while the opening keeps its shape. This clip is separate from the game footage.</p><div class="proj-gallery count-1">
       <figure class="gallery-item">
         <div class="media-frame"><video src="../media/1000-deaths/MosnterSKin-1.mp4" poster="../media/portfolio/posters/mosnterskin-1.webp" width="960" height="960" aria-label="Video: Real-time HLSL organic surface shader and deformation study." playsinline muted controls preload="none"></video></div>
         <figcaption class="media-caption">Real-time HLSL organic surface shader and deformation study.<span class="tpl-cat">Silent</span></figcaption>
       </figure>
-      </div>
-    </section>
+      </div></details>
 
     <nav class="proj-nav" aria-label="Other projects">
-      <a href="ai-art-control.html"><span>← Previous</span>AI Art Direction &amp; Control</a>
+      <a href="ai-art-control.html"><span>← Previous</span>Velvet in New York</a>
       <a href="mailto:mitchell.a.craft@gmail.com">Contact Mitchell ↗</a>
       <a href="ultraman.html"><span>Next →</span>Ultraman Connection</a>
     </nav>
@@ -108,6 +105,6 @@
     <a href="https://www.instagram.com/murchellcruft/" target="_blank" rel="noopener noreferrer">Instagram</a>
     <a href="#top">Back to top ↑</a>
   </footer>
-  <script src="../script.js?v=af7b806015"></script>
+  <script src="../script.js?v=b65d102b89"></script>
 </body>
 </html>

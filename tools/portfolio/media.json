@@ -260,91 +260,121 @@
   "media/effect-maker/images/maxresdefault.webp": {
     "small": "media/portfolio/cards/effectmaker-640.webp",
     "large": "media/portfolio/cards/effectmaker-1280.webp",
+    "social": "media/portfolio/cards/effectmaker-1280.jpg",
     "width": 1280,
-    "height": 720
+    "height": 720,
+    "version": "75f46da59098"
   },
-  "media/ai-art-control/images/thumbs/bg-01-harlem-velvet-duo.webp": {
-    "small": "media/portfolio/cards/ai-art-control-640.webp",
-    "large": "media/portfolio/cards/ai-art-control-1280.webp",
+  "media/miu-miu-fall-winter-2024/images/04-miumiunux_color.1280.1280.webp": {
+    "small": "media/portfolio/cards/miumiu-640.webp",
+    "large": "media/portfolio/cards/miumiu-1280.webp",
+    "social": "media/portfolio/cards/miumiu-1280.jpg",
     "width": 1280,
-    "height": 720
-  },
-  "media/hometopia/images/thumbs/bg-01-hometopia.webp": {
-    "small": "media/portfolio/cards/hometopia-640.webp",
-    "large": "media/portfolio/cards/hometopia-1280.webp",
-    "width": 1280,
-    "height": 720
-  },
-  "images/1000deaths.jpg": {
-    "small": "media/portfolio/cards/1000deaths-640.webp",
-    "large": "media/portfolio/cards/1000deaths-1280.webp",
-    "width": 1280,
-    "height": 720
+    "height": 720,
+    "version": "cf95081039d9"
   },
   "media/void-climber/images/thumbs/01-Screenshot_-5.webp": {
     "small": "media/portfolio/cards/voidclimber-640.webp",
     "large": "media/portfolio/cards/voidclimber-1280.webp",
+    "social": "media/portfolio/cards/voidclimber-1280.jpg",
     "width": 1280,
-    "height": 720
+    "height": 720,
+    "version": "705dce7fc948"
   },
   "media/moncler-x-salehe-bembury/images/bg-01-Moncler_SaleheBembury_FW23_0660_VFX_Retouched.webp": {
     "small": "media/portfolio/cards/moncler-640.webp",
     "large": "media/portfolio/cards/moncler-1280.webp",
+    "social": "media/portfolio/cards/moncler-1280.jpg",
     "width": 1280,
-    "height": 720
+    "height": 720,
+    "version": "c35ebfebe4d0"
+  },
+  "media/hometopia/images/steam-key-art.webp": {
+    "small": "media/portfolio/cards/hometopia-640.webp",
+    "large": "media/portfolio/cards/hometopia-1280.webp",
+    "social": "media/portfolio/cards/hometopia-1280.jpg",
+    "width": 1280,
+    "height": 720,
+    "version": "c95fc06f6cee"
   },
   "media/cecile-b-evans-reality-or-not/images/thumbs/bg-01-REALITY-OR-NOT-STILL-13-2.webp": {
     "small": "media/portfolio/cards/realityornot-640.webp",
     "large": "media/portfolio/cards/realityornot-1280.webp",
+    "social": "media/portfolio/cards/realityornot-1280.jpg",
     "width": 1280,
-    "height": 720
+    "height": 720,
+    "version": "1f3d77e2d8e4"
   },
-  "media/miu-miu-fall-winter-2024/images/bg-01-429753658_18425388745049890_4814345837404597800_n-topaz-enhance-2x.webp": {
-    "small": "media/portfolio/cards/miumiu-640.webp",
-    "large": "media/portfolio/cards/miumiu-1280.webp",
+  "media/ai-art-control/images/thumbs/bg-01-harlem-velvet-duo.webp": {
+    "small": "media/portfolio/cards/ai-art-control-640.webp",
+    "large": "media/portfolio/cards/ai-art-control-1280.webp",
+    "social": "media/portfolio/cards/ai-art-control-1280.jpg",
     "width": 1280,
-    "height": 720
+    "height": 720,
+    "version": "d42554a275a1"
+  },
+  "media/1000-deaths/1000deaths-hero.webp": {
+    "small": "media/portfolio/cards/1000deaths-640.webp",
+    "large": "media/portfolio/cards/1000deaths-1280.webp",
+    "social": "media/portfolio/cards/1000deaths-1280.jpg",
+    "width": 1280,
+    "height": 720,
+    "version": "654f818a435c"
   },
   "images/ultraman.jpg": {
     "small": "media/portfolio/cards/ultraman-640.webp",
     "large": "media/portfolio/cards/ultraman-1280.webp",
+    "social": "media/portfolio/cards/ultraman-1280.jpg",
     "width": 1280,
-    "height": 720
+    "height": 720,
+    "version": "5a3bf463e2d2"
   },
   "media/elena-velez-yr-003-how-s-my-driving/images/bg-01-elena-hero-clean.webp": {
     "small": "media/portfolio/cards/elena-640.webp",
     "large": "media/portfolio/cards/elena-1280.webp",
+    "social": "media/portfolio/cards/elena-1280.jpg",
     "width": 1280,
-    "height": 720
+    "height": 720,
+    "version": "9bcd340f3156"
   },
   "media/procedural-works/images/thumbs/01-inc-procedural-RainGrass4-optimized.webp": {
     "small": "media/portfolio/cards/procedural-640.webp",
     "large": "media/portfolio/cards/procedural-1280.webp",
+    "social": "media/portfolio/cards/procedural-1280.jpg",
     "width": 1280,
-    "height": 720
+    "height": 720,
+    "version": "370e0962cc1d"
   },
   "media/la-kings-jumbotron/images/thumbs/02-3.webp": {
     "small": "media/portfolio/cards/lakings-640.webp",
     "large": "media/portfolio/cards/lakings-1280.webp",
+    "social": "media/portfolio/cards/lakings-1280.jpg",
     "width": 1280,
-    "height": 720
+    "height": 720,
+    "version": "c5cac69dd072"
   },
   "media/megan-thee-stallion-cobra/images/thumbs/bg-01-megan-thee-stallion-cobra-tgj-1.webp": {
     "small": "media/portfolio/cards/megan-640.webp",
     "large": "media/portfolio/cards/megan-1280.webp",
+    "social": "media/portfolio/cards/megan-1280.jpg",
     "width": 1280,
-    "height": 720
+    "height": 720,
+    "version": "b14e20af7ffb"
   },
   "media/bring-me-the-horizon-amen/images/thumbs/bg-01-uzi_scoials1.webp": {
     "small": "media/portfolio/cards/bmth-640.webp",
     "large": "media/portfolio/cards/bmth-1280.webp",
+    "social": "media/portfolio/cards/bmth-1280.jpg",
     "width": 1280,
-    "height": 720
+    "height": 720,
+    "version": "08841a8ed063"
   },
   "media/pitstop-album-promos/images/poster.jpg": {
     "small": "media/portfolio/cards/pitstop-640.webp",
     "large": "media/portfolio/cards/pitstop-1280.webp",
+    "social": "media/portfolio/cards/pitstop-1280.jpg",
     "width": 1280,
-    "height": 720
+    "height": 720,
+    "version": "033b3991daec"
   }
 }

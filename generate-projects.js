@@ -6,7 +6,7 @@ const media = require('./tools/portfolio/media.json');
 
 const base = 'https://mitchellcraft.net/';
 const email = 'mitchell.a.craft@gmail.com';
-const lastMod = '2026-12-31';
+const lastMod = '2027-01-01';
 const read = file => fs.readFileSync(path.join(__dirname, file), 'utf8');
 const write = (file, data) => fs.writeFileSync(path.join(__dirname, file), data.replace(/[ \t]+$/gm, '').trimEnd() + '\n');
 const assetVersion = crypto.createHash('sha256').update(read('style.css')).update(read('script.js'))
@@ -87,10 +87,13 @@ function shell({ route, title, description, image, imageAlt, schema, body }) {
   const work = route === 'work.html';
   const links = `<ul>
       <li><a href="/work.html"${work ? ' class="nav-active" aria-current="page"' : ''}>Work</a></li>
-      <li><a href="/archive">Archive</a></li>
       <li><a href="/about.html">About</a></li>
+      <li><a href="/archive">Archive</a></li>
     </ul>`;
-  const ogDims = readImageDimensions(path.join(__dirname, image));
+  const imageFile = path.join(__dirname, image);
+  const ogDims = readImageDimensions(imageFile);
+  const imageUrl = base + image + '?v=' + crypto.createHash('sha256').update(fs.readFileSync(imageFile)).digest('hex').slice(0,10);
+  if (schema.image) schema.image = imageUrl;
   const document = `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -104,7 +107,7 @@ function shell({ route, title, description, image, imageAlt, schema, body }) {
   <meta property="og:description" content="${html(description)}">
   <meta property="og:type" content="website">
   <meta property="og:url" content="${base + route}">
-  <meta property="og:image" content="${base + image}">${ogDims ? `\n  <meta property="og:image:width" content="${ogDims.width}">\n  <meta property="og:image:height" content="${ogDims.height}">` : ''}${imageAlt ? `\n  <meta property="og:image:alt" content="${html(imageAlt)}">` : ''}
+  <meta property="og:image" content="${imageUrl}">${ogDims ? `\n  <meta property="og:image:width" content="${ogDims.width}">\n  <meta property="og:image:height" content="${ogDims.height}">` : ''}${imageAlt ? `\n  <meta property="og:image:alt" content="${html(imageAlt)}">` : ''}
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
@@ -147,19 +150,19 @@ ${body}
 }
 
 function card(project, index) {
-  const { small, large, width, height } = media[project.card];
+  const { small, large, width, height, version } = media[project.card];
   const size = index < 2 ? '50vw' : index < 6 ? '25vw' : '33vw';
   const tracks = (project.tracks || []).join(' ');
-  const altText = `${project.title} preview`;
+
   return `      <article class="card" data-review-id="card-${project.slug}" data-tracks="${html(tracks)}">
         <a href="projects/${project.slug}.html">
           <div class="card-img">
-            <img src="${small}" srcset="${small} 640w, ${large} 1280w" sizes="(max-width:600px) 100vw, (max-width:900px) 50vw, ${size}"
-              width="${width}" height="${height}" alt="${html(altText)}" ${index === 0 ? 'fetchpriority="high"' : 'loading="lazy"'}>
+            <img src="${small}?v=${version}" srcset="${small}?v=${version} 640w, ${large}?v=${version} 1280w" sizes="(max-width:600px) 100vw, (max-width:900px) 50vw, ${size}"
+              width="${width}" height="${height}" alt="" ${index === 0 ? 'fetchpriority="high"' : 'loading="lazy"'}>
           </div>
           <div class="card-info">
             <p class="card-meta">${html(project.role)} · ${html(project.year)}</p>
-            <h3>${html(project.title)} <span aria-hidden="true">↗</span></h3>
+            <h3>${html(project.title)} <span aria-hidden="true">→</span></h3>
             <p>${html(project.cardSub)}</p>
           </div>
         </a>
@@ -169,7 +172,7 @@ function card(project, index) {
 function workPage() {
   const cards = projects.map(card);
   const title = 'Selected Work — Mitchell Craft';
-  const description = 'Selected work by Mitchell Craft: YouTube Effect Maker, AI art direction (TopoForm), game tools, real-time 3D, and commercial VFX.';
+  const description = 'Selected projects by Mitchell Craft, from YouTube Effect Maker and Blender tools for games to runway installations for Miu Miu and Elena Velez.';
   return shell({
     route: 'work.html', title, description, image: 'media/portfolio/work-social.jpg',
     imageAlt: 'Selected work collage from Mitchell Craft’s portfolio',
@@ -177,12 +180,8 @@ function workPage() {
       mainEntity: { '@type':'ItemList', numberOfItems: projects.length, itemListElement: projects.map((p,i) =>
         ({ '@type':'ListItem', position:i+1, name:p.title, url:base+'projects/'+p.slug+'.html' })) } },
     body: `    <header class="work-intro" data-review-id="home-hero">
-      <div>
-        <p class="index-label">Creative Technologist <span> / </span> AI + 3D Production <span> / </span> NYC</p>
-        <h1>Mitchell Craft</h1>
-      </div>
+      <h1 id="selected-work-title">Selected work</h1>
       <div class="work-bio">
-        <p>I architect 3D tools and AI creation workflows at YouTube, and ship real-time worlds, controllable AI lookdev, and commercial VFX for games, film, and fashion.</p>
         <a href="mailto:${email}">Email me ↗</a>
         <a href="/about.html">About &amp; Résumé →</a>
       </div>
@@ -194,24 +193,21 @@ function workPage() {
       <button type="button" class="work-filter-btn" data-track="vfx" aria-pressed="false">VFX &amp; Fashion</button>
     </div>
     <section class="collection" id="media" aria-labelledby="selected-work-title" data-review-id="selected-work">
-      <div class="section-heading"><h2 id="selected-work-title">Selected work</h2><span class="section-count">01 — 06</span></div>
+      <h2 class="visually-hidden">Projects</h2>
+      <p class="filter-count" aria-live="polite"></p>
       <div class="work-grid">
 ${cards.slice(0,6).join('\n')}
       </div>
     </section>
     <section class="collection" data-review-id="more-work" aria-labelledby="more-work-title">
-      <div class="section-heading"><h2 id="more-work-title">More work</h2><span class="section-count">07 — ${number(cards.length)}</span></div>
+      <div class="section-heading"><h2 id="more-work-title">More work</h2></div>
       <div class="work-grid more">
 ${cards.slice(6).join('\n')}
       </div>
     </section>
     <section class="practice" data-review-id="current-practice" aria-labelledby="practice-title">
-      <div class="section-heading"><h2 id="practice-title">Current practice</h2><a href="/about.html">Full bio →</a></div>
-      <div class="practice-grid">
-        <div><h3>Tools for creators</h3><p>I design first-party effects, playable templates, and Make with AI skills on YouTube Effect Maker that creators can open, inspect, and make their own.</p></div>
-        <div><h3>AI art direction &amp; procedural 3D</h3><p>I train consistent character LoRAs, design controllable ComfyUI lookdev pipelines, and build deterministic Python-to-3D Blender tools like TopoForm.</p></div>
-        <div><h3>Real-time 3D</h3><p>I author Blender, Unity, and Unreal Engine 5 tools and scenes—from stylized rigged characters and procedural levels to live-rendered broadcast sets.</p></div>
-      </div>
+      <div class="section-heading"><h2 id="practice-title">Personal studies</h2><a href="/archive">Archive →</a></div>
+      ${require('./content/studies.cjs').strip()}
     </section>`
   });
 }
@@ -224,7 +220,7 @@ function references(links) {
   }).join('\n      ')}</div>`;
 }
 
-function figure({src, caption, category, alt}, hero = false) {
+function figure({src, caption, category, alt, focus, link}, hero = false) {
   const video = /\.(webm|mp4)$/i.test(src);
   const info = media[src];
   let tag;
@@ -251,28 +247,39 @@ function figure({src, caption, category, alt}, hero = false) {
     const imgAlt = alt || (caption.includes(' · ') ? caption.split(' · ').slice(1).join(' · ') : caption);
     tag = `<img src="/${src}" alt="${html(imgAlt)}"${imgDimAttrs(src)} ${hero ? 'fetchpriority="high"' : 'loading="lazy"'}>`;
   }
+  const markers = focus === 'jump'
+    ? '<span class="jump-marker takeoff" aria-hidden="true">1</span><span class="jump-marker landing" aria-hidden="true">2</span>' : '';
   return `<figure class="${hero ? 'proj-hero' : 'gallery-item'}">
-        <div class="${hero ? 'hero-frame' : 'media-frame'}">${tag}</div>
-        <figcaption class="media-caption">${html(caption)}${category ? `<span class="${badgeClass}">${html(category)}</span>` : ''}</figcaption>
+        <div class="${hero ? 'hero-frame' : 'media-frame'}${focus ? ' focus-' + focus : ''}">${tag}${markers}</div>
+        <figcaption class="media-caption">${html(caption)}${category ? `<span class="${badgeClass}">${html(category)}</span>` : ''}</figcaption>${link ? references([link]) : ''}
       </figure>`;
 }
 
-function gallery({id, title, detail, layout, items}, p) {
-  const extra = layout === 'community' ? references(p.samples.slice(1)) : '';
-  const note = layout === 'templates'
-    ? `<details><summary>All ${p.otherTemplates.split(' · ').length} additional templates</summary><p>${html(p.otherTemplates)}</p></details>` : '';
-  const compare = layout === 'compare' ? `<div class="compare-control" hidden>
-        <label for="wind-slider">Compare studies</label>
-        <button type="button">01 ⤢</button>
-        <input id="wind-slider" type="range" min="0" max="100" value="50" aria-label="Reveal the second study">
-        <button type="button">02 ⤢</button>
-      </div>` : '';
-  return `<section id="${id}" class="study ${layout || ''}" aria-labelledby="${id}-title">
-      <header><h2 id="${id}-title">${html(title)}</h2><p>${html(detail)}</p></header>
-      ${extra}${compare}
-      <div class="proj-gallery count-${items.length}">
-      ${items.map(item => figure(item)).join('\n      ')}
-      </div>${note}
+function gallery({id, title, detail, layout = '', items, steps, links}, p) {
+  const heading = `<header><h2 id="${id}-title">${html(title)}</h2><p>${html(detail)}</p></header>`;
+  if (steps) {
+    return `<section id="${id}" class="study" aria-labelledby="${id}-title">${heading}
+      <ol class="handoff">${steps.map(([name, task]) => `<li><h3>${html(name)}</h3>${html(task)}</li>`).join('')}</ol>
+    </section>`;
+  }
+  const grid = list => `<div class="proj-gallery count-${list.length}">
+      ${list.map(item => figure(item)).join('\n      ')}
+      </div>`;
+  if (layout.startsWith('disclosure')) {
+    return `<details class="study ${layout}" id="${id}"><summary>${html(title)}</summary>
+      <p>${html(detail)}</p>${grid(items)}</details>`;
+  }
+  const content = layout === 'templates'
+    ? `${grid(p.templates.slice(0,4))}
+       <details><summary>Explore the other ${p.templates.length - 4 + p.otherTemplates.split(' · ').length} templates</summary>
+        ${grid(p.templates.slice(4))}
+        <p>${html(p.otherTemplates)}</p>
+       </details>`
+    : grid(items);
+  return `<section id="${id}" class="study ${layout}" aria-labelledby="${id}-title">
+      ${heading}
+      ${content}
+      ${references(links)}
     </section>`;
 }
 
@@ -296,19 +303,19 @@ function films(p) {
 
 function projectPage(p, index) {
   const route = 'projects/' + p.slug + '.html';
-  const cardLarge = media[p.card].large;
-  const jpgCandidate = cardLarge.replace(/\.webp$/i, '.jpg');
-  const image = fs.existsSync(path.join(__dirname, jpgCandidate)) ? jpgCandidate : cardLarge;
+  const image = media[p.card].social;
   const name = [p.title, p.subtitle].filter(Boolean).join(' — ');
   const docTitle = (p.pageTitle || name) + ' — Mitchell Craft';
-  const sections = [...p.sections];
-  if (p.templates) sections.unshift({id:'templates', layout:'templates', title:'Starter templates',
-    detail:'I built the full catalog. Here are 20 examples spanning wearables, games and AI transformations.', items:p.templates});
+  const sections = p.sections.map(section =>
+    (section.id === p.filmBefore ? films(p) + '\n    ' : '') + gallery(section, p));
+  if (!p.filmBefore) sections.push(films(p));
   const jump = p.jump || [];
   const previous = projects.at(index-1);
   const next = projects[(index+1) % projects.length];
   const credits = {
     Role: p.role,
+    Team: p.team,
+    Company: p.company,
     Client: p.client,
     Production: p.production,
     Collaborator: p.collaborator,
@@ -319,12 +326,10 @@ function projectPage(p, index) {
     Recognition: p.recognition
   };
   const dateCreated = p.schemaDate || (/^\d{4}$/.test(p.year) ? p.year : undefined);
-  const pairedHtml = p.pairedHero
-    ? `<a href="${html(p.pairedHero.href)}"><img src="/${p.pairedHero.src}" alt="${html(p.pairedHero.alt)}"${imgDimAttrs(p.pairedHero.src)} fetchpriority="high"><span>${html(p.pairedHero.label)}</span></a>`
-    : '';
   const embeddedIds = new Set(p.youtube || []);
   const noteLinks = (p.links || []).filter(l => ![...embeddedIds].some(id => l.url.includes(id)));
   const heroSquare = p.heroLayout === 'square' ? ' square-hero' : '';
+  const quickLink = p.slug === 'megan' ? references([p.links[0]]) : '';
   return shell({route, title: docTitle, description: p.metaDescription, image,
     imageAlt: `${p.title} — ${p.cardSub}`,
     schema: { '@type':'CreativeWork', name, url:base+route, description:p.metaDescription, image:base+image,
@@ -336,20 +341,18 @@ function projectPage(p, index) {
         <h1>${html(p.title)}</h1>${p.subtitle ? `<p class="subtitle">${html(p.subtitle)}</p>` : ''}</div>
         <p class="case-deck">${html(p.lead)}</p>
       </div>
-      ${jump.length ? `<nav class="jump-links" aria-label="In this project">${jump.map(label=>`<a href="#${label.toLowerCase()}">${label} ↓</a>`).join('')}</nav>` : ''}
+      ${jump.length ? `<nav class="jump-links" aria-label="In this project">${jump.map(label=>`<a href="#${label.toLowerCase()}">${html(({Building:'Building in the game', Making:'Make with AI'})[label] || label)} ↓</a>`).join('')}</nav>` : ''}
     </header>
-    <div id="media" class="feature${pairedHtml ? ' paired' : ''}${heroSquare}">
+    <div id="media" class="feature${heroSquare}">
       ${figure(p.hero, true)}
-      ${pairedHtml}
+      ${quickLink}
     </div>
-    ${p.samples ? `<div class="quick-sample"><span>Try a community effect</span>${references([{ ...p.samples[0], label: p.samples[0].label + ' on YouTube' }])}</div>` : ''}
     <div class="project-notes">
       <dl>${Object.entries(credits).filter(([,v])=>v).map(([key,value])=>`<div><dt>${key}</dt><dd>${html(value)}</dd></div>`).join('')}</dl>
       <div>${p.text.split('\n\n').map(t=>`<p>${html(t)}</p>`).join('\n      ')}
       ${references(noteLinks)}</div>
     </div>
-    ${sections.map(s=>gallery(s,p)).join('\n    ')}
-    ${films(p)}
+    ${sections.join('\n    ')}
     <nav class="proj-nav" aria-label="Other projects">
       <a href="${previous.slug}.html"><span>← Previous</span>${html(previous.title)}</a>
       <a href="mailto:${email}">Contact Mitchell ↗</a>

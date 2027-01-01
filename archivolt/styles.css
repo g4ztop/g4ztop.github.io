@@ -188,9 +188,12 @@ details > *:not(summary) { margin-top: 14px; }
   .wrap { padding: 0 18px; }
   section { padding: 64px 0; }
   .grid.cols-2 { grid-template-columns: 1fr; }
-  .nav { height: auto; min-height: 64px; flex-wrap: wrap; padding: 10px 0; gap: 10px 16px; }
+  .nav { height: auto; min-height: 64px; flex-wrap: wrap; padding-block: 10px; gap: 10px 16px; }
   .nav ul { gap: 12px 16px; flex-wrap: wrap; }
   .nav ul a { font-size: 0.86rem; }
+  .hero { padding: 40px 0 56px; }
+  .hero-grid { gap: 36px; }
+  .hero-art .icon-frame { width: 100px; }
   .cta-row .btn { width: 100%; }
   .card { padding: 24px; }
 }

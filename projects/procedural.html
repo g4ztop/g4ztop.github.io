@@ -5,29 +5,29 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
   <title>Procedural Tools &amp; Systems — Mitchell Craft</title>
-  <meta name="description" content="Custom procedural 3D tools and animation systems in Blender Geometry Nodes, Python, and Houdini for controllable environments and motion.">
+  <meta name="description" content="Mitchell Craft’s procedural tools, including TopoForm for editable Blender geometry, RainGrass foliage and rule-based motion in Houdini and Blender.">
   <link rel="canonical" href="https://mitchellcraft.net/projects/procedural.html">
   <meta property="og:title" content="Procedural Tools &amp; Systems — Mitchell Craft">
-  <meta property="og:description" content="Custom procedural 3D tools and animation systems in Blender Geometry Nodes, Python, and Houdini for controllable environments and motion.">
+  <meta property="og:description" content="Mitchell Craft’s procedural tools, including TopoForm for editable Blender geometry, RainGrass foliage and rule-based motion in Houdini and Blender.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://mitchellcraft.net/projects/procedural.html">
-  <meta property="og:image" content="https://mitchellcraft.net/media/portfolio/cards/procedural-1280.jpg">
+  <meta property="og:image" content="https://mitchellcraft.net/media/portfolio/cards/procedural-1280.jpg?v=352673bfaa">
   <meta property="og:image:width" content="1280">
   <meta property="og:image:height" content="720">
-  <meta property="og:image:alt" content="Procedural Tools &amp; Systems — Parametric Blender and Houdini environments and motion systems built for live art direction.">
+  <meta property="og:image:alt" content="Procedural Tools &amp; Systems — Blender and Houdini tools for building editable objects, landscapes and motion.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="preload" href="../media/flower-field/fonts/SpaceGrotesk-Variable.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="../style.css?v=af7b806015">
+  <link rel="stylesheet" href="../style.css?v=b65d102b89">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "CreativeWork",
   "name": "Procedural Tools & Systems",
   "url": "https://mitchellcraft.net/projects/procedural.html",
-  "description": "Custom procedural 3D tools and animation systems in Blender Geometry Nodes, Python, and Houdini for controllable environments and motion.",
-  "image": "https://mitchellcraft.net/media/portfolio/cards/procedural-1280.jpg",
+  "description": "Mitchell Craft’s procedural tools, including TopoForm for editable Blender geometry, RainGrass foliage and rule-based motion in Houdini and Blender.",
+  "image": "https://mitchellcraft.net/media/portfolio/cards/procedural-1280.jpg?v=352673bfaa",
   "creator": {
     "@type": "Person",
     "@id": "https://mitchellcraft.net/#person",
@@ -35,7 +35,7 @@
     "url": "https://mitchellcraft.net/"
   },
   "dateCreated": "2022",
-  "keywords": "Technical Tools, Blender, Procedural, Houdini, Python"
+  "keywords": "Technical Tools, Blender, Procedural, Houdini, Python, TopoForm, bmesh"
 }
   </script>
 </head>
@@ -46,8 +46,8 @@
     <a class="wordmark" href="/">Mitchell Craft</a>
     <ul>
       <li><a href="../work.html">Work</a></li>
-      <li><a href="/archive">Archive</a></li>
       <li><a href="../about.html">About</a></li>
+      <li><a href="/archive">Archive</a></li>
     </ul>
   </nav>
   <header class="mobile-header">
@@ -58,8 +58,8 @@
   </header>
   <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile"><ul>
       <li><a href="../work.html">Work</a></li>
-      <li><a href="/archive">Archive</a></li>
       <li><a href="../about.html">About</a></li>
+      <li><a href="/archive">Archive</a></li>
     </ul></nav>
   <main>
     <header class="project-head" data-review-id="case-overview">
@@ -67,41 +67,58 @@
       <div class="project-titles">
         <div><p class="index-label">2022–Present <span> / </span> Technical Artist</p>
         <h1>Procedural Tools &amp; Systems</h1></div>
-        <p class="case-deck">Parametric Blender and Houdini tools that keep landscapes, foliage, and motion editable on live projects.</p>
+        <p class="case-deck">I build tools that let artists change a scene without rebuilding it by hand.</p>
       </div>
-      <nav class="jump-links" aria-label="In this project"><a href="#wind">Wind ↓</a><a href="#scattering">Scattering ↓</a></nav>
+      <nav class="jump-links" aria-label="In this project"><a href="#topoform">TopoForm ↓</a><a href="#wind">Wind ↓</a><a href="#scattering">Scattering ↓</a></nav>
     </header>
     <div id="media" class="feature">
       <figure class="proj-hero">
-        <div class="hero-frame"><video src="../media/procedural-works/video/01-incworks-procedural-fog-forest-16_9_scrap.mp4" poster="../media/portfolio/posters/01-incworks-procedural-fog-forest-16-9-scrap.webp" width="1280" height="720" aria-label="Video: Procedural fog forest — Blender Geometry Nodes &amp; atmospheric scattering driven by controllable artist parameters." playsinline muted controls preload="none"></video></div>
-        <figcaption class="media-caption">Procedural fog forest — Blender Geometry Nodes &amp; atmospheric scattering driven by controllable artist parameters.<span class="tpl-cat">Silent</span></figcaption>
+        <div class="hero-frame"><video src="../media/procedural-works/video/01-incworks-procedural-fog-forest-16_9_scrap.mp4" poster="../media/portfolio/posters/01-incworks-procedural-fog-forest-16-9-scrap.webp" width="1280" height="720" aria-label="Video: INCworks Studio · Forest and fog built with Blender Geometry Nodes." playsinline muted controls preload="none"></video></div>
+        <figcaption class="media-caption">INCworks Studio · Forest and fog built with Blender Geometry Nodes.<span class="tpl-cat">Silent</span></figcaption>
       </figure>
 
     </div>
-
     <div class="project-notes">
-      <dl><div><dt>Role</dt><dd>Technical Artist</dd></div><div><dt>Client</dt><dd>Independent R&amp;D</dd></div><div><dt>Studio</dt><dd>INCworks (Co-Founder)</dd></div></dl>
-      <div><p>Production scenes rarely stay frozen after the first approval. These studies package wind response, density, and motion rules into artist-facing controls so lookdev and framing can shift without rebuilding geometry by hand.</p>
-      <div class="proj-links"><a href="ai-art-control.html#topoform">TopoForm study →</a>
-      <a href="https://incworks.studio/projects/" target="_blank" rel="noopener noreferrer">INCworks Studio ↗</a></div></div>
+      <dl><div><dt>Role</dt><dd>Technical Artist</dd></div></dl>
+      <div><p>At INCworks Studio, I worked on procedural environments and animation. Wind, density and timing became controls an artist could adjust while framing a shot.</p>
+      <p>TopoForm is an independent Blender project. It explores a different kind of control — building an object from a reference and keeping the geometry editable.</p>
+      <div class="proj-links"><a href="https://incworks.studio/projects/" target="_blank" rel="noopener noreferrer">INCworks Studio ↗</a>
+      <a href="ai-art-control.html">Velvet in New York →</a></div></div>
     </div>
-    <section id="wind" class="study " aria-labelledby="wind-title">
-      <header><h2 id="wind-title">RainGrass</h2><p>Two RainGrass renders testing density, lighting, and wind response across procedural foliage.</p></header>
-
-      <div class="proj-gallery count-2">
+    <section id="topoform" class="study " aria-labelledby="topoform-title">
+      <header><h2 id="topoform-title">TopoForm</h2><p>I built a Blender tool that turns a reference image into editable geometry using Python and bmesh. For this cordless drill, I compared the outline of the mesh with the reference before laying out the UVs.</p></header>
+      <div class="proj-gallery count-3">
       <figure class="gallery-item">
-        <div class="media-frame"><img src="../media/procedural-works/images/01-inc-procedural-RainGrass4-optimized.webp" alt="Open clearing carved between dense grass tufts." width="1080" height="1080" loading="lazy"></div>
-        <figcaption class="media-caption">RainGrass Variation A · Open clearing carved between dense grass tufts.</figcaption>
+        <div class="media-frame"><img src="../media/ai-art-control/images/04-topoform-4panel-showcase.webp" alt="Reference, shaded mesh, wireframe and UV checker." width="2400" height="655" loading="lazy"></div>
+        <figcaption class="media-caption">One drill study · Reference, shaded mesh, wireframe and UV checker.</figcaption>
       </figure>
       <figure class="gallery-item">
-        <div class="media-frame"><img src="../media/procedural-works/images/02-inc-procedural-RainGrass2-optimized.webp" alt="Directional wind field sweeping a lighter band across the canopy." width="1080" height="1080" loading="lazy"></div>
-        <figcaption class="media-caption">RainGrass Variation B · Directional wind field sweeping a lighter band across the canopy.</figcaption>
+        <div class="media-frame focus-wire"><img src="../media/ai-art-control/images/05-topoform-wireframe.webp" alt="The wireframe shows the edges wrapping around the chuck and grip." width="1600" height="1600" loading="lazy"></div>
+        <figcaption class="media-caption">The wireframe shows the edges wrapping around the chuck and grip.</figcaption>
+      </figure>
+      <figure class="gallery-item">
+        <div class="media-frame focus-contour"><img src="../media/ai-art-control/images/06-topoform-iou-diff.webp" alt="Yellow is the overlap. Green shows the reference extending beyond the mesh. Red shows the reverse." width="1024" height="1024" loading="lazy"></div>
+        <figcaption class="media-caption">Detail of the grip and battery · Yellow is the overlap. Green shows the reference extending beyond the mesh. Red shows the reverse.</figcaption>
       </figure>
       </div>
+
+    </section>
+    <section id="wind" class="study " aria-labelledby="wind-title">
+      <header><h2 id="wind-title">RainGrass</h2><p>Compare the open clearing with the lighter band of bent stems. Density changes the gaps. Wind changes the direction of the blades.</p></header>
+      <div class="proj-gallery count-2">
+      <figure class="gallery-item">
+        <div class="media-frame"><img src="../media/procedural-works/images/01-inc-procedural-RainGrass4-optimized.webp" alt="A break in the dense tufts." width="1080" height="1080" loading="lazy"></div>
+        <figcaption class="media-caption">Open clearing · A break in the dense tufts.</figcaption>
+      </figure>
+      <figure class="gallery-item">
+        <div class="media-frame"><img src="../media/procedural-works/images/02-inc-procedural-RainGrass2-optimized.webp" alt="A band of stems bends together." width="1080" height="1080" loading="lazy"></div>
+        <figcaption class="media-caption">Wind across the canopy · A band of stems bends together.</figcaption>
+      </figure>
+      </div>
+
     </section>
     <section id="scattering" class="study " aria-labelledby="scattering-title">
       <header><h2 id="scattering-title">Scattering and timing</h2><p>From terrain-aware woodland instancing to rule-driven kinetic animation.</p></header>
-
       <div class="proj-gallery count-2">
       <figure class="gallery-item">
         <div class="media-frame"><video src="../media/procedural-works/video/03-incworks-procedural-woods60001-0250.mp4" poster="../media/portfolio/posters/03-incworks-procedural-woods60001-0250.webp" width="1600" height="1600" aria-label="Video: Procedural woodland layout and camera-ready instancing study." playsinline muted controls preload="none"></video></div>
@@ -112,6 +129,7 @@
         <figcaption class="media-caption">Rule-driven kinetic animation system built with reusable parametric controls.<span class="tpl-cat">Silent</span></figcaption>
       </figure>
       </div>
+
     </section>
 
     <nav class="proj-nav" aria-label="Other projects">
@@ -127,6 +145,6 @@
     <a href="https://www.instagram.com/murchellcruft/" target="_blank" rel="noopener noreferrer">Instagram</a>
     <a href="#top">Back to top ↑</a>
   </footer>
-  <script src="../script.js?v=af7b806015"></script>
+  <script src="../script.js?v=b65d102b89"></script>
 </body>
 </html>
