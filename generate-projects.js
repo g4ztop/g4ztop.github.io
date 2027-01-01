@@ -184,7 +184,7 @@ function workPage() {
       <div class="work-bio">
         <p>I architect 3D tools and AI creation workflows at YouTube, and ship real-time worlds, controllable AI lookdev, and commercial VFX for games, film, and fashion.</p>
         <a href="mailto:${email}">Email me ↗</a>
-        <a href="/about.html">About &amp; résumé →</a>
+        <a href="/about.html">About &amp; Résumé →</a>
       </div>
     </header>
     <div class="work-filters" role="group" aria-label="Filter projects by discipline" hidden>

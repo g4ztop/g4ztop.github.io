@@ -1,5 +1,10 @@
 (() => {
-  if (window.parent === window) return;
+  if (window.parent === window) {
+    const s = document.createElement('script');
+    s.src = '/__review/figma-overlay.js';
+    document.body.appendChild(s);
+    return;
+  }
   let enabled = false, selected = null, hovered = null, comments = [];
   const page = location.pathname.replace(/^\/__preview/, '') || '/index.html';
   const send = data => parent.postMessage({ source: 'portfolio-preview', page, ...data }, location.origin);

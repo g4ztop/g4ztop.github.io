@@ -260,235 +260,109 @@
     "schemaDate": "2025"
   },
   {
-    "slug": "ai-art-control",
-    "title": "AI Art Direction & Control",
-    "pageTitle": "AI Art Direction & TopoForm",
-    "subtitle": "Character LoRAs / TopoForm",
-    "year": "2025–2026",
-    "schemaDate": "2025",
-    "role": "Creative Technologist & Systems Architect",
+    "slug": "miumiu",
+    "title": "Miu Miu",
+    "subtitle": "RECEPTION! · Fall/Winter 2024",
+    "year": "2024",
+    "role": "VFX Artist",
+    "client": "Miu Miu",
+    "venue": "Palais d’Iéna · Paris Fashion Week",
+    "studio": "INCworks (Co-Founder)",
+    "director": "Cécile B. Evans",
     "tracks": [
-      "ai",
-      "games"
+      "vfx"
     ],
     "tags": [
-      "AI Art Direction",
-      "FLUX",
-      "Z-Image-Turbo",
-      "LoRA",
-      "ComfyUI",
-      "Blender Python"
+      "Fashion",
+      "VFX",
+      "3D Animation",
+      "Houdini",
+      "Blender"
     ],
-    "card": "media/ai-art-control/images/thumbs/bg-01-harlem-velvet-duo.webp",
-    "cardSub": "Character LoRAs & procedural Blender 3D",
-    "metaDescription": "Independent AI art direction and procedural 3D tooling: local character LoRAs in ComfyUI and TopoForm, a Python/bmesh Blender plugin.",
-    "jump": [
-      "TopoForm",
-      "Characters",
-      "Motion"
-    ],
+    "card": "media/miu-miu-fall-winter-2024/images/bg-01-429753658_18425388745049890_4814345837404597800_n-topaz-enhance-2x.webp",
+    "cardSub": "RECEPTION! · A runway installation in Paris",
+    "metaDescription": "VFX and boids flocking simulation for Miu Miu Fall/Winter 2024 RECEPTION! at Palais d’Iéna in Paris, directed by Cécile B. Evans.",
     "links": [
       {
-        "label": "GitHub (g4ztop)",
-        "url": "https://github.com/g4ztop"
+        "label": "Fall/Winter 2024 show",
+        "url": "https://www.miumiu.com/us/en/miumiu-club/fashion-shows/fw24-fashion-show.html"
       },
       {
-        "label": "Procedural Tools & Systems",
-        "url": "procedural.html"
+        "label": "Flocking in the Director’s Cut · 7:10",
+        "url": "https://www.youtube.com/watch?v=V8d6T4rRZ1U&t=430s"
+      },
+      {
+        "label": "Cultured interview",
+        "url": "https://culturedmag.com/article/2024/03/05/cecile-b-evans-miu-miu-collaboration-paris/"
       }
     ],
+    "youtube": [
+      "V8d6T4rRZ1U"
+    ],
     "hero": {
-      "src": "media/ai-art-control/video/01-velvet-second-wind.mp4",
-      "caption": "Second Wind · A velvet character in motion."
-    },
-    "pairedHero": {
-      "src": "media/ai-art-control/images/07-topoform-3q-hero.webp",
-      "alt": "Three-quarter shaded Blender render of a cordless drill reconstructed procedurally with TopoForm",
-      "href": "#topoform",
-      "label": "Explore TopoForm (zero generative 3D) ↓"
+      "src": "media/miu-miu-fall-winter-2024/video/01-GIWLyhMg3sR0yVgDAEq0fITiBB8DbpR1AAAF.mp4",
+      "caption": "RECEPTION! · A translator and the digital memories moving through the chamber."
     },
     "sections": [
       {
-        "id": "topoform",
-        "title": "TopoForm",
-        "detail": "Production hard-surface assets need clean, editable edge flow—not black-box triangle soup. TopoForm is an open-source Blender plugin I wrote in Python and bmesh that reconstructs meshes purely through deterministic code, with zero generative 3D. Each build checks a silhouette IoU diff against the reference before UV work begins.",
+        "id": "flock",
+        "title": "Boids flocking simulation",
+        "detail": "Procedural flocking motion authored in Blender and Houdini to move continuously across every face of the runway monolith.",
         "items": [
           {
-            "src": "media/ai-art-control/images/04-topoform-4panel-showcase.webp",
-            "caption": "A single drill study, from reference image to procedural mesh. Overlays describe this example only."
-          },
-          {
-            "src": "media/ai-art-control/images/05-topoform-wireframe.webp",
-            "caption": "Blender wireframe · Clean quad/edge flow across the grip, chuck, and battery built with Python bmesh."
-          },
-          {
-            "src": "media/ai-art-control/images/06-topoform-iou-diff.webp",
-            "caption": "Silhouette IoU diff · Colored contour bands isolate where the rendered outline diverges from the reference."
+            "src": "media/miu-miu-fall-winter-2024/video/02-MAIN-SECTION.mp4",
+            "caption": "Procedural static pours down the center aisle and gathers into a column."
           }
         ]
       },
       {
-        "id": "characters",
-        "title": "One material, many streets",
-        "detail": "The contact sheet makes it easier to spot drift in texture or proportion. The walk and laundromat studies test the same material and silhouette in motion.",
-        "items": [
-          {
-            "src": "media/ai-art-control/images/01-velvet-nyc-contact-sheet.webp",
-            "caption": "New York contact sheet · Shared velvet material and silhouette across changing daylight and storefronts."
-          },
-          {
-            "src": "media/ai-art-control/images/03-comfyui-style1-graph.webp",
-            "caption": "ComfyUI · Custom LoRA loader, sampling path, and decode graph."
-          }
-        ]
-      },
-      {
-        "id": "motion",
-        "title": "Material in motion",
-        "detail": "Vertical motion test checking comic timing, contact shadows, and velvet consistency under shifting practical light.",
+        "id": "vertical",
+        "title": "Vertical runway cuts",
+        "detail": "Social and vertical framing cutdowns from the Palais d’Iéna show.",
         "layout": "vertical",
         "items": [
           {
-            "src": "media/ai-art-control/video/02-velvet-spin-cycle.mp4",
-            "caption": "Spin Cycle · Testing comic timing and fabric consistency in a laundromat."
-          }
-        ]
-      }
-    ],
-    "lead": "How do you keep an AI-generated character recognizable across a city, or reconstruct hard-surface 3D geometry without generative mesh soup?",
-    "text": "I train local character LoRAs with FLUX and Z-Image-Turbo and build controllable lookdev pipelines in ComfyUI. For the velvet character studies, I track fabric nap direction, silhouette stability, and ground-contact shadows across shifting New York lighting.\n\nWhere generative 3D falls short on clean topology, TopoForm reconstructs hard-surface meshes in Blender purely through deterministic Python and bmesh—checking silhouette IoU against the reference before UV layout.",
-    "client": "Independent R&D"
-  },
-  {
-    "slug": "hometopia",
-    "title": "Hometopia",
-    "year": "2024",
-    "role": "Lead Technical Artist",
-    "client": "Hometopia Inc. / Everyrealm",
-    "tracks": [
-      "games",
-      "ai"
-    ],
-    "tags": [
-      "Game Development",
-      "Technical Art",
-      "Tools",
-      "Blender",
-      "Unity"
-    ],
-    "card": "media/hometopia/images/thumbs/bg-01-hometopia.webp",
-    "cardSub": "Blender and Unity tools for a building game",
-    "metaDescription": "Lead Technical Artist on Hometopia (Steam Early Access 2023, Legacy 1.0 2025): Unity/Blender C# and Python artist tools, shaders, and LOD pipelines.",
-    "jump": [
-      "Tools",
-      "Game"
-    ],
-    "links": [
-      {
-        "label": "View on Steam",
-        "url": "https://store.steampowered.com/app/1138640/Hometopia/"
-      }
-    ],
-    "hero": {
-      "src": "media/hometopia/video/01-hometopia-gameplay-trailer.mp4",
-      "caption": "Hometopia · Gameplay trailer."
-    },
-    "sections": [
-      {
-        "id": "tools",
-        "title": "From asset to level",
-        "detail": "The development views show where terrain and foliage meet. The building controls show what a player sees when choosing a piece, placing it, and swapping finishes.",
-        "items": [
-          {
-            "src": "media/hometopia/images/20-dev-capture.webp",
-            "caption": "In-game Unlimited build mode · Modular building tools, terrain, and foliage placement."
+            "src": "media/miu-miu-fall-winter-2024/video/03-52702927_1107548220373089_5220130859166115193_n.mp4",
+            "caption": "Vertical study · The flocking simulation closes around the title."
           },
           {
-            "src": "media/hometopia/images/21-dev-capture.webp",
-            "caption": "Vegetation and rock LOD silhouettes tuned for distance readability."
-          },
-          {
-            "src": "media/hometopia/images/10-screenshot.webp",
-            "caption": "In-game placement palette with exterior architecture and landscaping."
-          },
-          {
-            "src": "media/hometopia/images/03-screenshot.webp",
-            "caption": "In-game Photo Mode · Color, contrast, and exposure controls inside a furnished kitchen."
+            "src": "media/miu-miu-fall-winter-2024/video/04-316617052_3616096215299665_4094932517025216200_n.mp4",
+            "caption": "Vertical study · Particles cross the tiers of seating."
           }
         ]
       },
       {
-        "id": "game",
-        "title": "Inside the build",
-        "detail": "A closer look at modular construction, surface finishes, and daylight across interiors.",
+        "id": "installation",
+        "title": "Inside the installation",
+        "detail": "Multi-face screen placement shapes how each figure and particle wave reads from across the room.",
         "items": [
           {
-            "src": "media/hometopia/video/Timeline-1_00000225.mp4",
-            "caption": "Building a house with modular pieces."
+            "src": "media/miu-miu-fall-winter-2024/images/bg-01-429753658_18425388745049890_4814345837404597800_n-topaz-enhance-2x.webp",
+            "caption": "Palais d’Iéna runway installation · RECEPTION! title across the multi-screen monolith."
           },
           {
-            "src": "media/hometopia/video/Timeline-2_00000000.mp4",
-            "caption": "Interior customization and light."
+            "src": "media/miu-miu-fall-winter-2024/images/04-miumiunux_color.1280.1280.webp",
+            "caption": "Particle static surrounds the audience across the runway space."
           },
           {
-            "src": "media/hometopia/images/04-screenshot.webp",
-            "caption": "Sky Settings · Live time-of-day and sun-angle controls inside a living room."
+            "src": "media/miu-miu-fall-winter-2024/images/02-miumiunux_color.1280.1280-1.webp",
+            "caption": "LED screen towers inside the Palais d’Iéna."
           },
           {
-            "src": "media/hometopia/images/19-screenshot.webp",
-            "caption": "Interior view · Window modules and daylight across the room."
+            "src": "media/miu-miu-fall-winter-2024/images/03-miumiunux_color.1280.1280-2.webp",
+            "caption": "The speaker split across separate display faces."
           }
         ]
       }
     ],
-    "lead": "I built tools that took artists’ assets from Blender into a playable neighborhood in Unity.",
-    "text": "At Everyrealm in 2024, I designed the art-to-development pipeline and shipped 5+ custom C# and Python production tools covering Blender-to-Unity asset export, automated material setup, batch LOD/collider generation, and pre-import validation. Every building asset had to hold up at street level while staying performant across multiplayer neighborhoods.\n\nThe game entered Early Access in 2023. Its 1.0 release followed in 2025."
-  },
-  {
-    "slug": "1000deaths",
-    "title": "1000 Deaths",
-    "year": "2021–2022",
-    "schemaDate": "2022",
-    "role": "3D Artist",
-    "client": "Pariah Interactive",
-    "tracks": [
-      "games"
-    ],
-    "tags": [
-      "Game Development",
-      "Character Art",
-      "Shaders",
-      "Stylized 3D"
-    ],
-    "card": "images/1000deaths.jpg",
-    "cardSub": "Character art, rigging and shaders",
-    "metaDescription": "Character modeling, rigging and an organic HLSL surface study by Mitchell Craft for Pariah Interactive’s 3D platformer 1000 Deaths.",
-    "links": [
-      {
-        "label": "1000 Deaths on Steam",
-        "url": "https://store.steampowered.com/app/1141260/"
-      }
-    ],
-    "hero": {
-      "src": "media/1000-deaths/Capture-1.webp",
-      "caption": "Character study · Two front-lit stylized characters rigged for real-time engine integration."
-    },
-    "sections": [
-      {
-        "id": "shader",
-        "title": "Surface study",
-        "detail": "This standalone HLSL experiment explores how an organic surface can flex while preserving the shape of its opening.",
-        "items": [
-          {
-            "src": "media/1000-deaths/MosnterSKin-1.mp4",
-            "caption": "Real-time HLSL organic surface shader and deformation study."
-          }
-        ],
-        "layout": "square"
-      }
-    ],
-    "lead": "I modeled and rigged stylized characters for Pariah Interactive’s gravity-shifting platformer.",
-    "text": "When gravity rotates mid-jump, every character silhouette has to stay readable from shifting camera angles. From 2021 to 2022, I modeled, UV-unwrapped, weighted, and rigged stylized 3D characters in Blender for real-time engine integration, alongside organic HLSL surface deformation studies. The game launched on Steam in August 2025."
+    "lead": "I made digital static flock like starlings across the screens of Miu Miu’s Fall/Winter 2024 Paris Fashion Week show.",
+    "text": "For Cécile B. Evans’s RECEPTION! installation at the Palais d’Iéna during Paris Fashion Week, I built 3D sequences and a procedural boids particle simulation in Blender and Houdini through INCworks Studio. Each sequence was mapped for multi-face LED screen towers so static could coalesce into a moving mass and fracture across separate architectural planes.",
+    "youtubeStart": 430,
+    "jump": [
+      "Flock",
+      "Installation",
+      "Film"
+    ]
   },
   {
     "slug": "voidclimber",
@@ -682,6 +556,91 @@
     ]
   },
   {
+    "slug": "hometopia",
+    "title": "Hometopia",
+    "year": "2024",
+    "role": "Lead Technical Artist",
+    "client": "Hometopia Inc. / Everyrealm",
+    "tracks": [
+      "games",
+      "ai"
+    ],
+    "tags": [
+      "Game Development",
+      "Technical Art",
+      "Tools",
+      "Blender",
+      "Unity"
+    ],
+    "card": "media/hometopia/images/thumbs/bg-01-hometopia.webp",
+    "cardSub": "Blender and Unity tools for a building game",
+    "metaDescription": "Lead Technical Artist on Hometopia (Steam Early Access 2023, Legacy 1.0 2025): Unity/Blender C# and Python artist tools, shaders, and LOD pipelines.",
+    "jump": [
+      "Tools",
+      "Game"
+    ],
+    "links": [
+      {
+        "label": "View on Steam",
+        "url": "https://store.steampowered.com/app/1138640/Hometopia/"
+      }
+    ],
+    "hero": {
+      "src": "media/hometopia/video/01-hometopia-gameplay-trailer.mp4",
+      "caption": "Hometopia · Gameplay trailer."
+    },
+    "sections": [
+      {
+        "id": "tools",
+        "title": "From asset to level",
+        "detail": "The development views show where terrain and foliage meet. The building controls show what a player sees when choosing a piece, placing it, and swapping finishes.",
+        "items": [
+          {
+            "src": "media/hometopia/images/20-dev-capture.webp",
+            "caption": "In-game Unlimited build mode · Modular building tools, terrain, and foliage placement."
+          },
+          {
+            "src": "media/hometopia/images/21-dev-capture.webp",
+            "caption": "Vegetation and rock LOD silhouettes tuned for distance readability."
+          },
+          {
+            "src": "media/hometopia/images/10-screenshot.webp",
+            "caption": "In-game placement palette with exterior architecture and landscaping."
+          },
+          {
+            "src": "media/hometopia/images/03-screenshot.webp",
+            "caption": "In-game Photo Mode · Color, contrast, and exposure controls inside a furnished kitchen."
+          }
+        ]
+      },
+      {
+        "id": "game",
+        "title": "Inside the build",
+        "detail": "A closer look at modular construction, surface finishes, and daylight across interiors.",
+        "items": [
+          {
+            "src": "media/hometopia/video/Timeline-1_00000225.mp4",
+            "caption": "Building a house with modular pieces."
+          },
+          {
+            "src": "media/hometopia/video/Timeline-2_00000000.mp4",
+            "caption": "Interior customization and light."
+          },
+          {
+            "src": "media/hometopia/images/04-screenshot.webp",
+            "caption": "Sky Settings · Live time-of-day and sun-angle controls inside a living room."
+          },
+          {
+            "src": "media/hometopia/images/19-screenshot.webp",
+            "caption": "Interior view · Window modules and daylight across the room."
+          }
+        ]
+      }
+    ],
+    "lead": "I built tools that took artists’ assets from Blender into a playable neighborhood in Unity.",
+    "text": "At Everyrealm in 2024, I designed the art-to-development pipeline and shipped 5+ custom C# and Python production tools covering Blender-to-Unity asset export, automated material setup, batch LOD/collider generation, and pre-import validation. Every building asset had to hold up at street level while staying performant across multiplayer neighborhoods.\n\nThe game entered Early Access in 2023. Its 1.0 release followed in 2025."
+  },
+  {
     "slug": "realityornot",
     "title": "Reality or Not",
     "pageTitle": "Reality or Not — Cécile B. Evans · UE5 & AI VFX",
@@ -776,109 +735,150 @@
     "client": "Cécile B. Evans Studio"
   },
   {
-    "slug": "miumiu",
-    "title": "Miu Miu",
-    "subtitle": "RECEPTION! · Fall/Winter 2024",
-    "year": "2024",
-    "role": "VFX Artist",
-    "client": "Miu Miu",
-    "venue": "Palais d’Iéna · Paris Fashion Week",
-    "studio": "INCworks (Co-Founder)",
-    "director": "Cécile B. Evans",
+    "slug": "ai-art-control",
+    "title": "AI Art Direction & Control",
+    "pageTitle": "AI Art Direction & TopoForm",
+    "subtitle": "Character LoRAs / TopoForm",
+    "year": "2025–2026",
+    "schemaDate": "2025",
+    "role": "Creative Technologist & Systems Architect",
     "tracks": [
-      "vfx"
+      "ai",
+      "games"
     ],
     "tags": [
-      "Fashion",
-      "VFX",
-      "3D Animation",
-      "Houdini",
-      "Blender"
+      "AI Art Direction",
+      "FLUX",
+      "Z-Image-Turbo",
+      "LoRA",
+      "ComfyUI",
+      "Blender Python"
     ],
-    "card": "media/miu-miu-fall-winter-2024/images/bg-01-429753658_18425388745049890_4814345837404597800_n-topaz-enhance-2x.webp",
-    "cardSub": "RECEPTION! · A runway installation in Paris",
-    "metaDescription": "VFX and boids flocking simulation for Miu Miu Fall/Winter 2024 RECEPTION! at Palais d’Iéna in Paris, directed by Cécile B. Evans.",
+    "card": "media/ai-art-control/images/thumbs/bg-01-harlem-velvet-duo.webp",
+    "cardSub": "Character LoRAs & procedural Blender 3D",
+    "metaDescription": "Independent AI art direction and procedural 3D tooling: local character LoRAs in ComfyUI and TopoForm, a Python/bmesh Blender plugin.",
+    "jump": [
+      "TopoForm",
+      "Characters",
+      "Motion"
+    ],
     "links": [
       {
-        "label": "Fall/Winter 2024 show",
-        "url": "https://www.miumiu.com/us/en/miumiu-club/fashion-shows/fw24-fashion-show.html"
+        "label": "GitHub (g4ztop)",
+        "url": "https://github.com/g4ztop"
       },
       {
-        "label": "Flocking in the Director’s Cut · 7:10",
-        "url": "https://www.youtube.com/watch?v=V8d6T4rRZ1U&t=430s"
-      },
-      {
-        "label": "Cultured interview",
-        "url": "https://culturedmag.com/article/2024/03/05/cecile-b-evans-miu-miu-collaboration-paris/"
+        "label": "Procedural Tools & Systems",
+        "url": "procedural.html"
       }
     ],
-    "youtube": [
-      "V8d6T4rRZ1U"
-    ],
     "hero": {
-      "src": "media/miu-miu-fall-winter-2024/video/01-GIWLyhMg3sR0yVgDAEq0fITiBB8DbpR1AAAF.mp4",
-      "caption": "RECEPTION! · A translator and the digital memories moving through the chamber."
+      "src": "media/ai-art-control/video/01-velvet-second-wind.mp4",
+      "caption": "Second Wind · A velvet character in motion."
+    },
+    "pairedHero": {
+      "src": "media/ai-art-control/images/07-topoform-3q-hero.webp",
+      "alt": "Three-quarter shaded Blender render of a cordless drill reconstructed procedurally with TopoForm",
+      "href": "#topoform",
+      "label": "Explore TopoForm (zero generative 3D) ↓"
     },
     "sections": [
       {
-        "id": "flock",
-        "title": "Boids flocking simulation",
-        "detail": "Procedural flocking motion authored in Blender and Houdini to move continuously across every face of the runway monolith.",
+        "id": "topoform",
+        "title": "TopoForm",
+        "detail": "Production hard-surface assets need clean, editable edge flow—not black-box triangle soup. TopoForm is an open-source Blender plugin I wrote in Python and bmesh that reconstructs meshes purely through deterministic code, with zero generative 3D. Each build checks a silhouette IoU diff against the reference before UV work begins.",
         "items": [
           {
-            "src": "media/miu-miu-fall-winter-2024/video/02-MAIN-SECTION.mp4",
-            "caption": "Procedural static pours down the center aisle and gathers into a column."
+            "src": "media/ai-art-control/images/04-topoform-4panel-showcase.webp",
+            "caption": "A single drill study, from reference image to procedural mesh. Overlays describe this example only."
+          },
+          {
+            "src": "media/ai-art-control/images/05-topoform-wireframe.webp",
+            "caption": "Blender wireframe · Clean quad/edge flow across the grip, chuck, and battery built with Python bmesh."
+          },
+          {
+            "src": "media/ai-art-control/images/06-topoform-iou-diff.webp",
+            "caption": "Silhouette IoU diff · Colored contour bands isolate where the rendered outline diverges from the reference."
           }
         ]
       },
       {
-        "id": "vertical",
-        "title": "Vertical runway cuts",
-        "detail": "Social and vertical framing cutdowns from the Palais d’Iéna show.",
+        "id": "characters",
+        "title": "One material, many streets",
+        "detail": "The contact sheet makes it easier to spot drift in texture or proportion. The walk and laundromat studies test the same material and silhouette in motion.",
+        "items": [
+          {
+            "src": "media/ai-art-control/images/01-velvet-nyc-contact-sheet.webp",
+            "caption": "New York contact sheet · Shared velvet material and silhouette across changing daylight and storefronts."
+          },
+          {
+            "src": "media/ai-art-control/images/03-comfyui-style1-graph.webp",
+            "caption": "ComfyUI · Custom LoRA loader, sampling path, and decode graph."
+          }
+        ]
+      },
+      {
+        "id": "motion",
+        "title": "Material in motion",
+        "detail": "Vertical motion test checking comic timing, contact shadows, and velvet consistency under shifting practical light.",
         "layout": "vertical",
         "items": [
           {
-            "src": "media/miu-miu-fall-winter-2024/video/03-52702927_1107548220373089_5220130859166115193_n.mp4",
-            "caption": "Vertical study · The flocking simulation closes around the title."
-          },
-          {
-            "src": "media/miu-miu-fall-winter-2024/video/04-316617052_3616096215299665_4094932517025216200_n.mp4",
-            "caption": "Vertical study · Particles cross the tiers of seating."
-          }
-        ]
-      },
-      {
-        "id": "installation",
-        "title": "Inside the installation",
-        "detail": "Multi-face screen placement shapes how each figure and particle wave reads from across the room.",
-        "items": [
-          {
-            "src": "media/miu-miu-fall-winter-2024/images/bg-01-429753658_18425388745049890_4814345837404597800_n-topaz-enhance-2x.webp",
-            "caption": "Palais d’Iéna runway installation · RECEPTION! title across the multi-screen monolith."
-          },
-          {
-            "src": "media/miu-miu-fall-winter-2024/images/04-miumiunux_color.1280.1280.webp",
-            "caption": "Particle static surrounds the audience across the runway space."
-          },
-          {
-            "src": "media/miu-miu-fall-winter-2024/images/02-miumiunux_color.1280.1280-1.webp",
-            "caption": "LED screen towers inside the Palais d’Iéna."
-          },
-          {
-            "src": "media/miu-miu-fall-winter-2024/images/03-miumiunux_color.1280.1280-2.webp",
-            "caption": "The speaker split across separate display faces."
+            "src": "media/ai-art-control/video/02-velvet-spin-cycle.mp4",
+            "caption": "Spin Cycle · Testing comic timing and fabric consistency in a laundromat."
           }
         ]
       }
     ],
-    "lead": "I made digital static flock like starlings across the screens of Miu Miu’s Fall/Winter 2024 Paris Fashion Week show.",
-    "text": "For Cécile B. Evans’s RECEPTION! installation at the Palais d’Iéna during Paris Fashion Week, I built 3D sequences and a procedural boids particle simulation in Blender and Houdini through INCworks Studio. Each sequence was mapped for multi-face LED screen towers so static could coalesce into a moving mass and fracture across separate architectural planes.",
-    "youtubeStart": 430,
-    "jump": [
-      "Flock",
-      "Installation",
-      "Film"
-    ]
+    "lead": "How do you keep an AI-generated character recognizable across a city, or reconstruct hard-surface 3D geometry without generative mesh soup?",
+    "text": "I train local character LoRAs with FLUX and Z-Image-Turbo and build controllable lookdev pipelines in ComfyUI. For the velvet character studies, I track fabric nap direction, silhouette stability, and ground-contact shadows across shifting New York lighting.\n\nWhere generative 3D falls short on clean topology, TopoForm reconstructs hard-surface meshes in Blender purely through deterministic Python and bmesh—checking silhouette IoU against the reference before UV layout.",
+    "client": "Independent R&D"
+  },
+  {
+    "slug": "1000deaths",
+    "title": "1000 Deaths",
+    "year": "2021–2022",
+    "schemaDate": "2022",
+    "role": "3D Artist",
+    "client": "Pariah Interactive",
+    "tracks": [
+      "games"
+    ],
+    "tags": [
+      "Game Development",
+      "Character Art",
+      "Shaders",
+      "Stylized 3D"
+    ],
+    "card": "images/1000deaths.jpg",
+    "cardSub": "Character art, rigging and shaders",
+    "metaDescription": "Character modeling, rigging and an organic HLSL surface study by Mitchell Craft for Pariah Interactive’s 3D platformer 1000 Deaths.",
+    "links": [
+      {
+        "label": "1000 Deaths on Steam",
+        "url": "https://store.steampowered.com/app/1141260/"
+      }
+    ],
+    "hero": {
+      "src": "media/1000-deaths/1000deaths-hero.webp",
+      "caption": "In-game capture · Stylized TV-head character and gravity-shifting platformer environment in 1000 Deaths."
+    },
+    "sections": [
+      {
+        "id": "shader",
+        "title": "Surface study",
+        "detail": "This standalone HLSL experiment explores how an organic surface can flex while preserving the shape of its opening.",
+        "items": [
+          {
+            "src": "media/1000-deaths/MosnterSKin-1.mp4",
+            "caption": "Real-time HLSL organic surface shader and deformation study."
+          }
+        ],
+        "layout": "square"
+      }
+    ],
+    "lead": "I modeled and rigged stylized characters for Pariah Interactive’s gravity-shifting platformer.",
+    "text": "When gravity rotates mid-jump, every character silhouette has to stay readable from shifting camera angles. From 2021 to 2022, I modeled, UV-unwrapped, weighted, and rigged stylized 3D characters in Blender for real-time engine integration, alongside organic HLSL surface deformation studies. The game launched on Steam in August 2025."
   },
   {
     "slug": "ultraman",

@@ -82,10 +82,12 @@ export function createReviewServer({ root = defaultRoot, dataDir = path.join(roo
     res.setHeader('X-Frame-Options', 'SAMEORIGIN');
     try {
       const port = server.address().port;
-      const allowedHosts = [`127.0.0.1:${port}`, `localhost:${port}`];
+      const extraHosts = (process.env.REVIEW_ALLOW_HOSTS || '').split(',').map(h => h.trim()).filter(Boolean).map(h => `${h}:${port}`);
+      const allowedHosts = [`127.0.0.1:${port}`, `localhost:${port}`, ...extraHosts];
       if (!allowedHosts.includes(req.headers.host)) throw fail(403, 'Local review only.');
       const origin = `http://${req.headers.host}`;
-      if (req.headers.origin && req.headers.origin !== origin) throw fail(403, 'Use the local review tab.');
+      const allowedOrigins = new Set([origin, ...extraHosts.map(h => `https://${h}`), ...extraHosts.map(h => `http://${h}`)]);
+      if (req.headers.origin && !allowedOrigins.has(req.headers.origin)) throw fail(403, 'Use the local review tab.');
       const url = new URL(req.url, origin);
       const route = decodeURIComponent(url.pathname);
       const mutation = !['GET', 'HEAD'].includes(req.method);
@@ -130,7 +132,8 @@ export function createReviewServer({ root = defaultRoot, dataDir = path.join(roo
       }
       if (route.startsWith('/api/')) throw fail(404, 'Unknown review action.');
       if (!['GET', 'HEAD'].includes(req.method)) throw fail(405, 'Method not allowed');
-      if (route === '/') { res.writeHead(302, { Location: '/__review/' }); res.end(); return; }
+      if (route === '/') { await serveFile(req, res, root, 'index.html', true); return; }
+      if (route === '/archive') { await serveFile(req, res, root, 'archive.html', true); return; }
       if (route.startsWith('/__review/')) { await serveFile(req, res, path.join(toolRoot, 'public'), route.slice('/__review/'.length) || 'index.html'); return; }
       if (route.startsWith('/__preview/__drafts/')) { await serveFile(req, res, path.join(toolRoot, 'drafts'), route.slice('/__preview/__drafts/'.length), true); return; }
       if (route.startsWith('/__preview/')) {
@@ -142,6 +145,10 @@ export function createReviewServer({ root = defaultRoot, dataDir = path.join(roo
           await serveFile(req, res, path.join(root, '.review'), 'portfolio-homepage.html', true); return;
         }
         await serveFile(req, res, root, relative, true); return;
+      }
+      const rootRel = route.replace(/^\/+/, '');
+      if (/^(?:[a-zA-Z0-9_-]+\.html|(?:style\.css|script\.js|webgl-fx\.js|favicon\.(?:svg|ico))|(?:projects|media|images)\/.+)$/.test(rootRel)) {
+        await serveFile(req, res, root, rootRel, true); return;
       }
       throw fail(404, 'Not found');
     } catch (error) {
@@ -155,7 +162,8 @@ export function createReviewServer({ root = defaultRoot, dataDir = path.join(roo
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const port = Number(process.env.REVIEW_PORT || 4317);
+  const host = process.env.REVIEW_HOST || '127.0.0.1';
   const server = createReviewServer();
-  server.on('error', error => { console.error(error.code === 'EADDRINUSE' ? `Port ${port} is busy. Open http://127.0.0.1:${port}/ or use REVIEW_PORT=4318 npm run review.` : error.message); process.exitCode = 1; });
-  server.listen(port, '127.0.0.1', () => console.log(`Portfolio workshop: http://127.0.0.1:${server.address().port}/\nNotes: ${path.join(defaultRoot, '.review/comments.json')}`));
+  server.on('error', error => { console.error(error.code === 'EADDRINUSE' ? `Port ${port} is busy. Open http://${host}:${port}/ or use REVIEW_PORT=4318 npm run review.` : error.message); process.exitCode = 1; });
+  server.listen(port, host, () => console.log(`Portfolio workshop: http://${host}:${server.address().port}/\nNotes: ${path.join(defaultRoot, '.review/comments.json')}`));
 }
