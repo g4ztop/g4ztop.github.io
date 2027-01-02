@@ -138,6 +138,7 @@ export async function startField({canvas,button,context,onFatal,playOnStart=true
   if(assets.environment)bytes+=assets.environment.image.data.byteLength;return bytes/1048576;
  }
  function configureShadow(tier){
+  if(cleanUi&&!tuning.shadows)return;
   if(!shadowTarget||shadowTarget.width!==tier.shadowSize){shadowTarget?.dispose();shadowTarget=new THREE.WebGLRenderTarget(tier.shadowSize,tier.shadowSize,{minFilter:THREE.NearestFilter,magFilter:THREE.NearestFilter,depthBuffer:true});}
   key.shadow.map=shadowTarget;key.shadow.mapSize.set(tier.shadowSize,tier.shadowSize);
   const extent=tuning.shadowExtent||(reference?19:tier.rank===2?19:tier.rank===1?17:15);
@@ -152,18 +153,32 @@ export async function startField({canvas,button,context,onFatal,playOnStart=true
   const referenceDpr=Math.min(devicePixelRatio||1,w<700?1.25:1.5);
   pipeline.resize(size.width,size.height,referenceDpr,size.width/w);if(particles)particles.material.uniforms.pixelRatio.value=size.width/w;
  }
- async function makeSet(tier){
+ async function loadSet(tier){
   const levels=reference?[0,1]:(tier.rank===2||tier.minLod===0||tier.shadowLod===0||tuning.lodOverride===0)?[0,1,2,3]:[1,2,3];
-  if(!ready)canvas.dataset.loadingStage='geometry';
-  const [_,maps]=await Promise.all([Promise.all(levels.map(lod=>assets.loadLod(lod))),assets.loadTextures(tier.texture)]);
+  const bakedOnly=!!assets.manifest?.lodTextures?.[tier.texture]&&levels.every(lod=>
+   assets.manifest.lods[lod].models.every(model=>model.bakedUv));
+  const [,maps]=await Promise.all([Promise.all(levels.map(lod=>assets.loadLod(lod))),assets.loadTextures(tier.texture,bakedOnly)]);
+  if(bakedOnly&&!disposed&&levels.some(lod=>!assets.geometry(0,lod).userData.bakedUv))return assets.loadTextures(tier.texture,false);
+  return maps;
+ }
+ async function makeSet(tier,preloaded){
+  const maps=preloaded||await loadSet(tier);
   if(disposed)return null;
   atlas.attention=attention.uniforms;
   const materials=flowerMaterials(maps,tier,atlas,{transition,ldr,tuning}),shadowMaterial=depthMaterial(atlas,transition);
-  const set=buildBatches({points:world.points,assets,materials,shadowMaterial,tier,camera,height:canvas.clientHeight,atlas,lodScale:tuning.lodScale,lodOverride:tuning.lodOverride,aspect:canvas.clientWidth/Math.max(1,canvas.clientHeight),reference});
+  const set=buildBatches({points:world.points,assets,materials,shadowMaterial,shadows:!cleanUi||tuning.shadows,tier,camera,height:canvas.clientHeight,atlas,lodScale:tuning.lodScale,lodOverride:tuning.lodOverride,aspect:canvas.clientWidth/Math.max(1,canvas.clientHeight),reference});
+  set.maps=maps;
+  key.castShadow=tuning.shadows;
   const stage=new THREE.Scene();stage.environment=scene.environment;stage.fog=scene.fog;for(const b of set.batches)stage.add(b.mesh);
   // Submit shader work before polling asynchronous completion.
   if(!ready)canvas.dataset.loadingStage='flower-shaders';const beautyCompile=renderer.compileAsync(stage,camera,scene);gl.flush();await beautyCompile;
-  if(!ready)canvas.dataset.loadingStage='shadow-shaders';const depthStage=new THREE.Scene();for(const b of set.shadowBatches)depthStage.add(b.shadow);const depthCompile=renderer.compileAsync(depthStage,key.shadow.camera);gl.flush();await depthCompile;
+  if(tuning.shadows){
+   if(!ready)canvas.dataset.loadingStage='shadow-shaders';
+   const depthStage=new THREE.Scene();
+   for(const b of set.shadowBatches)depthStage.add(b.shadow);
+   const depthCompile=renderer.compileAsync(depthStage,key.shadow.camera);
+   gl.flush();await depthCompile;
+  }
   if(shaderErrors.length)throw Error('Flower shaders failed to compile.');
   return set;
  }
@@ -180,7 +195,7 @@ export async function startField({canvas,button,context,onFatal,playOnStart=true
    pipeline.configure(targetTier);configureShadow(targetTier);resizeBuffers();
    // Prepared resources swap together. Stochastic cross-fades produced a
    // visible grain flash and briefly doubled the geometry/shadow workload.
-   disposeBatches(outgoing,scene,shadowScene);outgoing=null;setBatchFade(current,0);transition.value=1;assets.releaseTexturesExcept(targetTier.texture);
+   disposeBatches(outgoing,scene,shadowScene);outgoing=null;setBatchFade(current,0);transition.value=1;assets.releaseTexturesExcept(current.maps);
    profiler.reset();profiler.stage={};quality.reset(performance.now());renderFrame(performance.now(),false);canvas.dataset.layout='ready';
   }catch(error){console.warn('Keeping the active flower quality:',error);if(!current)onFatal(error);}
   finally{if(version===job){pending=false;hud.busy(false);}}
@@ -223,7 +238,7 @@ export async function startField({canvas,button,context,onFatal,playOnStart=true
   const cpuStart=performance.now(),state=loopState(assets.motion,elapsed);
   attention.update(now,tuning);applyLiveSettings(state);state.boundXZ+=attention.uniforms.flowerAttention.value*3;
   if(local&&params.get('steadyFocus')==='1'){state.focusShift=0;state.focusStutter=0;}
-  if(outgoing){transition.value=Math.min(1,(now-transitionStart)/180);if(transition.value>=1){disposeBatches(outgoing,scene,shadowScene);outgoing=null;setBatchFade(current,0);assets.releaseTexturesExcept(current.tier.texture);}}
+  if(outgoing){transition.value=Math.min(1,(now-transitionStart)/180);if(transition.value>=1){disposeBatches(outgoing,scene,shadowScene);outgoing=null;setBatchFade(current,0);assets.releaseTexturesExcept(current.maps);}}
   camera.updateMatrixWorld();mainFrustum.setFromProjectionMatrix(projection.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse));
   let counts=cullBatches(current,mainFrustum,shadowFrustum,state);
   if(outgoing){const old=cullBatches(outgoing,mainFrustum,shadowFrustum,state);for(const name of ['flowers','sceneTriangles','clusters','shadowTriangles'])counts[name]+=old[name];}
@@ -264,11 +279,14 @@ export async function startField({canvas,button,context,onFatal,playOnStart=true
   camera.lookAt(initialAim.x,initialAim.y,initialAim.z);camera.updateProjectionMatrix();camera.updateMatrixWorld();
   world=placements(Math.max(3,canvas.clientWidth/Math.max(1,canvas.clientHeight)),tuning.spacing,tuning);
   atlas=new MotionAtlas(renderer,world.points,{encoded:!floatColor||params.get('encodedMotion')==='1'});
-  canvas.dataset.loadingStage='environment';const environment=await assets.loadEnvironment();if(disposed)return;
+  canvas.dataset.loadingStage='assets';
+  const tier=tiers[quality.tier];
+  const [environment,maps]=await Promise.all([assets.loadEnvironment(),loadSet(tier)]);
+  if(disposed)return;
   if(environment)scene.environment=environment;else{environmentFallback=runtimeEnvironment(renderer);scene.environment=environmentFallback.texture;}
   particles=ringParticles(world,1);particles.visible=particleDefaults.visible;scene.add(particles);
   pipeline=new LensPipeline(renderer,camera,{ldr,tier:tiers[quality.tier],referenceLens:params.get('lens')==='reference'});configureShadow(tiers[quality.tier]);resizeBuffers();
-  canvas.dataset.loadingStage='meshes-and-shaders';current=await makeSet(tiers[quality.tier]);if(disposed||!current)return;attachBatches(current,scene,shadowScene);
+  canvas.dataset.loadingStage='meshes-and-shaders';current=await makeSet(tier,maps);if(disposed||!current)return;attachBatches(current,scene,shadowScene);
   canvas.dataset.loadingStage='lens';await pipeline.warmup(renderer);if(shaderErrors.length)throw Error('Postprocessing shaders failed to compile.');
   if(disposed)return;
   readyMs=performance.now()-boot;ready=true;canvas.dataset.layout='ready';updateButton();renderFrame(performance.now(),false);canvas.classList.add('ready');canvas.dataset.state='ready';delete canvas.dataset.loadingStage;

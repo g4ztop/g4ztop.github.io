@@ -8,6 +8,13 @@ export class AssetStore {
  async initialize(){
   const params=new URLSearchParams(location.search),local=['127.0.0.1','localhost','[::1]'].includes(location.hostname);
   const manifestUrl=local&&params.get('mesh')==='reference'?new URL('/mesh-reference.json',location.origin):new URL('manifest.json',optimized);
+  // The homepage bundle includes both small descriptors. Unbundled studies
+  // retain their independent manifest and local reference override.
+  if(typeof FIELD_DATA!=='undefined' && !(local && params.get('mesh')==='reference')){
+   this.manifest=FIELD_DATA.manifest;
+   this.motion=FIELD_DATA.motion;
+   return this;
+  }
   [this.manifest,this.motion]=await Promise.all([get(manifestUrl,'json').catch(()=>null),get(new URL('motion.json',source),'json')]);
   if(!this.manifest)this.fallbacks.push('original geometry and JPEG assets');
   return this;
@@ -16,7 +23,7 @@ export class AssetStore {
   if(typeof Worker!=='undefined'&&!this.workerFailed){
    try{
     if(!this.workerReady)this.workerReady=new Promise((resolve,reject)=>{
-     const worker=this.worker=new Worker(new URL('./asset-worker.js',import.meta.url),{type:'module'});
+     const worker=this.worker=new Worker(new URL(typeof FIELD_WORKER==='undefined'?'./asset-worker.js':FIELD_WORKER,import.meta.url),{type:'module'});
      const timer=setTimeout(()=>reject(Error('Geometry worker startup timed out')),4000);
      worker.onmessage=({data})=>{
       if(data.ready){clearTimeout(timer);resolve();return;}
@@ -54,27 +61,45 @@ export class AssetStore {
   }
  }
  geometry(variant,lod){return this.geometries.get(`${variant}:${lod}`);}
- async loadTextures(tier){
-  if(this.texturePromises.has(tier))return this.texturePromises.get(tier);
+ async loadTextures(tier,bakedOnly){
+  const key=tier+(bakedOnly?'-baked':'');
+  if(this.texturePromises.has(key))return this.texturePromises.get(key);
   const promise=(async()=>{
+   const manifest=this.manifest;
+   const entries=manifest?.lodTextures?.[tier];
+   const native=entries?.[0].url.endsWith('.webp');
    let loader=null;
-   if(tier!=='high'&&this.manifest&&typeof WebAssembly!=='undefined'){
+   if(!native&&tier!=='high'&&manifest&&typeof WebAssembly!=='undefined'){
     try{if(!this.ktx){const {KTX2Loader}=await import('./vendor/addons/loaders/KTX2Loader.js');this.ktx=new KTX2Loader().setTranscoderPath(new URL('./vendor/basis/',import.meta.url).href).setWorkerLimit(1).detectSupport(this.renderer);}loader=this.ktx;}catch{this.fallbacks.push('JPEG texture fallback');}
    }
-   const jpg=new THREE.TextureLoader();const textures=await Promise.all(Array.from({length:this.manifest?.lodTextures?.[tier]?16:8},async(_,i)=>{
-    const rebaked=i>=8,variant=i%8;
+   const images=new THREE.TextureLoader();
+   // Balanced and Low use only the rebaked UV layout. A mixed set (High)
+   // keeps original textures in slots 0–7 and rebaked ones in 8–15.
+   const textures=await Promise.all(Array.from({length:entries&&!bakedOnly?16:8},async(_,i)=>{
+    const rebaked=bakedOnly||i>=8,variant=i%8;
+    const entry=rebaked?entries[variant]:manifest?.textures[tier][variant];
     let texture;
-    if(loader){try{const entry=(rebaked?this.manifest.lodTextures:this.manifest.textures)[tier][variant];texture=await loader.loadAsync(new URL(entry.url,optimized).href);this.loadedBytes+=entry.bytes;}catch{this.fallbacks.push(`JPEG fallback for flower ${i}`);}}
-    if(!texture){const entry=tier==='high'?(rebaked?this.manifest.lodTextures.high[variant]:this.manifest?.textures.high[variant]):null;texture=await jpg.loadAsync(entry?new URL(entry.url,optimized).href:new URL(rebaked?`lod-rebake/flower-${variant}.jpg`:`flower-${variant}.jpg`,source).href);if(entry)this.loadedBytes+=entry.bytes;}
-    if(tier==='low'&&!texture.isDataTexture&&!texture.isCompressedTexture&&texture.image?.width>512){const reduced=document.createElement('canvas');reduced.width=reduced.height=512;const context=reduced.getContext('2d');if(context){context.drawImage(texture.image,0,0,512,512);texture.image=reduced;texture.needsUpdate=true;}}
-    if(loader&&texture.flipY===false){texture.repeat.y=-1;texture.offset.y=1;}
+    if(entry){
+     const reader=entry.url.endsWith('.ktx2')?loader:images;
+     if(reader)try{
+      texture=await reader.loadAsync(new URL(entry.url,optimized).href);
+      this.loadedBytes+=entry.bytes;
+     }catch{this.fallbacks.push('JPEG fallback for flower '+i);}
+    }
+    if(!texture){
+     const fallback=rebaked?manifest.lodTextures.high[variant]:manifest?.textures.high[variant];
+     texture=await images.loadAsync(fallback?new URL(fallback.url,optimized).href:new URL('flower-'+variant+'.jpg',source).href);
+    }
+    if(texture.flipY===false){texture.repeat.y=-1;texture.offset.y=1;}
     texture.colorSpace=THREE.SRGBColorSpace;texture.anisotropy=Math.min(tier==='high'?4:2,this.renderer.capabilities.getMaxAnisotropy());return texture;
    }));
    if(this.disposed){textures.forEach(t=>t.dispose());return [];}
-   this.textures.set(tier,textures);return textures;
-  })();this.texturePromises.set(tier,promise);return promise;
+   this.textures.set(key,textures);return textures;
+  })();
+  this.texturePromises.set(key,promise);
+  return promise;
  }
- releaseTexturesExcept(tier){for(const [key,textures] of this.textures)if(key!==tier){textures.forEach(t=>t.dispose());this.textures.delete(key);this.texturePromises.delete(key);}}
+ releaseTexturesExcept(maps){for(const [key,textures] of this.textures)if(textures!==maps){textures.forEach(t=>t.dispose());this.textures.delete(key);this.texturePromises.delete(key);}}
  async loadEnvironment(){
   try{
    if(!this.manifest?.environment)throw Error('No baked environment');

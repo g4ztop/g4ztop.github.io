@@ -12,8 +12,8 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://mitchellcraft.net/">
   <meta property="og:image" content="https://mitchellcraft.net/media/flower-field/poster.jpg">
-  <meta property="og:image:width" content="1920">
-  <meta property="og:image:height" content="1080">
+  <meta property="og:image:width" content="720">
+  <meta property="og:image:height" content="720">
   <meta property="og:image:alt" content="Interactive 3D flower field backdrop on Mitchell Craft’s portfolio homepage">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -73,13 +73,10 @@
     ]
   }
   </script>
-  <link rel="preload" href="media/flower-field/fonts/SpaceGrotesk-Variable.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="preload" href="media/flower-field/poster.jpg" as="image" fetchpriority="high">
-  <link rel="modulepreload" href="media/flower-field/bootstrap.js">
-  <link rel="modulepreload" href="media/flower-field/engine.js">
-  <link rel="modulepreload" href="media/flower-field/vendor/three.module.js">
-  <link rel="modulepreload" href="media/flower-field/vendor/three.core.js">
-  <link rel="stylesheet" href="media/flower-field/field.css?v=270101">
+  <link rel="stylesheet" href="media/flower-field/field.css?v=270101b">
+  <link rel="preload" href="media/flower-field/fonts/SpaceGrotesk-Latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="media/flower-field/first-portrait.webp" as="image" media="(max-aspect-ratio: 3/4)" fetchpriority="high">
+  <link rel="preload" href="media/flower-field/first-wide.webp" as="image" media="not all and (max-aspect-ratio: 3/4)" fetchpriority="high">
 </head>
 <body class="portfolio-home" data-field-ui="off">
   <div class="field" aria-hidden="true"><canvas id="flower-field"></canvas></div>
@@ -116,11 +113,10 @@
         <a href="https://incworks.studio/projects/" target="_blank" rel="noopener noreferrer">INCworks Studio</a>
       </nav>
       <div class="field-status">
-        <span id="field-loading" class="field-loading" role="status" aria-live="polite"><span class="field-dot" aria-hidden="true"></span>Loading 3D scene…</span>
         <button id="motion" class="motion-toggle" type="button" aria-pressed="false" hidden>Pause motion</button>
       </div>
     </footer>
   </div>
-  <script type="module" src="media/flower-field/field.js"></script>
+  <script type="module" src="media/flower-field/bootstrap.js"></script>
 </body>
 </html>

@@ -2,7 +2,7 @@
 
 The homepage uses the original eight Blender flower specimens. Its 60-second procedural orbit repeats indefinitely; source-derived focus stutter repeats every 30 seconds. Time and specimen placement remain stable across quality changes.
 
-`field.js` is the entry point. `bootstrap.js` keeps unsupported/reduced-motion visits on the poster, and imports the renderer only when needed. `engine.js` owns lifecycle, quality, shader warmup, rendering, context recovery, and cleanup.
+`bootstrap.js` is the homepage entry point. The landing page uses the bundled `renderer.min.js` and `asset-worker.min.js`. Other studies can still use the unbundled modules. `bootstrap.js` keeps unsupported/reduced-motion visits on the poster, and imports the renderer only when needed. `engine.js` owns lifecycle, quality, shader warmup, rendering, context recovery, and cleanup.
 
 ## Quality
 
@@ -11,11 +11,11 @@ The homepage uses the original eight Blender flower specimens. Its 60-second pro
 | Target | 60 FPS | 60 FPS | 30 FPS |
 | Drawing buffer cap | 8.3 MP / DPR 1.5 | 1.6 MP / DPR 1.25 | 0.75 MP / DPR 1 |
 | Flower material | Physical + clearcoat | Physical + clearcoat | Standard |
-| Texture | Original 1024 JPEG | 1024 KTX2 | 512 KTX2 |
-| Shadow map | 2048 | 1024 | 512 |
-| Focus | Full-size, 16 taps | Full-size, 16 taps | Full-size, 16 taps |
+| Texture | Original and rebaked JPEG | 512 × 256 WebP | 256 × 128 WebP |
+| Optional shadow map (off by default) | 2048 | 1024 | 512 |
+| Focus | Full-size, 8 taps | Full-size, 8 taps | Full-size, 8 taps |
 
-Auto starts Balanced (Low for save-data), then uses sustained measured frame cost to reduce resolution before reducing detail. Upgrades require longer evidence and cooldown. A visible quality selector supports manual overrides, saved for the browser session. Targets are budgets, not performance guarantees.
+Auto starts Balanced (Low for save-data), then uses sustained measured frame cost to reduce resolution before reducing detail. Upgrades require longer evidence and cooldown. The optional editor exposes a quality selector for the browser session. Targets are budgets, not performance guarantees.
 
 Projected flower size selects one of four mesh levels; conservative wave depth preserves close silhouettes. Spatial batches have wave-aware bounds, independent view/shadow culling, and cheaper shadow proxies. Compatible shadow batches are merged independently of the beauty LOD groups to limit draw calls. A tiny per-instance GPU motion atlas computes the noise/deformation once and shares it across beauty and shadows, instead of reevaluating it at every mesh vertex.
 
@@ -23,15 +23,17 @@ HDR is probed with a real framebuffer. MSAA is chosen from sample counts support
 
 The approved full-resolution lens blur is retained on every tier. The experimental half-resolution blur/composite was rejected for its fuzzy appearance. Pixel budgets still apply to the scene; focus cadence and depth weighting remain unchanged.
 
-## Diagnostics
+## Production homepage
 
-On localhost the temporary HUD shows FPS, frame time, visible scene triangles, all-pass triangles/calls, flower count, drawing-buffer size and quality. Expand Timing details for CPU, GPU, per-pass costs, p95, readiness and estimated asset memory. GPU timings are asynchronous and display `n/a` where unsupported. Asset memory excludes framebuffer/driver overhead. S toggles the HUD; `?stats=0` hides it and `?stats=1` enables it on a hosted site.
+The page starts on a portrait or landscape still from the opening frame. The renderer loads only when motion is permitted or the visitor presses Play. The first automatic tier uses the three rebaked mesh levels. Geometry, lighting data and textures load together. The High tier can still load the original UVs and high-resolution maps. Automatic quality changes can therefore add traffic after startup.
 
-Build and verification instructions, fixture URLs, and the physical-device acceptance matrix are in [the development guide](../../tools/flower-field/README.md). Optimized mesh/texture payloads (excluding runtime/vendor code): High ~3.68 MB, Balanced ~2.77 MB, Low ~1.34 MB, compared with 5.11 MB of original mesh/textures; environment is included in new totals. JPEG compatibility fallback increases the cheaper tiers' downloads.
+See [the development guide](../../tools/flower-field/README.md) for rebuild and verification instructions. `?ui=1` exposes the diagnostics and editor. The intro and locked High presets below describe earlier releases.
 
 Source video and flower artwork © Mitchell Craft. Three.js and meshoptimizer are MIT licensed. The Basis transcoder uses Apache 2.0. Bundled licenses accompany the vendor files.
 
-## Temporary scene editor
+## Earlier releases
+
+### Temporary scene editor
 
 On localhost, **Scene controls** opens a temporary editor with 224 live settings. The hosted homepage temporarily offers the editor after the entrance; `?controls=1` opens it immediately. `?controls=0` suppresses it, including stored editor overrides. QA fixtures suppress the editor by default to keep comparisons reproducible.
 
@@ -77,4 +79,4 @@ The subsequent approved 224-setting export switches the default to High, spaces 
 
 ## Clean homepage mode
 
-The homepage is currently marked `data-field-ui="off" data-quality-lock="high"`. It always initializes High regardless of saved quality or URL overrides, suppresses runtime HUD/editor creation, and omits the pause button from the HTML. Repeated GPU recovery also preserves High. Reduced-motion visitors retain the still-image fallback. QA fixtures keep their configurable controls because they do not use these homepage flags. The approved 224-value preset is unchanged.
+This earlier homepage was marked `data-field-ui="off" data-quality-lock="high"`. It always initializes High regardless of saved quality or URL overrides, suppresses runtime HUD/editor creation, and omits the pause button from the HTML. Repeated GPU recovery also preserves High. Reduced-motion visitors retain the still-image fallback. QA fixtures keep their configurable controls because they do not use these homepage flags. The approved 224-value preset is unchanged.
