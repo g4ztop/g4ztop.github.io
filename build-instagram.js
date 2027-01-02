@@ -340,7 +340,7 @@ ${archiveSchema}
           <div>
             <p>I started with the bend of a single stem. A bud leaning to one side changes the shape of a flower even at a distance. I made eight variations in Blender and repeated them across the field.</p>
             <p>In the browser, Three.js draws the nearest flowers in detail and uses simpler meshes farther away. A moving focus plane passes through the field as the camera circles it.</p>
-            <p>The page starts with a still. If you prefer reduced motion, the field waits for you to press Play.</p>
+            <p>The flowers fade in from black. If you prefer reduced motion, the field waits for you to press Play.</p>
             <a href="/">Visit the field →</a>
           </div>
         </div>

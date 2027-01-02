@@ -21,7 +21,7 @@ function fallback(error){
  button.hidden=false;button.textContent='Retry motion';button.setAttribute('aria-pressed','false');delete button.dataset.paused;
  const status=document.querySelector('#qa-status');if(status)status.textContent='Fallback: '+error.message;
  void revealArrival();
- console.warn('Showing the flower still:',error.message);
+ console.warn('Flower animation unavailable:',error.message);
 }
 button.addEventListener('click',()=>{if(!active)void load(true);});
 if((preference.matches||navigator.connection?.saveData)&&!document.querySelector('#study-time')){

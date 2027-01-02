@@ -46,6 +46,8 @@ async function check(browser, mode, width) {
       await button.waitFor({state:'visible'});
       assert.equal(await canvas.getAttribute('data-state'),mode==='no-gl'?'fallback':'still');
       assert(!files.some(f=>/renderer\.min|\.meshbin|\.ktx2|three\.module/.test(f)));
+      assert.equal(await page.locator('.field').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(0, 0, 0)');
+      assert.equal(await page.locator('.page').evaluate(el=>getComputedStyle(el).backgroundImage),'none');
       if (mode!=='no-gl') await button.click();
     }
     if (mode!=='no-gl') {
@@ -74,7 +76,8 @@ async function check(browser, mode, width) {
       await button.click();
       await page.waitForFunction(()=>Number(document.querySelector('canvas').dataset.renderedTime)>0);
     }
-    assert.equal(files.filter(f=>/first-(wide|portrait)\.webp$/.test(f)).length,1);
+    assert.equal(await page.locator('.field').evaluate(el=>getComputedStyle(el).backgroundImage),'none');
+    assert(!files.some(f=>/\/(first-(wide|portrait)\.webp|poster\.jpg)$/.test(f)));
     assert.deepEqual(errors,[]);
     console.log(mode, width, files.length, 'requests');
   } finally { await context.close(); }

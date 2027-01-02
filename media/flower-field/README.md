@@ -2,7 +2,7 @@
 
 The homepage uses the original eight Blender flower specimens. Its 60-second procedural orbit repeats indefinitely; source-derived focus stutter repeats every 30 seconds. Time and specimen placement remain stable across quality changes.
 
-`bootstrap.js` is the homepage entry point. The landing page uses the bundled `renderer.min.js` and `asset-worker.min.js`. Other studies can still use the unbundled modules. `bootstrap.js` keeps unsupported/reduced-motion visits on the poster, and imports the renderer only when needed. `engine.js` owns lifecycle, quality, shader warmup, rendering, context recovery, and cleanup.
+`bootstrap.js` is the homepage entry point. The landing page uses the bundled `renderer.min.js` and `asset-worker.min.js`. Other studies can still use the unbundled modules. `bootstrap.js` imports the renderer only when needed. `engine.js` owns lifecycle, quality, shader warmup, rendering, context recovery, and cleanup.
 
 ## Quality
 
@@ -19,13 +19,13 @@ Auto starts Balanced (Low for save-data), then uses sustained measured frame cos
 
 Projected flower size selects one of four mesh levels; conservative wave depth preserves close silhouettes. Spatial batches have wave-aware bounds, independent view/shadow culling, and cheaper shadow proxies. Compatible shadow batches are merged independently of the beauty LOD groups to limit draw calls. A tiny per-instance GPU motion atlas computes the noise/deformation once and shares it across beauty and shadows, instead of reevaluating it at every mesh vertex.
 
-HDR is probed with a real framebuffer. MSAA is chosen from sample counts supported by the exact color/depth formats. Devices without floating-point color use packed motion and a tone-mapped LDR path. Unsupported WebGL2, failed initialization, or unrecoverable context loss retain the poster and working homepage. Reduced motion starts with a still and an explicit Play button. Hidden pages stop requesting animation frames; restored pages preserve time. Transient context loss rebuilds resources without reloading the page; repeated loss reduces automatic quality.
+HDR is probed with a real framebuffer. MSAA is chosen from sample counts supported by the exact color/depth formats. Devices without floating-point color use packed motion and a tone-mapped LDR path. If WebGL2 is unavailable or rendering fails, the homepage remains usable on black. Reduced motion and Save-Data visits start on black with a Play button. Hidden pages stop requesting animation frames; restored pages preserve time. Transient context loss rebuilds resources without reloading the page; repeated loss reduces automatic quality.
 
 The approved full-resolution lens blur is retained on every tier. The experimental half-resolution blur/composite was rejected for its fuzzy appearance. Pixel budgets still apply to the scene; focus cadence and depth weighting remain unchanged.
 
 ## Production homepage
 
-The page starts on a portrait or landscape still from the opening frame. The renderer loads only when motion is permitted or the visitor presses Play. The first automatic tier uses the three rebaked mesh levels. Geometry, lighting data and textures load together. High adds the closest meshes and their own 1024 × 1024 maps. Automatic quality changes can therefore add traffic after startup.
+The live field fades in from solid black once ready. The homepage loads no placeholder image. The renderer loads only when motion is permitted or the visitor presses Play. The first automatic tier uses the three rebaked mesh levels. Geometry, lighting data and textures load together. High adds the closest meshes and their own 1024 × 1024 maps. Automatic quality changes can therefore add traffic after startup.
 
 Each of the eight flowers has four closed mesh levels with fresh UVs. Level 0 has a dedicated map. Levels 1–3 share a second atlas per flower with separate islands for each level. Colors are sampled from the dense original surfaces, with extra space around each island filled by the nearest painted edge. This keeps empty pixels from bleeding into the petals when the GPU filters the texture.
 
