@@ -11,7 +11,7 @@ The homepage uses the original eight Blender flower specimens. Its 60-second pro
 | Target | 60 FPS | 60 FPS | 30 FPS |
 | Drawing buffer cap | 8.3 MP / DPR 1.5 | 1.6 MP / DPR 1.25 | 0.75 MP / DPR 1 |
 | Flower material | Physical + clearcoat | Physical + clearcoat | Standard |
-| Texture | Original and rebaked JPEG | 512 × 256 WebP | 256 × 128 WebP |
+| Texture | 1024² and 512² JPEG | 512² WebP | 256² WebP |
 | Optional shadow map (off by default) | 2048 | 1024 | 512 |
 | Focus | Full-size, 8 taps | Full-size, 8 taps | Full-size, 8 taps |
 
@@ -25,7 +25,9 @@ The approved full-resolution lens blur is retained on every tier. The experiment
 
 ## Production homepage
 
-The page starts on a portrait or landscape still from the opening frame. The renderer loads only when motion is permitted or the visitor presses Play. The first automatic tier uses the three rebaked mesh levels. Geometry, lighting data and textures load together. The High tier can still load the original UVs and high-resolution maps. Automatic quality changes can therefore add traffic after startup.
+The page starts on a portrait or landscape still from the opening frame. The renderer loads only when motion is permitted or the visitor presses Play. The first automatic tier uses the three rebaked mesh levels. Geometry, lighting data and textures load together. High adds the closest meshes and their own 1024 × 1024 maps. Automatic quality changes can therefore add traffic after startup.
+
+Each of the eight flowers has four closed mesh levels with fresh UVs. Level 0 has a dedicated map. Levels 1–3 share a second atlas per flower with separate islands for each level. Colors are sampled from the dense original surfaces, with extra space around each island filled by the nearest painted edge. This keeps empty pixels from bleeding into the petals when the GPU filters the texture.
 
 See [the development guide](../../tools/flower-field/README.md) for rebuild and verification instructions. `?ui=1` exposes the diagnostics and editor. The intro and locked High presets below describe earlier releases.
 

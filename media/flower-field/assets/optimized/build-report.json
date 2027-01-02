@@ -1,19 +1,18 @@
 {
-  "sourceBytes": 5108127,
   "tiers": {
     "low": {
-      "textureBytes": 878625,
-      "geometryBytes": 310373,
+      "textureBytes": 145920,
+      "geometryBytes": 171105,
       "environmentBytes": 276614
     },
     "balanced": {
-      "textureBytes": 2478609,
-      "geometryBytes": 310373,
+      "textureBytes": 327658,
+      "geometryBytes": 171105,
       "environmentBytes": 276614
     },
     "high": {
-      "textureBytes": 3328979,
-      "geometryBytes": 872350,
+      "textureBytes": 3555501,
+      "geometryBytes": 582648,
       "environmentBytes": 276614
     }
   }

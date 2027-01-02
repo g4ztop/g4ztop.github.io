@@ -2,9 +2,9 @@
 
 Run `npm ci`, then `npm run build:flowers` from the repository root with a recent Node.js release (22.18+ or 24+) and the WebP command line tool `cwebp` installed. Commit the generated renderer, worker and content-addressed files with their source changes. Hosting serves the committed files directly. Changes to the portfolio text alone need no field build.
 
-The source manifest in `media/flower-field/assets/optimized` points to the existing Blender exports. The packer stores a single 12-byte quantized position and normal for each identical pair, followed by a table of 6-byte point IDs and UVs. The index data is unchanged. Both the worker and its fallback restore the original split vertices before uploading to WebGL. The build decodes both versions of every mesh and compares their typed buffers.
+The source manifest in `media/flower-field/assets/optimized` points to the existing Blender exports. The packer stores a single 12-byte quantized position and normal for each identical pair, followed by a table of 6-byte point IDs and UVs. The index data is unchanged. Both the worker and its fallback restore the original split vertices before uploading to WebGL. The build decodes both versions of every mesh and compares their typed buffers. It also checks for open edges, collapsed UV triangles, missing borders and overlaps across every mesh sharing an atlas.
 
-The build uses the lossless rebaked PNGs under `assets/lod-rebake` for the two browser-native WebP sets. Keep those source PNGs and the old manifest. Only the production bundle embeds the optimized manifest and motion settings. Run the build after changing any scene modules, presets, input meshes or textures.
+The build uses the lossless rebaked PNGs under `assets/lod-rebake` for the two browser-native WebP sets. Keep the 512 × 512 PNGs, their JPEG fallbacks, and the UV-matched mesh exports together. Regenerate all three when changing an unwrap. Each specimen has a separate 1024 × 1024 JPEG for the closest mesh. The build updates the WebP references in the source manifest for unbundled studies, then embeds the packed mesh references and motion settings in the renderer. Keep previous hashed assets available for visitors with a cached bundle. Run the build after changing any scene modules, presets, input meshes or textures.
 
 ## Verification
 

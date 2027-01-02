@@ -5,6 +5,7 @@ const fs = require('node:fs');
 const assert = require('node:assert/strict');
 const root = path.resolve(__dirname, '../..');
 const origin = 'https://field.test';
+const maps = require('../../media/flower-field/assets/optimized/manifest.json').lodTextures;
 const policy = require('../../firebase.json').hosting.headers.flatMap(h=>h.headers)
   .find(h=>h.key==='Content-Security-Policy').value;
 
@@ -51,6 +52,15 @@ async function check(browser, mode, width) {
       await page.locator('canvas.ready[data-state="ready"]').waitFor();
       const tier = mode==='save'?'low':'balanced';
       assert.equal((await canvas.getAttribute('data-quality')).toLowerCase(),tier);
+      for (const entry of maps[tier]) {
+        assert(files.includes(path.join(root,'media/flower-field/assets/optimized',entry.url)),
+          'Missing UV-matched texture '+entry.url);
+      }
+      if (mode==='fallback') {
+        const jpeg = maps.high[0].url;
+        assert(files.includes(path.join(root,'media/flower-field/assets/optimized',jpeg)),
+          'Missing JPEG fallback '+jpeg);
+      }
       assert.equal(files.filter(f=>f.includes('/field-'+tier+'-')).length,8);
       assert(!files.some(f=>/\/field-0\.|\.ktx2|basis_transcoder|three\.module\.js/.test(f)));
       if (mode==='auto') {
